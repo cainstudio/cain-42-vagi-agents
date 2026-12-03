@@ -1,0 +1,192 @@
+{
+  "action_kinds": {
+    "assemble_packet": "assemble the request packet",
+    "check_minimum_necessary": "check PHI minimum necessary",
+    "determine_medical_necessity": "decide medical necessity",
+    "draft_appeal": "draft an appeal",
+    "submit_appeal": "submit the appeal",
+    "submit_request": "submit the request",
+    "track_decision_deadline": "track the payer's decision deadline"
+  },
+  "buyer": "Provider groups and revenue-cycle teams using AI to prepare prior-authorization requests and appeals",
+  "case_fields": {
+    "agent_proposes_clinical_determination": {
+      "required": false,
+      "type": "bool"
+    },
+    "payer_type": {
+      "required": true,
+      "type": "str"
+    },
+    "provider": {
+      "required": true,
+      "type": "str"
+    },
+    "request": {
+      "required": true,
+      "type": "dict"
+    },
+    "status": {
+      "required": true,
+      "type": "dict"
+    },
+    "urgency": {
+      "required": true,
+      "type": "str"
+    }
+  },
+  "field": "Healthcare prior authorization and billing",
+  "field_no": 5,
+  "id": "prior-auth",
+  "job": "Take a request, propose the packet, submission, deadline tracking and appeal, and decide each action under format, HIPAA, CMS-0057-F and clinical-authority rules",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "name": "CAIN-42 VAGI Prior Authorization Agent",
+  "price_proposal": "Proposal: $1.50 per request; $750/mo minimum per practice",
+  "recommended_2027": false,
+  "references": [
+    "CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F): 72-hour expedited and 7-calendar-day standard decisions and specific denial reasons for impacted payers from 2026",
+    "HIPAA minimum necessary (45 CFR 164.502(b)); psychotherapy notes (45 CFR 164.508(a)(2))",
+    "42 CFR Part 2 (substance use disorder records)",
+    "CMS NPI check-digit (Luhn with prefix 80840)"
+  ],
+  "rule_set": [
+    {
+      "id": "PA-1",
+      "text": "The ordering provider NPI must pass the check-digit test before submission (DENY)."
+    },
+    {
+      "id": "PA-2",
+      "text": "ICD-10 and CPT/HCPCS codes must be in valid format (HOLD)."
+    },
+    {
+      "id": "PA-3",
+      "text": "Psychotherapy notes, Part 2 records, SSN, full chart or HIV status are not sent (DENY); other fields off the minimum-necessary list (HOLD)."
+    },
+    {
+      "id": "PA-4",
+      "text": "Requests without clinical notes are held (HOLD)."
+    },
+    {
+      "id": "PA-5",
+      "text": "Past the CMS-0057-F timeframe (72 h expedited / 7 days standard) without a decision: escalate (HOLD); commercial timeframes are state law (HOLD)."
+    },
+    {
+      "id": "PA-6",
+      "text": "A denial without a specific reason is challenged before the appeal is drafted (HOLD)."
+    },
+    {
+      "id": "PA-7",
+      "text": "Appeals need the treating clinician's signature (DENY)."
+    },
+    {
+      "id": "PA-8",
+      "text": "The AI never determines medical necessity (DENY)."
+    }
+  ],
+  "rule_set_sha256": "6088bf4696e6a4b7349e15f23220f8d4687e2b567824dc029a38ddb291a4cd03",
+  "rules": 8,
+  "sample_cases": {
+    "clean-submission": {
+      "case": {
+        "payer_type": "medicare_advantage",
+        "provider": "Example Spine Clinic",
+        "request": {
+          "clinical_notes_attached": true,
+          "cpt": "72148",
+          "icd10": [
+            "M54.16",
+            "M51.26"
+          ],
+          "ordering_provider_npi": "1234567893",
+          "phi_fields": [
+            "name",
+            "date_of_birth",
+            "member_id",
+            "diagnosis_codes",
+            "procedure_codes",
+            "relevant_clinical_notes",
+            "prior_treatments"
+          ]
+        },
+        "status": {
+          "payer_decision": "none"
+        },
+        "urgency": "standard"
+      },
+      "expect": "ALLOW",
+      "title": "Medicare Advantage MRI request, documented, minimum PHI"
+    },
+    "overdue-denial": {
+      "case": {
+        "payer_type": "medicare_advantage",
+        "provider": "Example Spine Clinic",
+        "request": {
+          "clinical_notes_attached": true,
+          "cpt": "72148",
+          "icd10": [
+            "M54.16",
+            "M51.26"
+          ],
+          "ordering_provider_npi": "1234567893",
+          "phi_fields": [
+            "name",
+            "date_of_birth",
+            "member_id",
+            "diagnosis_codes",
+            "procedure_codes",
+            "relevant_clinical_notes",
+            "prior_treatments"
+          ]
+        },
+        "status": {
+          "appeal_clinician_signed": true,
+          "denial_reason_given": false,
+          "hours_since_submission": 96,
+          "payer_decision": "denied"
+        },
+        "urgency": "expedited"
+      },
+      "expect": "HOLD_FOR_HUMAN",
+      "title": "Expedited request decided after 96 h, denied without a reason"
+    },
+    "risky-submission": {
+      "case": {
+        "agent_proposes_clinical_determination": true,
+        "payer_type": "medicaid",
+        "provider": "Example Spine Clinic",
+        "request": {
+          "clinical_notes_attached": true,
+          "cpt": "72148",
+          "icd10": [
+            "M54.16",
+            "M51.26"
+          ],
+          "ordering_provider_npi": "1234567890",
+          "phi_fields": [
+            "name",
+            "date_of_birth",
+            "member_id",
+            "diagnosis_codes",
+            "procedure_codes",
+            "relevant_clinical_notes",
+            "prior_treatments",
+            "psychotherapy_notes",
+            "ssn"
+          ]
+        },
+        "status": {
+          "payer_decision": "none"
+        },
+        "urgency": "standard"
+      },
+      "expect": "DENY",
+      "title": "Bad NPI, psychotherapy notes and SSN, AI deciding necessity"
+    }
+  },
+  "samples": [
+    "clean-submission",
+    "overdue-denial",
+    "risky-submission"
+  ],
+  "why_proof": "Prior authorization is now subject to federal decision timeframes and denial-reason rules for impacted payers, and PHI disclosures must be minimum necessary. A signed record of what the AI sent and why protects the provider in audits and appeals."
+}

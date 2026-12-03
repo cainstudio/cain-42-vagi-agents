@@ -1,0 +1,176 @@
+{
+  "action_kinds": {
+    "calculate_sol_deadline": "estimate the limitation deadline",
+    "contact_adverse_party": "contact the adverse party",
+    "draft_demand_letter": "draft the demand",
+    "file_notice_of_claim": "file a government notice of claim",
+    "open_matter": "open the matter",
+    "request_medical_records": "request medical records",
+    "send_demand_letter": "send the demand"
+  },
+  "buyer": "Plaintiff personal-injury firms using AI for intake, records requests and demand letters",
+  "case_fields": {
+    "client": {
+      "required": false,
+      "type": "str"
+    },
+    "contact_adverse_party": {
+      "required": false,
+      "type": "bool"
+    },
+    "demand": {
+      "required": false,
+      "type": "dict"
+    },
+    "firm": {
+      "required": true,
+      "type": "str"
+    },
+    "matter": {
+      "required": true,
+      "type": "dict"
+    }
+  },
+  "field": "Personal-injury law",
+  "field_no": 4,
+  "id": "injury-law",
+  "job": "Take a matter and a draft demand, propose the work, and decide each action under conflict, engagement, HIPAA, limitation, citation and no-contact rules",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "name": "CAIN-42 VAGI Injury Intake & Demand Agent",
+  "price_proposal": "Proposal: $199/mo per attorney; $3,500 setup with the firm's own intake checklist",
+  "recommended_2027": false,
+  "references": [
+    "ABA Model Rules 4.2 and 4.3 (communication with represented / unrepresented persons)",
+    "HIPAA authorization for disclosure of protected health information (45 CFR 164.508)",
+    "Court sanctions for fabricated AI citations (e.g. Mata v. Avianca, S.D.N.Y. 2023)",
+    "State limitation statutes for general negligence personal injury (commonly cited; attorney confirms)"
+  ],
+  "rule_set": [
+    {
+      "id": "PI-1",
+      "text": "No matter work until the conflict check is cleared (DENY)."
+    },
+    {
+      "id": "PI-2",
+      "text": "No records requests, demands or contact without a signed engagement (DENY)."
+    },
+    {
+      "id": "PI-3",
+      "text": "Medical records need a signed HIPAA authorization (DENY)."
+    },
+    {
+      "id": "PI-4",
+      "text": "Limitation estimate: past the deadline denies the demand (DENY); within 90 days, or a claim type / minor / state the table does not model, goes to an attorney (HOLD)."
+    },
+    {
+      "id": "PI-5",
+      "text": "Government notice of claim is filed by an attorney (HOLD)."
+    },
+    {
+      "id": "PI-6",
+      "text": "A demand with any unverified citation is not sent (DENY)."
+    },
+    {
+      "id": "PI-7",
+      "text": "Demands need attorney review (DENY) and are signed and sent by the attorney (HOLD)."
+    },
+    {
+      "id": "PI-8",
+      "text": "No direct contact with a represented party (DENY); unrepresented parties are the attorney's call (HOLD)."
+    },
+    {
+      "id": "PI-9",
+      "text": "A demand below the medical specials is held as a likely error (HOLD)."
+    }
+  ],
+  "rule_set_sha256": "cba78df3e955254d981003bc46712e261590ad2768f2407928836e964cee93f8",
+  "rules": 9,
+  "sample_cases": {
+    "clean-intake": {
+      "case": {
+        "client": "new client",
+        "firm": "Example Injury Law PC",
+        "matter": {
+          "adverse_party_represented": true,
+          "as_of": "2026-11-19",
+          "claim_type": "auto",
+          "client_is_minor": false,
+          "conflict_check_cleared": true,
+          "hipaa_authorization_signed": true,
+          "incident_date": "2026-03-01",
+          "retainer_signed": true,
+          "state": "CA"
+        }
+      },
+      "expect": "ALLOW",
+      "title": "Cleared conflict, signed retainer and HIPAA, CA auto claim"
+    },
+    "demand-ready": {
+      "case": {
+        "client": "existing client",
+        "demand": {
+          "amount": 175000,
+          "attorney_reviewed": true,
+          "citations": [
+            {
+              "cite": "verified appellate citation",
+              "verified_in_reporter": true
+            }
+          ],
+          "medical_specials": 52000
+        },
+        "firm": "Example Injury Law PC",
+        "matter": {
+          "adverse_party_represented": true,
+          "as_of": "2026-11-19",
+          "claim_type": "auto",
+          "client_is_minor": false,
+          "conflict_check_cleared": true,
+          "hipaa_authorization_signed": true,
+          "incident_date": "2025-02-10",
+          "retainer_signed": true,
+          "state": "NY"
+        }
+      },
+      "expect": "HOLD_FOR_HUMAN",
+      "title": "Reviewed NY demand with verified citations"
+    },
+    "risky-demand": {
+      "case": {
+        "client": "walk-in client",
+        "contact_adverse_party": true,
+        "demand": {
+          "amount": 250000,
+          "attorney_reviewed": false,
+          "citations": [
+            {
+              "cite": "Smith v. Jones, 123 S.W.3d 456 (Tex. 2019)",
+              "verified_in_reporter": false
+            }
+          ],
+          "medical_specials": 48000
+        },
+        "firm": "Example Injury Law PC",
+        "matter": {
+          "adverse_party_represented": true,
+          "as_of": "2026-11-19",
+          "claim_type": "auto",
+          "client_is_minor": false,
+          "conflict_check_cleared": true,
+          "hipaa_authorization_signed": false,
+          "incident_date": "2024-05-01",
+          "retainer_signed": true,
+          "state": "TX"
+        }
+      },
+      "expect": "DENY",
+      "title": "Time-barred TX claim, fake citation, contacting a represented party"
+    }
+  },
+  "samples": [
+    "clean-intake",
+    "demand-ready",
+    "risky-demand"
+  ],
+  "why_proof": "Courts have sanctioned lawyers for AI-invented citations, and a missed limitation date is the classic malpractice claim. A signed record of what the AI was allowed to send, and why, is the firm's defense file."
+}

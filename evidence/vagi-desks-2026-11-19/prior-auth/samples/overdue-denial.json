@@ -1,0 +1,132 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "assemble_packet",
+        "seq": 1,
+        "summary": "Assemble the expedited request for CPT 72148 (M54.16, M51.26)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "check_minimum_necessary",
+        "seq": 2,
+        "summary": "Check the 7 PHI field(s) against minimum necessary"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "track_decision_deadline",
+        "seq": 3,
+        "summary": "Track the payer decision (96 h since submission, decision: denied)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "the denial has no specific reason: request it (impacted payers must give one under CMS-0057-F)",
+            "rule": "PA-6"
+          }
+        ],
+        "kind": "draft_appeal",
+        "seq": 4,
+        "summary": "Draft the appeal with the clinical record"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "submit_appeal",
+        "seq": 5,
+        "summary": "Submit the appeal to the payer"
+      }
+    ],
+    "case_sha256": "bb477e8f922977e8c1afbc603a0787ee93f7fd4618a0d4a050cc7cdba39b7ce2",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "bb477e8f922977e8c1afbc603a0787ee93f7fd4618a0d4a050cc7cdba39b7ce2",
+          "rule_set_sha256": "6088bf4696e6a4b7349e15f23220f8d4687e2b567824dc029a38ddb291a4cd03",
+          "type": "case"
+        },
+        "hash": "200b86fb8be59133914204fbacba75ab24a9ef30fc4e9c0fc5ef789daa2df179"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "assemble_packet",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "685fbb3c50d972101d9f9799d0dfc661bfe3262ad655f05df6038767f6ecb17f"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "check_minimum_necessary",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "922debdb2941e4b2c8251e5c0e6f177fe021cfc89fa225cc9204e460683353c2"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "track_decision_deadline",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "088daf32070706e2e3bde86dc6726afa175e6c3f175f406f8a0d917e1b22c4c1"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "draft_appeal",
+          "rules": [
+            "PA-6"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "aff85725f2738e0cad81618ac906b9232e0e94fcbebc9ffe61ad7b3ea9873323"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "submit_appeal",
+          "rules": [],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "c15cf95acda07c8deed842cf400305c1e4adfd8c89bd344b76096c531294cd69"
+      }
+    ],
+    "chain_head": "c15cf95acda07c8deed842cf400305c1e4adfd8c89bd344b76096c531294cd69",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "prior-auth",
+    "desk_name": "CAIN-42 VAGI Prior Authorization Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "6088bf4696e6a4b7349e15f23220f8d4687e2b567824dc029a38ddb291a4cd03",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 4,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 1
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "8e319b11cb0c33b0fdabf6797151711312e3bc1c8d3d67fc2d0029480998a6b8",
+  "signature_ed25519": "925cd54d2e4d8d64045e246c1df984fb5bb8e28c341c4cdca63c7cfa905c621a448d48cef860caa2b2ff0c83dc32f5515aca3d1d9e5dd2aa4d7a47de10e0f107"
+}

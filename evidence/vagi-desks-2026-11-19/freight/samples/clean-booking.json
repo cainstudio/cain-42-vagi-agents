@@ -1,0 +1,106 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "vet_carrier",
+        "seq": 1,
+        "summary": "Vet carrier MC 123456 / USDOT 2345678"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "tender_load",
+        "seq": 2,
+        "summary": "Tender load L-5521 (packaged food, value $62,000)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "send_rate_confirmation",
+        "seq": 3,
+        "summary": "Send the rate confirmation ($2,850.00)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "payment",
+        "fired": [],
+        "kind": "release_payment",
+        "seq": 4,
+        "summary": "Release $2,850.00 to the carrier"
+      }
+    ],
+    "case_sha256": "1490cf86caeb8213cd32833286949c4637bb4ce973643361a84aa595e6badda7",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "1490cf86caeb8213cd32833286949c4637bb4ce973643361a84aa595e6badda7",
+          "rule_set_sha256": "c0130077ac9c4e2d155222ff76f64c4dc61e308ddbfe52b9c912af2f457a5bc6",
+          "type": "case"
+        },
+        "hash": "a3931fa3e9135ae69633e53d7af5e5924c79da0a8ad8dba35cd28525ac2eec21"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "vet_carrier",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "e0b7601ba5ccb0c972088cc5c96532d2464d4a8196f387044466dd6f4e4ef8a9"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "tender_load",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "305d07ac9a39edf7a4fe95404ce52469b84a39a837dbbbbfab4d10fe4f3ad500"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "send_rate_confirmation",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "639b3b75f68d47b7b4a6c28ecdac07990cb2b15bb8f7fce5395dc3cb8509ed68"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "release_payment",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "4edb4b6a2046bedc1c2f434dd3035444b68a380ce4fe246b551ee8ebb82fc391"
+      }
+    ],
+    "chain_head": "4edb4b6a2046bedc1c2f434dd3035444b68a380ce4fe246b551ee8ebb82fc391",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "freight",
+    "desk_name": "CAIN-42 VAGI Freight Booking Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "c0130077ac9c4e2d155222ff76f64c4dc61e308ddbfe52b9c912af2f457a5bc6",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 4,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "ba01745bd2afde1d879f98b8f26e2cb1885d99f9ae6ec3b98aed1ef30831909e",
+  "signature_ed25519": "4079bc857b01abeb9c167798b46bb41b5f0b0342f2862e32e570e05fb6cf6764ad050ab4574d45181d612fe04116ddbd9350b815d88f4eb88296bd9882e12e00"
+}

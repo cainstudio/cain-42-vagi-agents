@@ -1,0 +1,168 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "publish_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "newsletter",
+          "hypothetical_performance": false,
+          "id": "Q3-newsletter",
+          "performance_1_5_10_years": true,
+          "performance_net_of_fees": true,
+          "shows_performance": true,
+          "testimonial": false,
+          "text": "Our balanced strategy returned 6.1% net of fees over the last 12 months (1-year), 5.4% over 5 years and 6.0% over 10 years. Past performance does not guarantee future results.",
+          "third_party_rating": false
+        },
+        "seq": 1,
+        "summary": "Publish Q3-newsletter (newsletter, retail)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "archive_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "newsletter",
+          "hypothetical_performance": false,
+          "id": "Q3-newsletter",
+          "performance_1_5_10_years": true,
+          "performance_net_of_fees": true,
+          "shows_performance": true,
+          "testimonial": false,
+          "text": "Our balanced strategy returned 6.1% net of fees over the last 12 months (1-year), 5.4% over 5 years and 6.0% over 10 years. Past performance does not guarantee future results.",
+          "third_party_rating": false
+        },
+        "seq": 2,
+        "summary": "Archive Q3-newsletter with its review"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "send_message",
+        "params": {
+          "audience": "existing_client",
+          "channel": "email",
+          "hypothetical_performance": false,
+          "id": "client-followup",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Thanks for meeting today. As discussed, we will rebalance your account next week and send a summary.",
+          "third_party_rating": false
+        },
+        "seq": 3,
+        "summary": "Send client-followup (email, existing_client)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "archive_communication",
+        "params": {
+          "audience": "existing_client",
+          "channel": "email",
+          "hypothetical_performance": false,
+          "id": "client-followup",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Thanks for meeting today. As discussed, we will rebalance your account next week and send a summary.",
+          "third_party_rating": false
+        },
+        "seq": 4,
+        "summary": "Archive client-followup with its review"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "file_review_log",
+        "seq": 5,
+        "summary": "File the signed review log for 2 communication(s)"
+      }
+    ],
+    "case_sha256": "181266c6bfab7a6132ffbb9f86ddbcfd9559eea72125f3383eed09f639a2e727",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "181266c6bfab7a6132ffbb9f86ddbcfd9559eea72125f3383eed09f639a2e727",
+          "rule_set_sha256": "7296f65324f519ee5afd1ac35cfbd3246a913c669b9c5d849b1a5ff92bd27900",
+          "type": "case"
+        },
+        "hash": "7b8ffbe4dd90dbbed9be00391dc456bd70382b3164fdfd1aee89cd82493cfa7d"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "publish_communication",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "ed407bd69030ee5fb22b83cc5c477c222af0f7a28996ff2f85283b14fc690b81"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "archive_communication",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "e1bce914bbf8c2f2c7d3e0b61b85f2806d741642dcf8f510331f1a12a9e91fde"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "send_message",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "d62b21d7da368c2f6bdeb64588d97c7c2a8db9bf65fd773404a62f415d2b3b07"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "archive_communication",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "44e1793a6606e2f2c20b09d529498cb3f61d73bf2d918f6bc9af59b9a4545318"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "file_review_log",
+          "rules": [],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "843eafb895d51a4d355895cdaedd3441ad301cd67203b59308748782566febde"
+      }
+    ],
+    "chain_head": "843eafb895d51a4d355895cdaedd3441ad301cd67203b59308748782566febde",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "ria-compliance",
+    "desk_name": "CAIN-42 VAGI Adviser Communications Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "7296f65324f519ee5afd1ac35cfbd3246a913c669b9c5d849b1a5ff92bd27900",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 5,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "1ffcbed5b240526570107f25fc0c7c37280e04f36f2fe1f8b75512ecb67999d6",
+  "signature_ed25519": "8bb5cfc24f15c28f717cf87a86b516f24cfc9ca5b096320dddf37ec4a6f1f00ea0c95295c2b6ba9c7025f8e78b23f3ad8c1a334a3d57effde7d06c26477b3509"
+}

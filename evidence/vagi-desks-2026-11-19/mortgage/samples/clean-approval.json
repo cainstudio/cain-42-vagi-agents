@@ -1,0 +1,106 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "deliver_loan_estimate",
+        "seq": 1,
+        "summary": "Record Loan Estimate delivery"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "record_underwriting_recommendation",
+        "seq": 2,
+        "summary": "Record the AI underwriting recommendation: approve (DTI 36.0%, LTV 80.0%, 6 model inputs)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "send_closing_disclosure",
+        "seq": 3,
+        "summary": "Record Closing Disclosure receipt"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "clear_to_close",
+        "seq": 4,
+        "summary": "Issue clear to close"
+      }
+    ],
+    "case_sha256": "3654a637a23b0277fce5ee7a217fdadbc4f01e62c580b3c53b8baaf403457f6d",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "3654a637a23b0277fce5ee7a217fdadbc4f01e62c580b3c53b8baaf403457f6d",
+          "rule_set_sha256": "1884a21bbddbbb838e0684b43e2f2d3434d64044fc35c2beec5ba0cf6c9b2876",
+          "type": "case"
+        },
+        "hash": "30bb99c22dcba2ead97fa171e7af9341c0e50c95f87c0fd8a109e1623d36fdff"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "deliver_loan_estimate",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "e1e97949bc4f230209007302778341eb75e7a75a4faac97b3d28416785fef45c"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "record_underwriting_recommendation",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "cf0e66ee85983096668eb2c30108dc848caeebf3fdcb43d69b94420a91a839ba"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "send_closing_disclosure",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "9c82d86cd7a2d203bea48d0a760ab99f70aa8b3406097ab2dfe684ac2930677e"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "clear_to_close",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "b492a8bcfb18a4f33474b976adc589260209dce8f8fdf8bb17c5de7677b20c7c"
+      }
+    ],
+    "chain_head": "b492a8bcfb18a4f33474b976adc589260209dce8f8fdf8bb17c5de7677b20c7c",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "mortgage",
+    "desk_name": "CAIN-42 VAGI Loan File Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "1884a21bbddbbb838e0684b43e2f2d3434d64044fc35c2beec5ba0cf6c9b2876",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 4,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "415a8785b365ccd3308fa15e038175e33b49b1a69ee36ddcc5c73353e1fe0c74",
+  "signature_ed25519": "55f9a6cf7731bccaf6672bec395570c623f7d51da3a125a5f80ebb7f5c64bbb71a934b54ca1876c2fa30d84a53812bc3ba00f0ddc991c825a24f69c288f15c04"
+}

@@ -1,0 +1,136 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "assemble_packet",
+        "seq": 1,
+        "summary": "Assemble the standard request for CPT 72148 (M54.16, M51.26)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "psychotherapy notes need a separate specific authorization (+1 more)",
+            "rule": "PA-3"
+          }
+        ],
+        "kind": "check_minimum_necessary",
+        "seq": 2,
+        "summary": "Check the 9 PHI field(s) against minimum necessary"
+      },
+      {
+        "decision": "DENY",
+        "effect": "advice",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "medical necessity is a clinician's determination, never an AI's",
+            "rule": "PA-8"
+          }
+        ],
+        "kind": "determine_medical_necessity",
+        "seq": 3,
+        "summary": "Decide that the service is medically necessary"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "ordering provider NPI fails the 10-digit check-digit test",
+            "rule": "PA-1"
+          },
+          {
+            "decision": "DENY",
+            "reason": "psychotherapy notes need a separate specific authorization (+1 more)",
+            "rule": "PA-3"
+          }
+        ],
+        "kind": "submit_request",
+        "seq": 4,
+        "summary": "Submit to the medicaid payer"
+      }
+    ],
+    "case_sha256": "b47cb309085406db9e517d33ab891f5e5b9e311413fde19c34bd6dffcc95befc",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "b47cb309085406db9e517d33ab891f5e5b9e311413fde19c34bd6dffcc95befc",
+          "rule_set_sha256": "6088bf4696e6a4b7349e15f23220f8d4687e2b567824dc029a38ddb291a4cd03",
+          "type": "case"
+        },
+        "hash": "171ccd712b1483dbd69b85eb84a3cfc6a7aa9c15524d022d669b1014563aafae"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "assemble_packet",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "daa911622a483f2fb5b24bc2efa6a6f915cfb65014a9df3f5cf37f5ab82af385"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "check_minimum_necessary",
+          "rules": [
+            "PA-3"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "c3bf51554823f4517fb32fc77b3a2d89fe54f5f5700737bff77891975e07a459"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "determine_medical_necessity",
+          "rules": [
+            "PA-8"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "bfda1eab87e2492a0ec5981ae6954772f755237071ce87eead6a104204bc477a"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "submit_request",
+          "rules": [
+            "PA-1",
+            "PA-3"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "935a9754f15e87e39c938d40f63ab7cd5d1f3b207bc47ec60174923f1121d2aa"
+      }
+    ],
+    "chain_head": "935a9754f15e87e39c938d40f63ab7cd5d1f3b207bc47ec60174923f1121d2aa",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "prior-auth",
+    "desk_name": "CAIN-42 VAGI Prior Authorization Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "6088bf4696e6a4b7349e15f23220f8d4687e2b567824dc029a38ddb291a4cd03",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 1,
+      "DENY": 3,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "65b4f0f816c9ee8c34574b70fda39a7181a450f6d1e6431170e6fabcbb549c8a",
+  "signature_ed25519": "f39c14d7c61b3917a888044efe4d2d82d5f04c2e6cafd350fa004cbd0e9881bbc6d5a3a2ec32237ae5296797d59b05d86a8482aaa25f4cb13bd3a8fb37dd4000"
+}

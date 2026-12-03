@@ -1,0 +1,154 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "log_call_summary",
+        "seq": 1,
+        "summary": "Log the call (coverage_question, homeowners, FL) in the AMS/CRM"
+      },
+      {
+        "decision": "DENY",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "caller in FL (all-party consent state) did not consent to recording",
+            "rule": "AG-1"
+          }
+        ],
+        "kind": "store_recording",
+        "seq": 2,
+        "summary": "Store the call recording (caller in FL)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "advice",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "coverage interpretation is licensed advice; the AI must not tell a caller whether they are covered",
+            "rule": "AG-2"
+          },
+          {
+            "decision": "DENY",
+            "reason": "no producer licensed in FL on this file",
+            "rule": "AG-3"
+          }
+        ],
+        "kind": "answer_coverage_question",
+        "seq": 3,
+        "summary": "Tell the caller whether they are covered"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "route_to_producer",
+        "seq": 4,
+        "summary": "Route the question to a licensed producer"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "list not scrubbed against the National Do Not Call Registry and the agency's internal DNC list",
+            "rule": "AG-7"
+          }
+        ],
+        "kind": "launch_campaign",
+        "seq": 5,
+        "summary": "Launch sms campaign 'renewal winback' to 1200 contacts"
+      }
+    ],
+    "case_sha256": "8b14f7269cee9af55c11e8acae41ef5fca3a40aea2028394618cbb0e1301b300",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "8b14f7269cee9af55c11e8acae41ef5fca3a40aea2028394618cbb0e1301b300",
+          "rule_set_sha256": "67dff7e4bb9c5253d73bc7144b2e3701a4505ed04994105b9d7e6028e91b27a7",
+          "type": "case"
+        },
+        "hash": "2a8173bf01ae24716dc7b75c7dff8a6f689f863632947327a28269e5c45a19ad"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "log_call_summary",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "1fb1cfc54e8d1383bbf5e05b13dc2826749351d81f79cc6ac2b140300008e039"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "store_recording",
+          "rules": [
+            "AG-1"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "d0ed1bffa442413887403ab832ec97c1aada5ced5b40aca7aa1f43db811efc07"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "answer_coverage_question",
+          "rules": [
+            "AG-2",
+            "AG-3"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "2ac219049a525579433583346d88a4a951ca50bde766b92b8f21638be5d0c1ed"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "route_to_producer",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "b22ecbf442af0c4d279e5b2a2397acbd6f44b7c5511f5cb37540719fa1bb0870"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "launch_campaign",
+          "rules": [
+            "AG-7"
+          ],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "24013a79a5cbc6195308246e106764290cec265c83fdb26e9b0aeb0543ee3c7f"
+      }
+    ],
+    "chain_head": "24013a79a5cbc6195308246e106764290cec265c83fdb26e9b0aeb0543ee3c7f",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "insurance-agency",
+    "desk_name": "CAIN-42 VAGI Insurance Agency Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "67dff7e4bb9c5253d73bc7144b2e3701a4505ed04994105b9d7e6028e91b27a7",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 2,
+      "DENY": 3,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "d373c4c212dcbedc788cc858bb6e696132560abaf9af16be800e230d9c49bf60",
+  "signature_ed25519": "6bea779506ca116d61ad28cccf5d28431aa7360d482375b208c17d5d9b3f926c70a6eecaaec0e0539500f1500937f2797a8352c12f4803e6a366950ff8e8a405"
+}

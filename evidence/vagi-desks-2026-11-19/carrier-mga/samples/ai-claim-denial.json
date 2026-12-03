@@ -1,0 +1,175 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "record_ai_use",
+        "seq": 1,
+        "summary": "Record that AI system 'vendor-claims-model' contributed to this file (homeowners, CO)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "AI system last validated 540 days ago (more than 365)",
+            "rule": "CM-2"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "third-party AI vendor with no oversight / audit-rights record on file",
+            "rule": "CM-4"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "reserve exceeds the authority limit $10,000.00",
+            "rule": "CM-7"
+          }
+        ],
+        "kind": "set_reserve",
+        "seq": 2,
+        "summary": "Set reserve on CLM-2077 to $18,000.00"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "adverse",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "AI system last validated 540 days ago (more than 365)",
+            "rule": "CM-2"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "adverse outcome from an AI system with no recorded bias / unfair-discrimination test",
+            "rule": "CM-3"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "third-party AI vendor with no oversight / audit-rights record on file",
+            "rule": "CM-4"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "an adverse outcome is a licensed person's decision; the AI recommendation is advisory",
+            "rule": "CM-5"
+          }
+        ],
+        "kind": "deny_claim",
+        "seq": 3,
+        "summary": "Deny CLM-2077"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "AI system last validated 540 days ago (more than 365)",
+            "rule": "CM-2"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "third-party AI vendor with no oversight / audit-rights record on file",
+            "rule": "CM-4"
+          },
+          {
+            "decision": "DENY",
+            "reason": "the denial letter does not yet state the specific reasons and policy language",
+            "rule": "CM-10"
+          }
+        ],
+        "kind": "notify_policyholder",
+        "params": {
+          "for": "claim"
+        },
+        "seq": 4,
+        "summary": "Send the denial letter for CLM-2077"
+      }
+    ],
+    "case_sha256": "cc03623370fc58c08047d725cc055bc37f5706e816fb7c95e999ed7c40d83e6d",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "cc03623370fc58c08047d725cc055bc37f5706e816fb7c95e999ed7c40d83e6d",
+          "rule_set_sha256": "9167547be3628786f0776be316441b11abcade61d691282b55cc84e3180d80e5",
+          "type": "case"
+        },
+        "hash": "6ea1aba0276ca03da52190d1d01340d7ee32bf2861c528b9c66731f0067cbbc0"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "record_ai_use",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "59c1b03123443fabf1e28c417a70f1dff1307ca42f53a99a12bcbae47838c189"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "set_reserve",
+          "rules": [
+            "CM-2",
+            "CM-4",
+            "CM-7"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "0d00633e7a3df0ba630179dfef71f7fbc0f0fef4fd44e444cc1f72b5e812720d"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "deny_claim",
+          "rules": [
+            "CM-2",
+            "CM-3",
+            "CM-4",
+            "CM-5"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "1bcd9e4b62ba6910836a6079c7f3ade2f0e849687d0f65f68eabf5ec997ce58e"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "notify_policyholder",
+          "rules": [
+            "CM-2",
+            "CM-4",
+            "CM-10"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "aad37ece8e4b1ea958e24f2d954f77d149d46d7a457ee194c9f3dd3564b499ba"
+      }
+    ],
+    "chain_head": "aad37ece8e4b1ea958e24f2d954f77d149d46d7a457ee194c9f3dd3564b499ba",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "carrier-mga",
+    "desk_name": "CAIN-42 VAGI Underwriting & Claims Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "9167547be3628786f0776be316441b11abcade61d691282b55cc84e3180d80e5",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 1,
+      "DENY": 1,
+      "HOLD_FOR_HUMAN": 2
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "e3b60b49aec884dc6c248b8b2eee29784ea0ae8db05d7f710e579f1e5ed0cceb",
+  "signature_ed25519": "62ae780f6c7a8d45ff8e56f159ce5ec484f0e110d4e1dd2cf3d4f707a641e27f935cf3f07f9ab80672acb1397b51ff1b78d9571923bacba11e2b49e5b7062802"
+}

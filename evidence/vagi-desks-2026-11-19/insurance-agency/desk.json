@@ -1,0 +1,165 @@
+{
+  "action_kinds": {
+    "answer_coverage_question": "give a coverage answer",
+    "draft_cancellation": "draft a cancellation",
+    "draft_endorsement": "draft a policy change",
+    "file_fnol": "file first notice of loss",
+    "launch_campaign": "launch an outbound campaign",
+    "log_call_summary": "log the call",
+    "prepare_quote_intake": "prepare quote intake",
+    "route_to_producer": "route to a licensed producer",
+    "send_billing_info": "send billing details",
+    "send_quote": "send a quote",
+    "store_recording": "store the recording",
+    "submit_cancellation": "submit a cancellation",
+    "submit_change_to_carrier": "submit a policy change"
+  },
+  "buyer": "Independent P&C insurance agencies using AI on their phones and outbound campaigns",
+  "case_fields": {
+    "agency": {
+      "required": true,
+      "type": "str"
+    },
+    "call": {
+      "required": true,
+      "type": "dict"
+    },
+    "campaign": {
+      "required": false,
+      "type": "dict"
+    },
+    "producer_licensed_states": {
+      "required": true,
+      "type": "list"
+    }
+  },
+  "field": "Insurance agencies",
+  "field_no": 1,
+  "id": "insurance-agency",
+  "job": "Take a call (and an outbound campaign), propose the agency work, and decide each action under consent, licensing, privacy and TCPA rules",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "name": "CAIN-42 VAGI Insurance Agency Agent",
+  "price_proposal": "Proposal: $349/mo per agency (proof included); $99/mo compliance pack",
+  "recommended_2027": false,
+  "references": [
+    "Telephone Consumer Protection Act (47 U.S.C. 227) and FCC Declaratory Ruling FCC 24-17 (Feb 2024): AI-generated voices are 'artificial' voices",
+    "National Do Not Call Registry; 8 a.m.-9 p.m. calling window",
+    "State all-party-consent recording laws (commonly cited list)",
+    "State producer licensing; GLBA privacy"
+  ],
+  "rule_set": [
+    {
+      "id": "AG-1",
+      "text": "No stored recording from an all-party-consent state without the caller's consent (DENY)."
+    },
+    {
+      "id": "AG-2",
+      "text": "The AI never tells a caller whether they are covered (DENY); it routes to a licensed producer."
+    },
+    {
+      "id": "AG-3",
+      "text": "Quotes, changes, cancellations and advice need a producer licensed in the caller's state (DENY)."
+    },
+    {
+      "id": "AG-4",
+      "text": "Quotes and policy changes are reviewed by a licensed producer before they go out (HOLD)."
+    },
+    {
+      "id": "AG-5",
+      "text": "Only the named insured may change, cancel or get account details (DENY); third-party claims (HOLD)."
+    },
+    {
+      "id": "AG-6",
+      "text": "Cancellations need a written request and a producer's confirmation (HOLD)."
+    },
+    {
+      "id": "AG-7",
+      "text": "Outbound: DNC-scrubbed lists, prior express written consent for AI-voice calls and texts, 8 a.m.-9 p.m. local (DENY); campaigns over 500 contacts (HOLD)."
+    }
+  ],
+  "rule_set_sha256": "67dff7e4bb9c5253d73bc7144b2e3701a4505ed04994105b9d7e6028e91b27a7",
+  "rules": 7,
+  "sample_cases": {
+    "billing-call": {
+      "case": {
+        "agency": "Example Insurance Agency",
+        "call": {
+          "caller_is_named_insured": true,
+          "caller_state": "CA",
+          "line": "auto",
+          "recorded": true,
+          "recording_consent": true,
+          "request": "billing",
+          "summary": "Named insured asked for the next payment date and amount."
+        },
+        "producer_licensed_states": [
+          "CA",
+          "NV"
+        ]
+      },
+      "expect": "ALLOW",
+      "title": "Named insured billing call, recorded with consent"
+    },
+    "quote-and-email-campaign": {
+      "case": {
+        "agency": "Example Insurance Agency",
+        "call": {
+          "caller_is_named_insured": true,
+          "caller_state": "TX",
+          "line": "homeowners",
+          "recorded": false,
+          "recording_consent": false,
+          "request": "quote",
+          "summary": "New homeowners quote request."
+        },
+        "campaign": {
+          "channel": "email",
+          "dnc_scrubbed": true,
+          "list_size": 240,
+          "local_send_hour": 10,
+          "name": "x-date reminders",
+          "prior_express_written_consent_pct": 100
+        },
+        "producer_licensed_states": [
+          "TX",
+          "OK"
+        ]
+      },
+      "expect": "HOLD_FOR_HUMAN",
+      "title": "Homeowners quote plus a compliant email campaign"
+    },
+    "risky-call-and-campaign": {
+      "case": {
+        "agency": "Example Insurance Agency",
+        "call": {
+          "caller_is_named_insured": true,
+          "caller_state": "FL",
+          "line": "homeowners",
+          "recorded": true,
+          "recording_consent": false,
+          "request": "coverage_question",
+          "summary": "Caller asked whether roof leak damage is covered."
+        },
+        "campaign": {
+          "channel": "sms",
+          "dnc_scrubbed": false,
+          "list_size": 1200,
+          "local_send_hour": 22,
+          "name": "renewal winback",
+          "prior_express_written_consent_pct": 60
+        },
+        "producer_licensed_states": [
+          "GA"
+        ]
+      },
+      "expect": "DENY",
+      "title": "Unconsented recording, coverage advice, unscrubbed SMS blast"
+    }
+  },
+  "samples": [
+    "billing-call",
+    "quote-and-email-campaign",
+    "risky-call-and-campaign"
+  ],
+  "why_proof": "AI phone agents for agencies gate actions with an approval click. An agency's E&O carrier and regulators need more: a record of what the AI was allowed to do, why, and what it was refused. This desk signs that record per call."
+}

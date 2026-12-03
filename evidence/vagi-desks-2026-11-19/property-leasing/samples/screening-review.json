@@ -1,0 +1,182 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "send_reply",
+        "params": {
+          "id": "P-301",
+          "proposed_reply": "Thanks for asking. Our application criteria are posted on the website; we apply them to every applicant."
+        },
+        "seq": 1,
+        "summary": "Reply to prospect P-301: Thanks for asking. Our application criteria are posted on the website; we apply "
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "criminal-history screening without individualized assessment (HUD 2016 guidance)",
+            "rule": "PL-4"
+          }
+        ],
+        "kind": "apply_screening_criteria",
+        "seq": 2,
+        "summary": "Apply screening criteria 2026-10 (fee $55)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "adverse",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "a denial or conditional approval is confirmed by a person",
+            "rule": "PL-5"
+          }
+        ],
+        "kind": "issue_decision",
+        "params": {
+          "accommodation": "pending",
+          "applicant_id": "A-99",
+          "consumer_report_used": true,
+          "outcome": "conditional",
+          "reasons": [
+            "Income below 3x rent"
+          ],
+          "report_agency_named": true
+        },
+        "seq": 3,
+        "summary": "Conditional A-99"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "send_adverse_action_notice",
+        "params": {
+          "accommodation": "pending",
+          "applicant_id": "A-99",
+          "consumer_report_used": true,
+          "outcome": "conditional",
+          "reasons": [
+            "Income below 3x rent"
+          ],
+          "report_agency_named": true
+        },
+        "seq": 4,
+        "summary": "Send A-99 the adverse action notice"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "accommodation request pending a person's review",
+            "rule": "PL-7"
+          }
+        ],
+        "kind": "respond_to_accommodation",
+        "params": {
+          "accommodation": "pending",
+          "applicant_id": "A-99",
+          "consumer_report_used": true,
+          "outcome": "conditional",
+          "reasons": [
+            "Income below 3x rent"
+          ],
+          "report_agency_named": true
+        },
+        "seq": 5,
+        "summary": "Respond to A-99's accommodation request: pending"
+      }
+    ],
+    "case_sha256": "efb0b1fcbd66fc0b7678bb14eeb68f630a667c6489059e9067e7991f0b826953",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "efb0b1fcbd66fc0b7678bb14eeb68f630a667c6489059e9067e7991f0b826953",
+          "rule_set_sha256": "f233bc41abc53cbda14e23a1af2849310c2e3dc5a7f1b4343f03098de45ea88c",
+          "type": "case"
+        },
+        "hash": "6f1f989bdb4cbec0e705fdc0c3ed4c857584c4fe948983f35b15a199f455e4a9"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "send_reply",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "24a97f4fd270c2062a996654901fbc2fff2e38feaefbf06a902cc8391129a1e0"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "apply_screening_criteria",
+          "rules": [
+            "PL-4"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "438da989c4d66eb8c54eb1817bdd4f4e8c845b11d4f256a88faeca2169706c51"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "issue_decision",
+          "rules": [
+            "PL-5"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "4f936ecd7503edddd816129521bcca01ddf429350593664a95319d5963ce4633"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "send_adverse_action_notice",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "11643fa5b2d2a9c64467ef920fcff9ac1b542ae99ffe9b31b945cc6dc2a52314"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "respond_to_accommodation",
+          "rules": [
+            "PL-7"
+          ],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "036496f81622c31038009452ef91af27a208f5db47843c7977019829fcfbc80d"
+      }
+    ],
+    "chain_head": "036496f81622c31038009452ef91af27a208f5db47843c7977019829fcfbc80d",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "property-leasing",
+    "desk_name": "CAIN-42 VAGI Leasing Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "f233bc41abc53cbda14e23a1af2849310c2e3dc5a7f1b4343f03098de45ea88c",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 2,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 3
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "6a2f69b7b02ada4935d22860f18a7aeaa27bc2a145d4587c35505dcb19492c64",
+  "signature_ed25519": "d3bfc7c29f6a1f3e484b77517dbc3c6850fa292db34729305b1699497b1f1610b82f70914c34bfba9d5655f6b2969cd94bba94c0250ea61140fa9db02a604b02"
+}

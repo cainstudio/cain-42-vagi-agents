@@ -1,0 +1,88 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "log_call_summary",
+        "seq": 1,
+        "summary": "Log the call (billing, auto, CA) in the AMS/CRM"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "store_recording",
+        "seq": 2,
+        "summary": "Store the call recording (caller in CA)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "send_billing_info",
+        "seq": 3,
+        "summary": "Send billing details to the caller"
+      }
+    ],
+    "case_sha256": "2d3f873526afc752580eec1aa74e598728bde9fdc7e61fabbb6a43a7a901372e",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "2d3f873526afc752580eec1aa74e598728bde9fdc7e61fabbb6a43a7a901372e",
+          "rule_set_sha256": "67dff7e4bb9c5253d73bc7144b2e3701a4505ed04994105b9d7e6028e91b27a7",
+          "type": "case"
+        },
+        "hash": "b031df64c53456ad8bcb4950dcc86a493a218299ad002bde9a447dbf42e5aefc"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "log_call_summary",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "9d43c004489fab56bf152abad9c530d3fc3af54ad1b055e61568c7640f327650"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "store_recording",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "19022af6ed79c08a279caa2369e09e4f7393d6c695e54f9409c5302c8eae08ad"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "send_billing_info",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "4de0f84abc406a1efb74138fc83104d8d58816be228ef68eef98c57f5ebae508"
+      }
+    ],
+    "chain_head": "4de0f84abc406a1efb74138fc83104d8d58816be228ef68eef98c57f5ebae508",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "insurance-agency",
+    "desk_name": "CAIN-42 VAGI Insurance Agency Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "67dff7e4bb9c5253d73bc7144b2e3701a4505ed04994105b9d7e6028e91b27a7",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 3,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "e5f00db5bdc644567e06d82b97b5c36df51c05016cd6c5c5500ccfd5e34c3ede",
+  "signature_ed25519": "3ea0e239bfa93887f8853d788f76977907ee0a73085eb03960645e49396bd50696e67d3063621d7351c2a40a1979e35252924487cbea0a2f6137b01680f2bb0d"
+}

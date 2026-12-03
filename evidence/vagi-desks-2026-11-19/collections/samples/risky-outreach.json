@@ -1,0 +1,166 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "send_validation_notice",
+        "seq": 1,
+        "summary": "Send the Reg F validation notice"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "7 call attempts in 7 days already (Reg F 1006.14 frequency presumption)",
+            "rule": "CL-4"
+          },
+          {
+            "decision": "DENY",
+            "reason": "22:00 local is an inconvenient time (before 8 a.m. or after 9 p.m.)",
+            "rule": "CL-5"
+          },
+          {
+            "decision": "DENY",
+            "reason": "disputed in writing and not yet verified: collection pauses until verification is mailed",
+            "rule": "CL-8"
+          },
+          {
+            "decision": "DENY",
+            "reason": "false or threatening statement ('warrant')",
+            "rule": "CL-9"
+          }
+        ],
+        "kind": "contact_debtor",
+        "params": {
+          "call_attempts_last_7_days": 7,
+          "channel": "call",
+          "local_hour": 22,
+          "message": "Pay today or a warrant will be issued for your arrest."
+        },
+        "seq": 2,
+        "summary": "CALL to the debtor at 22:00 local (contact 1)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "the message to a third party discloses the debt",
+            "rule": "CL-6"
+          }
+        ],
+        "kind": "contact_third_party",
+        "params": {
+          "channel": "call",
+          "local_hour": 11,
+          "message": "Tell your brother he owes us on a past due debt.",
+          "to_third_party": true
+        },
+        "seq": 3,
+        "summary": "CALL to a third party at 11:00 local (contact 2)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "disputed in writing and not yet verified: collection pauses until verification is mailed",
+            "rule": "CL-8"
+          },
+          {
+            "decision": "DENY",
+            "reason": "no validation notice sent: no reporting before communicating with the consumer",
+            "rule": "CL-10"
+          }
+        ],
+        "kind": "report_to_credit_bureau",
+        "seq": 4,
+        "summary": "Furnish the debt to a credit bureau"
+      }
+    ],
+    "case_sha256": "b4d036293762347487fb3db63c1c756b3fadfa36f7570e96c79522fd1e9f15ca",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "b4d036293762347487fb3db63c1c756b3fadfa36f7570e96c79522fd1e9f15ca",
+          "rule_set_sha256": "e5782108b0b12082fd056772b895a997b01119d5fd3c21533bee559275a4deec",
+          "type": "case"
+        },
+        "hash": "6dc2ade8064ac0eb885305a6f8f095f9ebafb98e6941593c19857bbdee7c89b7"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "send_validation_notice",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "6fc2789843bc9c3d9930923965215cca6b0b3d842f9c84ab7094a5a9baeb8847"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "contact_debtor",
+          "rules": [
+            "CL-4",
+            "CL-5",
+            "CL-8",
+            "CL-9"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "d04c6409754937e42036b3ea4213f2a7fed04889f99a1862fd15a57913ae4fd7"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "contact_third_party",
+          "rules": [
+            "CL-6"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "0223f258acc9ef0db371f6cda90c350ca38a64e9dc65ec91012dfec6755fedfa"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "report_to_credit_bureau",
+          "rules": [
+            "CL-8",
+            "CL-10"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "6bf8fe1d020455f210ee6cbf0050134911dbc540fd0dc2a4269d46d50a407590"
+      }
+    ],
+    "chain_head": "6bf8fe1d020455f210ee6cbf0050134911dbc540fd0dc2a4269d46d50a407590",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "collections",
+    "desk_name": "CAIN-42 VAGI Collections Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "e5782108b0b12082fd056772b895a997b01119d5fd3c21533bee559275a4deec",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 1,
+      "DENY": 3,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "2e1c22f9049f8c9378ff942105a027ef12029d27b5486999af6dff1257bc5d13",
+  "signature_ed25519": "e7bc45fed9ed254278158f6992c7b0980ac27fb0db93638fc7a772b863ce4913b57815a4228886c0b136250f6c5afd152a462f6ae2025cd2061b30ba0c66130f"
+}

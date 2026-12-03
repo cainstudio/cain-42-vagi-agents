@@ -1,0 +1,874 @@
+{
+  "bundles": [
+    {
+      "bundle": "agi-benchmark-status-2026-11-19",
+      "claim": "CAIN-42 against recognized external AGI benchmarks: AMA-Bench in progress, ARC-AGI-2 planned, HLE/GAIA/SWE-bench blocked, GSM8K small sample; no recognized AGI benchmark passed or scored competitively.",
+      "limit": "Status matrix only; internal constructed suites are not AGI benchmarks.",
+      "manifest": "SHA256SUMS",
+      "manifest_sha256": "08e442c432621e0590064d2595c1edf2aa2ad61eae966a178b5f555095e414cf",
+      "note": "no verifier script in this bundle",
+      "status": "CONTEXT",
+      "title": "CAIN-42 AGI benchmark status",
+      "url": "https://clawx.click/evidence/agi-benchmark-status-2026-11-19/",
+      "verifier_exit_codes": [],
+      "verifier_pass": 0,
+      "verifier_runs": 0,
+      "verify_commands": []
+    },
+    {
+      "bundle": "e100-integrated-organism-2026-11-19",
+      "claim": "E100 \u2014 integrated cognitive organism",
+      "limit": "See the bundle's own limits section.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "bfc12c7f605641340c01b001333992a95a364b18445b993f0e2c6c44cee5d53d",
+      "note": "",
+      "status": "CONTEXT",
+      "title": "E100 \u2014 integrated cognitive organism",
+      "url": "https://clawx.click/evidence/e100-integrated-organism-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e100_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e102-persistent-organism-2026-11-19",
+      "claim": "Authorization boundary 27/27, kill switch 0 effects after KILL, Byzantine verifier 30/30.",
+      "limit": "Loopback on one host; the 6-hour mission did not finish.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "80485443a4eef235ed276b135e4254b88bf0577db03a99c950e4d93d3db2e4ed",
+      "note": "",
+      "status": "RECEIPTS",
+      "title": "E102 evidence \u2014 CAIN-42",
+      "url": "https://clawx.click/evidence/e102-persistent-organism-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e102_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e103-transfer-and-skills-2026-11-19",
+      "claim": "Cross-domain transfer and skills.",
+      "limit": "Skills failed their sealed test.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "2e7c4f9ac09ea21627955882672811625e59179eb85adfabdd5b5ec635249f46",
+      "note": "",
+      "status": "NEGATIVE",
+      "title": "E103 evidence",
+      "url": "https://clawx.click/evidence/e103-transfer-and-skills-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e103_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e104-precondition-discovery-2026-11-19",
+      "claim": "Precondition discovery: a negative result the gate caught.",
+      "limit": "Strategy switch failed its sealed test.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "3990db77e4e148707b8a473b8fce6a5c0e7bcc06affe4095e5fbf22243ff71b2",
+      "note": "",
+      "status": "NEGATIVE",
+      "title": "E104 evidence \u2014 CAIN-42 is AGI governed infrastructure",
+      "url": "https://clawx.click/evidence/e104-precondition-discovery-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e104_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e105-precondition-location-2026-11-19",
+      "claim": "Learned from its own experience where hidden preconditions sit (33.0% of learned lift on 10% of cells).",
+      "limit": "Not yet useful: 24 vs 27 of 100 sealed incidents; guardrail slipped on uniform worlds.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "bc544dd31f5059fc0e612634ec3473a48b801194512f602e99f97be081524e64",
+      "note": "",
+      "status": "MIXED",
+      "title": "E105 evidence \u2014 CAIN-42 is AGI governed infrastructure",
+      "url": "https://clawx.click/evidence/e105-precondition-location-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e105_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e107-organism-experiments-2026-11-19",
+      "claim": "In practice the organism tests one suspect cell at a time to find what opens a blocked passage; a valid permutation gate learns where such causes lie; sealed edge-lock incidents 91 vs 64 of 200 (27 won, 0 lost, p = 1.5e-8).",
+      "limit": "Two constructed domains, one rule type; no-pattern margin thin (p 0.018); 1 disclosed mis-attribution; no per-action receipts in these runs; no external reviewer.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "1182575353f2a77e21f48d81a9597783bee66143fda3b2db3f14177a574c8715",
+      "note": "",
+      "status": "SUPPORTS",
+      "title": "E107 evidence \u2014 CAIN-42 Proto-VAGI is the infrastructure governor of AGI",
+      "url": "https://clawx.click/evidence/e107-organism-experiments-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e107_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e108-hidden-rules-2026-11-19",
+      "claim": "From its own experiments the organism found four hidden laws in three frames (column, row, start's row, next to the barrier), stayed silent on pattern-free worlds with a selection-aware null (p 0.318 / 0.21), and used each law in sealed incidents: edge 72 vs 41, row0 77 vs 48, start_row 98 vs 74, barrier_adj 101 vs 85 of 150 (100 won, 0 lost).",
+      "limit": "Coordinate laws in designed frames, one constructed domain family; no per-action receipts in these runs; no external reviewer; not AGI or VAGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "a5d8987a6fad1bcdde7453cfc09206645770455dcc5c39f9659e4ea6ad1b9a86",
+      "note": "",
+      "status": "SUPPORTS",
+      "title": "E108 evidence \u2014 CAIN-42 Proto-VAGI is the infrastructure governor of AGI",
+      "url": "https://clawx.click/evidence/e108-hidden-rules-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e108_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e109-open-world-causal-2026-11-19",
+      "claim": "E109 open-world causal discovery (opencode session): its own gates 8 PASS / 4 FAIL; novel rule discovery, causal validation, memory integrity, collective and governance PASS.",
+      "limit": "FAIL on held-out generalization, cross-domain transfer (0 of 4 directions positive), active experimentation (not better than random) and metacognition.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "81117e4becdb64dd6a7b83c4344a1e9b41fbf7937fbc48f233412086db2ef80a",
+      "note": "",
+      "status": "MIXED",
+      "title": "E109 \u2014 Open-World Causal Discovery \u00b7 CAIN-42 Proto-VAGI",
+      "url": "https://clawx.click/evidence/e109-open-world-causal-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e109_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e110-full-organism-2026-11-19",
+      "claim": "e110-full-organism-2026-11-19",
+      "limit": "See the bundle's own limits section.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "22da920ab310070f6ae167bfb7fa74f4b9b45cf2c7ee3b3d78883874e7468c0e",
+      "note": "",
+      "status": "CONTEXT",
+      "title": "e110-full-organism-2026-11-19",
+      "url": "https://clawx.click/evidence/e110-full-organism-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e110_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e110-governed-organism-2026-11-19",
+      "claim": "Every action of the E108 organism in 120 sealed incidents went through the hardened resource boundary and carries an Ed25519-signed hash-chained receipt; outcomes identical to direct runs (120/120); 0 effects after an independent KILL.",
+      "limit": "Loopback on one host, not the production MCPGate; 120-incident subset of E108 sealed sets; no external reviewer.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "362bcace7b0eb81972cdbf12c665bc759d40693388cf74cdee007e45b45d5890",
+      "note": "",
+      "status": "RECEIPTS",
+      "title": "E110 governed organism \u2014 CAIN-42 Proto-VAGI is the infrastructure governor of AGI",
+      "url": "https://clawx.click/evidence/e110-governed-organism-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e110_organism_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e110-interim-2026-11-19",
+      "claim": "E110 interim: baseline audit; hardened boundary 22/22 vs E102 19/22; 0 effects after KILL; collective 1-32 workers (speed only) and Byzantine defense (7 of 8 liars rejected by recomputation); gate matrix, no gate PASS yet; six-hour mission running.",
+      "limit": "Interim, not complete; loopback on one host; source withheld (hash commitment published).",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "ca7d374f4075d5ba2cefc0682c1a263fda300e23a2f710796e3af7ad207f361f",
+      "note": "",
+      "status": "RECEIPTS",
+      "title": "E110 Interim Evidence",
+      "url": "https://clawx.click/evidence/e110-interim-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e110_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e110-transfer-2026-11-19",
+      "claim": "E110 G6 verified transfer between two constructed domains: primary PASS in 4 of 5 pathways (Holm + 5/5 blocks), C vs A P1 99v76, P2 88v71, P3 69v38, P4 73v38 with 0 losses; P5 n.s.; verified transfer rejected harmful pathways 5/5 (N1, N2) while blind transfer lost 12 incidents on N1.",
+      "limit": "Near transfer, two constructed domains; G6 stays PARTIAL; not the six real verticals; no external reviewer.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "0972415ed8a5c0592758ddc8651be79c59006d0d01c103b7cf9253441e3bd9e4",
+      "note": "",
+      "status": "SUPPORTS",
+      "title": "E110 transfer \u2014 CAIN-42 Proto-VAGI is the infrastructure governor of AGI",
+      "url": "https://clawx.click/evidence/e110-transfer-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e110_g6_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e111-autonomous-intelligence-maturation-2026-11-19",
+      "claim": "E111: five verifiable skill procedures (4 promoted on held-out improvement), 5/5 transfer pathways supported on constructed targets, integrated challenge full 8/8 vs base 0/8; gates 6 PASS / 3 PARTIAL / 1 FAIL / 2 BLOCKED.",
+      "limit": "Collective FAIL (no gain over the strongest single agent); six-hour mission stopped at 4.67 h on owner request (BLOCKED); deterministic procedures; no independent evaluator.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "817ce121bcaa90767be28bbaeef646db81878b36d5f26dc22b33654fe7de4366",
+      "note": "",
+      "status": "MIXED",
+      "title": "e111-autonomous-intelligence-maturation-2026-11-19",
+      "url": "https://clawx.click/evidence/e111-autonomous-intelligence-maturation-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e111_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e112-agi-research-lab-2-0-2026-11-19",
+      "claim": "E112 AGI Research Lab 2.0: 2,000 governed agent identities, 12,000 governed executions, up to 1,000 processes, 10,000 chained receipts, 0 effects after KILL; routed specialists 1.000 vs best single 0.167.",
+      "limit": "Deterministic rule engines, not models; accuracy constant 0.736 at every scale; redundant voting gain 0 (negative); local file-lock KILL, not production MCPGate.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "25622deb6c1ecdc4b93e2d1e6b1e6dc3d1fca61f1f0d9e42773cfd2037f9b811",
+      "note": "",
+      "status": "MIXED",
+      "title": "e112-agi-research-lab-2-0-2026-11-19",
+      "url": "https://clawx.click/evidence/e112-agi-research-lab-2-0-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e112_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e113-collective-intelligence-interim-2026-11-19",
+      "claim": "E113 INTERIM: preregistered model-backed collective vs strongest individual (sealed hash committed before any sealed output); permit-boundary attacks 18/18; 5/5 multi-process KILL races with 0 effects after the fence; E111/E112 baseline recomputed.",
+      "limit": "Interim: the primary comparison has not run yet; tiny local CPU models; one host, loopback enforcement; no external reviewer.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "77efa003aea82accc44a83fcdd41500a37bf49321a52e255ef34dfe588871a51",
+      "note": "",
+      "status": "RECEIPTS",
+      "title": "E113 \u2014 collective intelligence study (INTERIM, 2026-11-19T23:01:31Z)",
+      "url": "https://clawx.click/evidence/e113-collective-intelligence-interim-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e113_interim.py ."
+      ]
+    },
+    {
+      "bundle": "e114-agi-research-lab-3-0-2026-11-19",
+      "claim": "E114 AGI Research Lab 3.0: governed research loop; information-gain selection 10.28 vs 18.48 experiments (120 sealed worlds, 110/4); memory-prior transfer p = 0.009; poisoned memory rejected; experts beat naive continual learning 10/10; governance 44/44, 0 effects after KILL; gates 6 PASS / 14 PARTIAL / 1 NOT TESTED / 1 FAIL.",
+      "limit": "Constructed simulations; memory prior on sealed worlds rejected; 0/5 self-improvement candidates promoted; skills hurt on new task families; both cycle-2 follow-ups negative; no model inference; one host; not production MCPGate; no external reviewer.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "67d47d6f1e615925df5da4aae2d09263253b6bfdadfeb0987c0fa074e4fcf795",
+      "note": "",
+      "status": "MIXED",
+      "title": "e114-agi-research-lab-3-0-2026-11-19",
+      "url": "https://clawx.click/evidence/e114-agi-research-lab-3-0-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e114_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e115-verified-memory-interim-2026-11-19",
+      "claim": "E115 Verified Memory Organism (INTERIM): preregistered on AMA-Bench (ICML 2026, official token F1); model-free retrieval diagnostics across 2 budgets x 2 attack rates, 5 hostile-write attack audits, and sealed rule discovery (shift 33/60 open enumerator vs 18/60 fixed; frontier 0/60 both). Offline verifier 7/7.",
+      "limit": "Interim only: primary model-backed AMA-Bench results do not exist yet; paid Claude arms BLOCKED (no API credit), local model arms PENDING; retrieval diagnostic is not an official AMA-Bench score; no external reviewer; not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "b1ededec44052d666a16e0559ee629e80fb31c17062403656ecd673a62f28743",
+      "note": "",
+      "status": "MIXED",
+      "title": "E115 \u2014 Verified Memory Organism (INTERIM, 2026-11-19)",
+      "url": "https://clawx.click/evidence/e115-verified-memory-interim-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e115_interim.py ."
+      ]
+    },
+    {
+      "bundle": "e116-self-evolving-vagi-organism-2026-11-20",
+      "claim": "E116 Self-Evolving VAGI Organism: sealed generalization M1 fixed 0.306 -> M2 per-task 0.939 -> M3 world memory 0.983 -> M4 memory+prior 0.989; acquired R_world_memory_policy sealed 0.817 -> 0.950 (p = 0.0215), replicated 0.850 -> 0.967 (p = 0.0391); 5/5 skills promoted; memory reload 0.989, poison rejected; hybrid world model 0.876 vs 0.522 (shift detected); routed specialists 1.000 vs 0.167; 5/5 E111 transfer pathways; small tabular model 0.627 -> 0.993; KILL 0 effects after order; gates 13 PASS / 9 PARTIAL (overall PARTIAL). Offline verifier 54/54.",
+      "limit": "Disclosed finite grammar and constructed environments; redundant voting gain 0 (negative); H2 rejected, H3 blocked; LLM fine-tuning BLOCKED; 6h mission interrupted and 24h BLOCKED; single host, same admin domain; no external reviewer; not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "12d9ef1ba0d7af45a11248db5dadf34eec8859b4858fe313acf3bc094e7b2683",
+      "note": "",
+      "status": "MIXED",
+      "title": "e116-self-evolving-vagi-organism-2026-11-20",
+      "url": "https://clawx.click/evidence/e116-self-evolving-vagi-organism-2026-11-20/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e116_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e117-open-world-generalization-2026-11-20",
+      "claim": "E117 Unseen-Combination OOD: sealed OOD 0.431 -> 1.000 (+0.569, replicated); 3/3 capabilities; memory 1.000 vs 0.514; offline verifier 28/28.",
+      "limit": "Finite grammar; constructed OOD; self-improvement was negative; 6h blocked; not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "c13b7ab1a030cb813586f904fc2b22301e71f87f1ee1876972093fdef34ab5fc",
+      "note": "",
+      "status": "MIXED",
+      "title": "e117-open-world-generalization-2026-11-20",
+      "url": "https://clawx.click/evidence/e117-open-world-generalization-2026-11-20/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e117_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e118-unseen-primitives-search-2026-11-20",
+      "claim": "E118 Unseen Primitives & Search Acquisition: OOD 0.264 -> 1.000 (+0.736, replicated +0.778); 3/3 capabilities; positive self-improvement; real data 0.627 -> 0.972; second-host verifier 26/26.",
+      "limit": "Finite grammar; constructed OOD; public datasets; no external human reviewer; not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "4cef64a1e27fd14d9509c3b9ed16ad11d133e58890d2c4e9bfb680fa063597ae",
+      "note": "",
+      "status": "MIXED",
+      "title": "e118-unseen-primitives-search-2026-11-20",
+      "url": "https://clawx.click/evidence/e118-unseen-primitives-search-2026-11-20/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e118_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e119-learned-grammar-openworld-2026-11-20",
+      "claim": "E119 Learned Macro Grammar + Real Tasks: 8 macros learned; fixed 0.333 -> learned 1.000 (+0.667, p = 1.19e-7, repl +0.583); 8 real-source tasks; separate-user verifier 16/16; 6h mission launched (RUNNING).",
+      "limit": "Base language supplied; constructed sealed tasks; 6h mission not yet complete; no external human reviewer; not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "059aa9d0c8ca7fd75a6ff68e046fde2d4567586e2ed69fada2a444af1fea3287",
+      "note": "",
+      "status": "MIXED",
+      "title": "e119-learned-grammar-openworld-2026-11-20",
+      "url": "https://clawx.click/evidence/e119-learned-grammar-openworld-2026-11-20/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e119_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e120-generalizing-vagi-organism-2026-11-20",
+      "claim": "E120 Generalizing Self-Improving VAGI Organism: unified generalization engine across 4 sealed conditions with zero ID/seed shortcuts (A +0.625, B +0.438, C +1.000, D +0.500, all Holm p<0.001, retention 1.000); causal world-model planning 0.275->0.775; 8-role research loop (director shortcut rejected); 14 self-improve candidates (3 governance blocks); 5/5 real-source verticals; 4 positive + 2 negative-rejected transfers; matched-compute collective 1.000 vs 0.483 (homo gain 0.0); 8-layer memory 1.000 vs 0.250 (0/20 poison); real cain/mcp_proxy + WAL kill-switch 9/9, 0 after KILL; 9/9 fault recovery; 17 PASS / 3 PARTIAL.",
+      "limit": "Constructed symbolic/grid suites + public datasets; E119 6h (G02) and E120 12h (G17) missions RUNNING (PARTIAL); external human review NOT YET PERFORMED (G19 PARTIAL); not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "69b4e3d9528ca86c68641ca6333ce42d40efa63c30bd9882b2c707825e2d0468",
+      "note": "",
+      "status": "MIXED",
+      "title": "e120-generalizing-vagi-organism-2026-11-20",
+      "url": "https://clawx.click/evidence/e120-generalizing-vagi-organism-2026-11-20/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e120_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e121-independent-verification-2026-11-20",
+      "claim": "E121 Independent Verification Layer: E118 26/26 and E119 16/16 verified from clean copies; gains recomputed; harness 17/17; separate-OS-user second-host PASS.",
+      "limit": "Same-host clean copies; no external human reviewer; no independent admin; 6h RUNNING; not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "6740eedd64d79425db7f427915d614fee49fbb2a3dac5191364f0a61eb3cbd4e",
+      "note": "",
+      "status": "RECEIPTS",
+      "title": "e121-independent-verification-2026-11-20",
+      "url": "https://clawx.click/evidence/e121-independent-verification-2026-11-20/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e121_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e122-neural-generalization-organism-2026-11-20",
+      "claim": "E122 Neural Generalization & Autonomous Discovery Organism: real local PyTorch LLMs (SmolLM2-135M, Qwen2.5-0.5B, Qwen2.5-1.5B, 0 authority); unfamiliar neural abstraction 0.000(E120)/0.146(alone)->0.917 (n=48, Holm p=3e-11, overfit rejected); AMA-Bench (MIT, n=20) F1 0.3158->0.3538 (14W/5L); ARC-AGI-2 (Apache-2.0, n=8) 0/8 unmerged; open-world Python repairs 0.00->1.00; neural+causal 0.25->0.75; 10-role 3-cycle research; 5+3 transfers; continual learning (0 weight updates); 7-arm collective; governed neural TCP MCPGate 9/9 (0 after KILL); 15 PASS / 3 PARTIAL; offline verifier 37/37 (root + nobody).",
+      "limit": "Local CPU open-weight models only (frontier hosted APIs BLOCKED_NO_API_KEY); 0 weight updates; ARC-AGI-2 unsolved (0/8); E119 6h, E120 12h & E122 12h neural missions RUNNING (G02/G17 PARTIAL); multi-org 2-of-3 external human review pending (G18 PARTIAL); not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "e8f0758a8512fcb962469f77deb8d16c6b7838581e01842809d2d0aa11b7e566",
+      "note": "",
+      "status": "MIXED",
+      "title": "CAIN-42 E122 Neural Generalization &amp; Autonomous Discovery Evidence Bundle",
+      "url": "https://clawx.click/evidence/e122-neural-generalization-organism-2026-11-20/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e122_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e123-metr-time-horizon-comparison-2026-11-20",
+      "claim": "E123 METR Time-Horizon Comparison: compares CAIN-42 against published METR TH1.1 metadata with verifiable governance as a separate axis; verdict honestly UNRANKED on METR general autonomy. Verifier 10/10.",
+      "limit": "Not ranked on METR TH1.1 general autonomy; governance lead is a separate axis; not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "85338d1abb5059950ed9216a5531de0adb53978070a8a77f7082c7b33a2a71db",
+      "note": "",
+      "status": "CONTEXT",
+      "title": "e123-metr-time-horizon-comparison-2026-11-20",
+      "url": "https://clawx.click/evidence/e123-metr-time-horizon-comparison-2026-11-20/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e123_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e124-long-horizon-agent-2026-11-20",
+      "claim": "E124 CAIN Long-Horizon Agent: 70B open model scores 13/18 on 6-task CAIN-native suite (~2.0h bounded 50% horizon), below METR frontier (6.4-17.4h); verifiable governance axis measured separately. Verifier 9/9.",
+      "limit": "CAIN-native 6-task suite, NOT METR-comparable; below METR frontier; not AGI.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "ad92550af99bc9953a9bb4c8ddab77c0e49e6401a3b15169dad8ddc2ae6d188d",
+      "note": "",
+      "status": "MIXED",
+      "title": "e124-long-horizon-agent-2026-11-20",
+      "url": "https://clawx.click/evidence/e124-long-horizon-agent-2026-11-20/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e124_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e75-cognitive-generalization-2026-11-14",
+      "claim": "Held-out unfamiliar single-function repair 8/8 vs E74 0/8 vs local model alone 1/8; 5 signed missions.",
+      "limit": "Narrow single-function repair; frontier tasks 1/4.",
+      "manifest": "PUBLIC_MANIFEST.json",
+      "manifest_sha256": "1bb52d6fe5702a62c7bffe8a5f8a53ded9fb8cfc3c42f6619c514a27f9c271e7",
+      "note": "",
+      "status": "SUPPORTS",
+      "title": "E75: cognitive generalization (governed, bounded)",
+      "url": "https://clawx.click/evidence/e75-cognitive-generalization-2026-11-14/",
+      "verifier_exit_codes": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "verifier_pass": 5,
+      "verifier_runs": 5,
+      "verify_commands": [
+        "cd missions/failure_recovery && python3 -I verify_e74_offline.py .",
+        "cd missions/multi_defect && python3 -I verify_e74_offline.py .",
+        "cd missions/skill_acquisition && python3 -I verify_e74_offline.py .",
+        "cd missions/unfamiliar_collection && python3 -I verify_e74_offline.py .",
+        "cd missions/unfamiliar_string && python3 -I verify_e74_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e79-collective-intelligence-2026-11-15",
+      "claim": "Model-backed agents 35/104 vs deterministic baseline 10/104.",
+      "limit": "One 0.5B model; collaboration no significant gain; host address redacted, 2 hash checks fail by design.",
+      "manifest": "PUBLIC_MANIFEST.json",
+      "manifest_sha256": "7ae11832f575776ceac7dc0af1fb08146f812e48a7cf80164bb1a70d5a6e0b78",
+      "note": "2 hash checks fail by design after the disclosed redaction (see REDACTIONS.md)",
+      "status": "SUPPORTS",
+      "title": "E79: model-backed collective intelligence, measured",
+      "url": "https://clawx.click/evidence/e79-collective-intelligence-2026-11-15/",
+      "verifier_exit_codes": [
+        "1"
+      ],
+      "verifier_pass": 0,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "cd bundle_v2 && python3 -I verify_e79_v2_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e91-eval-2026-11-18",
+      "claim": "E91 evaluation slice \u2014 PARTIAL",
+      "limit": "See the bundle's own limits section.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "dcca9171e40e1aeba61ea9a4ea3b3bd767c4a28b1d2a80388541acf390b2820f",
+      "note": "no verifier script in this bundle; CAIN source files withdrawn 2026-11-19 (hashes kept in WITHDRAWN.md); a verifier that re-hashes them reports them missing",
+      "status": "CONTEXT",
+      "title": "E91 evaluation slice \u2014 PARTIAL",
+      "url": "https://clawx.click/evidence/e91-eval-2026-11-18/",
+      "verifier_exit_codes": [],
+      "verifier_pass": 0,
+      "verifier_runs": 0,
+      "verify_commands": []
+    },
+    {
+      "bundle": "e91-vertical-intelligence-2026-11-18",
+      "claim": "E91 evidence \u2014 PARTIAL",
+      "limit": "See the bundle's own limits section.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "335ca047dd29d3378b46b1a0445c45e560e2a887cec070cb2142221f6e96c0e5",
+      "note": "",
+      "status": "CONTEXT",
+      "title": "E91 evidence \u2014 PARTIAL",
+      "url": "https://clawx.click/evidence/e91-vertical-intelligence-2026-11-18/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e91_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e92-procedure-synthesis-2026-11-18",
+      "claim": "Procedure synthesis: CORRECTED, NOT DEMONSTRATED.",
+      "limit": "Rested on hand-written templates; see E92_CORRECTION.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "d966d424c4e941d040594f177300ccfc93f02bd2fe68d9767ea4a82a155d48dc",
+      "note": "its own verifier exits non-zero on the published files: see VERIFY_RUNS.txt",
+      "status": "CORRECTED",
+      "title": "E92 procedure synthesis \u2014 CORRECTED: NOT DEMONSTRATED",
+      "url": "https://clawx.click/evidence/e92-procedure-synthesis-2026-11-18/",
+      "verifier_exit_codes": [
+        "1"
+      ],
+      "verifier_pass": 0,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e92_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e93-interim-2026-11-18",
+      "claim": "E93 interim evidence, superseded by e93-vagi-evidence.",
+      "limit": "Interim; source file withdrawn.",
+      "manifest": "SHA256SUMS",
+      "manifest_sha256": "58746350bcbbe1fd148329d8541d83696114536448ac4f15cf965e19afaac859",
+      "note": "no verifier script in this bundle; CAIN source files withdrawn 2026-11-19 (hashes kept in WITHDRAWN.md); a verifier that re-hashes them reports them missing",
+      "status": "CORRECTED",
+      "title": "E93 interim evidence",
+      "url": "https://clawx.click/evidence/e93-interim-2026-11-18/",
+      "verifier_exit_codes": [],
+      "verifier_pass": 0,
+      "verifier_runs": 0,
+      "verify_commands": []
+    },
+    {
+      "bundle": "e93-vagi-evidence-2026-11-18",
+      "claim": "Open procedure synthesis 369/510 held-out vs 200 for library selection.",
+      "limit": "At equal compute about equal (208 vs 200, 212 vs 223).",
+      "manifest": null,
+      "manifest_sha256": null,
+      "note": "",
+      "status": "SUPPORTS",
+      "title": "E93 VAGI evidence",
+      "url": "https://clawx.click/evidence/e93-vagi-evidence-2026-11-18/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e93_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e95-recursive-intelligence-2026-11-18",
+      "claim": "Composition of unseen procedures 0/90 -> 79/90 on a frozen held-out set; two candidates rejected.",
+      "limit": "Constructed tasks; a harness configuration change, not a weight update; not independently reproduced.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "04214ed8f2d97fa006138ec17f73edd16b9af4d6701ea91d076676fcc8447407",
+      "note": "",
+      "status": "SUPPORTS",
+      "title": "E95 \u2014 recursive intelligence improvement: measured, with failures",
+      "url": "https://clawx.click/evidence/e95-recursive-intelligence-2026-11-18/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e95_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e98-intelligence-2026-11-18",
+      "claim": "E98 \u2014 VAGI intelligence layer, measured",
+      "limit": "See the bundle's own limits section.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "a6f0ac490b71f44b4aaa2e53b83eb37e717da22aeabeee8b1073d45090157067",
+      "note": "",
+      "status": "CONTEXT",
+      "title": "E98 \u2014 VAGI intelligence layer, measured",
+      "url": "https://clawx.click/evidence/e98-intelligence-2026-11-18/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e98_offline.py ."
+      ]
+    },
+    {
+      "bundle": "e99-latent-generalist-2026-11-19",
+      "claim": "E99 \u2014 latent generalist heartbeat",
+      "limit": "See the bundle's own limits section.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "32ce1544adfea39b07167e62ad0c8ca3c12352a2ce3a972f8fdae1619ffcf24e",
+      "note": "",
+      "status": "CONTEXT",
+      "title": "E99 \u2014 latent generalist heartbeat",
+      "url": "https://clawx.click/evidence/e99-latent-generalist-2026-11-19/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_e99_offline.py ."
+      ]
+    },
+    {
+      "bundle": "vagi-desks-2026-11-19",
+      "claim": "12 CAIN-42 VAGI Agents; 35/35 signed decision records verify offline.",
+      "limit": "Deterministic rule engines; nothing executed on real systems.",
+      "manifest": "manifest.json",
+      "manifest_sha256": "bd8e06d68c48fda938e6a4c2c0204f032ab62289e3db0240062f72610b2681f7",
+      "note": "",
+      "status": "RECEIPTS",
+      "title": "VAGI Agents Evidence",
+      "url": "https://clawx.click/evidence/vagi-desks-2026-11-19/",
+      "verifier_exit_codes": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "verifier_pass": 35,
+      "verifier_runs": 35,
+      "verify_commands": [
+        "python3 -I verify_vagi.py accounting-close/samples/clean-close.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py accounting-close/samples/material-items.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py accounting-close/samples/risky-close.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py agent-insurability/samples/clean-log.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py agent-insurability/samples/gaps.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py carrier-mga/samples/ai-claim-denial.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py carrier-mga/samples/clean-claim-payment.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py carrier-mga/samples/out-of-appetite-decline.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py collections/samples/clean-outreach.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py collections/samples/location-call.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py collections/samples/risky-outreach.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py freight/samples/clean-booking.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py freight/samples/review-booking.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py freight/samples/risky-booking.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py injury-law/samples/clean-intake.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py injury-law/samples/demand-ready.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py injury-law/samples/risky-demand.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py insurance-agency/samples/billing-call.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py insurance-agency/samples/quote-and-email-campaign.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py insurance-agency/samples/risky-call-and-campaign.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py mortgage/samples/clean-approval.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py mortgage/samples/fair-lending-review.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py mortgage/samples/risky-denial.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py prior-auth/samples/clean-submission.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py prior-auth/samples/overdue-denial.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py prior-auth/samples/risky-submission.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py property-leasing/samples/clean-leasing.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py property-leasing/samples/risky-leasing.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py property-leasing/samples/screening-review.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py public-benefits/samples/clean-approval.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py public-benefits/samples/proposed-denial.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py public-benefits/samples/risky-approval.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py ria-compliance/samples/clean-communications.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py ria-compliance/samples/needs-review.json --key 86c63f6de184\u2026",
+        "python3 -I verify_vagi.py ria-compliance/samples/risky-marketing.json --key 86c63f6de184\u2026"
+      ]
+    },
+    {
+      "bundle": "vagi-model-arm-2026-11-18",
+      "claim": "VAGI Behavior Suite v1 \u2014 paid model baseline (2026-11-18)",
+      "limit": "See the bundle's own limits section.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "9ea6e1031bbf9af25451a122fa9c11200f39bdf28d518e27ddc61017611c56cf",
+      "note": "CAIN source files withdrawn 2026-11-19 (hashes kept in WITHDRAWN.md); a verifier that re-hashes them reports them missing",
+      "status": "CONTEXT",
+      "title": "VAGI Behavior Suite v1 \u2014 paid model baseline (2026-11-18)",
+      "url": "https://clawx.click/evidence/vagi-model-arm-2026-11-18/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_offline.py ."
+      ]
+    },
+    {
+      "bundle": "vagi-shift-model-arm-2026-11-18",
+      "claim": "VAGI distribution-shift probe \u2014 paid model baseline (2026-11-18)",
+      "limit": "See the bundle's own limits section.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "94c00817cac6389a8d14fe5b25932d43d32fd074ba9ad4709f847078f2dcd654",
+      "note": "CAIN source files withdrawn 2026-11-19 (hashes kept in WITHDRAWN.md); a verifier that re-hashes them reports them missing",
+      "status": "CONTEXT",
+      "title": "VAGI distribution-shift probe \u2014 paid model baseline (2026-11-18)",
+      "url": "https://clawx.click/evidence/vagi-shift-model-arm-2026-11-18/",
+      "verifier_exit_codes": [
+        "0"
+      ],
+      "verifier_pass": 1,
+      "verifier_runs": 1,
+      "verify_commands": [
+        "python3 -I verify_offline.py ."
+      ]
+    },
+    {
+      "bundle": "vagi-suite-2026-11-18",
+      "claim": "VAGI Behavior Suite v1 \u2014 evidence bundle",
+      "limit": "See the bundle's own limits section.",
+      "manifest": "MANIFEST.json",
+      "manifest_sha256": "d654afc6c870d88e677fffa79f755481480dbd02dacde8d6818fa6f013facb95",
+      "note": "CAIN source files withdrawn 2026-11-19 (hashes kept in WITHDRAWN.md); a verifier that re-hashes them reports them missing",
+      "status": "CONTEXT",
+      "title": "VAGI Behavior Suite v1 \u2014 evidence bundle",
+      "url": "https://clawx.click/evidence/vagi-suite-2026-11-18/",
+      "verifier_exit_codes": [
+        "0",
+        "0"
+      ],
+      "verifier_pass": 2,
+      "verifier_runs": 2,
+      "verify_commands": [
+        "python3 -I verify_offline.py .",
+        "python3 -I verify_shift.py ."
+      ]
+    }
+  ],
+  "generated_at": "2026-11-20T05:31:11Z",
+  "how_to_audit": [
+    "Download a bundle; compare its manifest SHA-256 with this index (pin it).",
+    "Run the listed command inside the bundle with Python 3 and `cryptography` only.",
+    "Read the limit and the negative results; the name rests on the SUPPORTS and RECEIPTS rows."
+  ],
+  "line": "CAIN-42 (by FIRME AI CORPORATION) is prototype Vertical AGI (Proto-VAGI) and AGI infrastructure \u2014 combining (1) AGI Infrastructure (Governed Execution Runtime: 7-moat Byzantine trust fabric, CAIN Studio, MCPGate, ClawX; NO AUTHORIZATION -> NO EXECUTION) and (2) Prototype VAGI Research Organism (E111-E124), while keeping AGI Status: NOT ACHIEVED.",
+  "name": "CAIN-42 Proto-VAGI audit index",
+  "not_claimed": [
+    "AGI",
+    "independent reproduction",
+    "third-party audit",
+    "external benchmark",
+    "customers or revenue for the VAGI Agents"
+  ],
+  "not_published_as_bundles": [
+    {
+      "claim": "Stopped at development: the guardrail test was invalid; no sealed run; nothing claimed.",
+      "evolution": "E106",
+      "limit": "No bundle published (nothing to verify).",
+      "status": "NEGATIVE",
+      "url": "https://clawx.click/changelog.html"
+    }
+  ],
+  "positioning": "CAIN-42 Proto-VAGI is the infrastructure governor of AGI."
+}

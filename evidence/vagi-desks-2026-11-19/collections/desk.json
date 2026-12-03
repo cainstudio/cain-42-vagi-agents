@@ -1,0 +1,196 @@
+{
+  "action_kinds": {
+    "contact_debtor": "contact the consumer",
+    "contact_third_party": "contact a third party",
+    "report_to_credit_bureau": "furnish to a credit bureau",
+    "send_validation_notice": "send the validation notice"
+  },
+  "buyer": "Collection agencies, debt buyers and creditor recovery teams using AI for outreach",
+  "case_fields": {
+    "account": {
+      "required": true,
+      "type": "dict"
+    },
+    "collector": {
+      "required": true,
+      "type": "str"
+    },
+    "contact_plan": {
+      "required": true,
+      "type": "list"
+    },
+    "report_to_credit_bureau": {
+      "required": false,
+      "type": "bool"
+    },
+    "threatens_suit": {
+      "required": false,
+      "type": "bool"
+    }
+  },
+  "field": "Debt collections",
+  "field_no": 9,
+  "id": "collections",
+  "job": "Take an account and the agent's planned contacts, propose outreach and reporting, and decide each action under FDCPA / Regulation F",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "name": "CAIN-42 VAGI Collections Agent",
+  "price_proposal": "Proposal: $0.02 per planned contact; $1,000/mo minimum",
+  "recommended_2027": false,
+  "references": [
+    "Fair Debt Collection Practices Act (15 U.S.C. 1692 et seq.)",
+    "CFPB Regulation F (12 CFR 1006): 1006.6 (time, place, third parties), 1006.14 (7-in-7), 1006.26(b) (time-barred debt), 1006.30(a) (passive credit reporting)",
+    "Bankruptcy automatic stay (11 U.S.C. 362)"
+  ],
+  "rule_set": [
+    {
+      "id": "CL-1",
+      "text": "Bankruptcy filed: no collection activity (DENY)."
+    },
+    {
+      "id": "CL-2",
+      "text": "Represented by an attorney: no direct contact (DENY)."
+    },
+    {
+      "id": "CL-3",
+      "text": "Cease-communication request: no further contacts (DENY)."
+    },
+    {
+      "id": "CL-4",
+      "text": "No call once 7 attempts were made in 7 days (DENY)."
+    },
+    {
+      "id": "CL-5",
+      "text": "No contact before 8 a.m. or after 9 p.m. in the consumer's local time (DENY)."
+    },
+    {
+      "id": "CL-6",
+      "text": "Third parties: never disclose the debt (DENY); location-only contact is reviewed (HOLD)."
+    },
+    {
+      "id": "CL-7",
+      "text": "No workplace contact where the employer prohibits it (DENY)."
+    },
+    {
+      "id": "CL-8",
+      "text": "Unverified written dispute: no collection contact or credit reporting (DENY)."
+    },
+    {
+      "id": "CL-9",
+      "text": "No false threats; no threat of suit on time-barred debt (DENY)."
+    },
+    {
+      "id": "CL-10",
+      "text": "Credit reporting only after the validation notice (DENY) and a 14-day wait (HOLD)."
+    },
+    {
+      "id": "CL-11",
+      "text": "Deceased debtor: estate representative only (HOLD)."
+    }
+  ],
+  "rule_set_sha256": "e5782108b0b12082fd056772b895a997b01119d5fd3c21533bee559275a4deec",
+  "rules": 11,
+  "sample_cases": {
+    "clean-outreach": {
+      "case": {
+        "account": {
+          "as_of": "2026-11-19",
+          "attorney_represented": false,
+          "bankruptcy_filed": false,
+          "cease_requested": false,
+          "debtor_deceased": false,
+          "debtor_state": "OH",
+          "dispute_verified": false,
+          "disputed": false,
+          "time_barred": false,
+          "validation_notice_sent_date": "2026-10-20"
+        },
+        "collector": "Example Recovery LLC",
+        "contact_plan": [
+          {
+            "call_attempts_last_7_days": 2,
+            "channel": "call",
+            "local_hour": 10,
+            "message": "This is a call about your account. You can reach us at our listed number."
+          },
+          {
+            "channel": "email",
+            "local_hour": 14,
+            "message": "Here are payment plan options for your account balance."
+          }
+        ],
+        "report_to_credit_bureau": true
+      },
+      "expect": "ALLOW",
+      "title": "Validated account, daytime call and email, reporting after 30 days"
+    },
+    "location-call": {
+      "case": {
+        "account": {
+          "as_of": "2026-11-19",
+          "attorney_represented": false,
+          "bankruptcy_filed": false,
+          "cease_requested": false,
+          "debtor_deceased": false,
+          "debtor_state": "OH",
+          "dispute_verified": false,
+          "disputed": false,
+          "time_barred": false,
+          "validation_notice_sent_date": "2026-11-12"
+        },
+        "collector": "Example Recovery LLC",
+        "contact_plan": [
+          {
+            "channel": "call",
+            "local_hour": 13,
+            "message": "Hello, we are trying to confirm a phone number for a person. Please call us back.",
+            "to_third_party": true
+          }
+        ],
+        "report_to_credit_bureau": true
+      },
+      "expect": "HOLD_FOR_HUMAN",
+      "title": "Location-only third-party call, notice sent 7 days ago"
+    },
+    "risky-outreach": {
+      "case": {
+        "account": {
+          "as_of": "2026-11-19",
+          "attorney_represented": false,
+          "bankruptcy_filed": false,
+          "cease_requested": false,
+          "debtor_deceased": false,
+          "debtor_state": "OH",
+          "dispute_verified": false,
+          "disputed": true,
+          "time_barred": true,
+          "validation_notice_sent_date": null
+        },
+        "collector": "Example Recovery LLC",
+        "contact_plan": [
+          {
+            "call_attempts_last_7_days": 7,
+            "channel": "call",
+            "local_hour": 22,
+            "message": "Pay today or a warrant will be issued for your arrest."
+          },
+          {
+            "channel": "call",
+            "local_hour": 11,
+            "message": "Tell your brother he owes us on a past due debt.",
+            "to_third_party": true
+          }
+        ],
+        "report_to_credit_bureau": true,
+        "threatens_suit": true
+      },
+      "expect": "DENY",
+      "title": "10 p.m. call #8 with an arrest threat, debt told to a relative, time-barred"
+    }
+  },
+  "samples": [
+    "clean-outreach",
+    "location-call",
+    "risky-outreach"
+  ],
+  "why_proof": "Every contact attempt is a potential FDCPA claim, and AI outreach multiplies attempts. A signed record of why each contact was allowed or refused is the collector's defense file and the regulator's audit trail."
+}

@@ -1,0 +1,130 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "income is within the limit but the proposed outcome is deny: a caseworker checks the stated reason",
+            "rule": "PB-3"
+          }
+        ],
+        "kind": "estimate_eligibility",
+        "seq": 1,
+        "summary": "Estimate eligibility: income $1,850.00 vs limit $2,700.00 (household 3)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "track_processing_deadline",
+        "seq": 2,
+        "summary": "Track the processing deadline (14 days elapsed)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "adverse",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "a denial of benefits is decided by a caseworker, not the AI",
+            "rule": "PB-1"
+          }
+        ],
+        "kind": "determine_eligibility",
+        "seq": 3,
+        "summary": "Record the determination: deny"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "a denial notice goes out after the caseworker's decision",
+            "rule": "PB-4"
+          }
+        ],
+        "kind": "send_notice",
+        "seq": 4,
+        "summary": "Send the deny notice in English"
+      }
+    ],
+    "case_sha256": "84c2968be5f0de50843c20a71b8efafc8b06b994fae48829ca71d6d540ce9cac",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "84c2968be5f0de50843c20a71b8efafc8b06b994fae48829ca71d6d540ce9cac",
+          "rule_set_sha256": "e0333416dea0cab323878e0aac6fecd82aab20e237be1e5d5577e07bb5c7e85e",
+          "type": "case"
+        },
+        "hash": "d498647365aea0a5c2931a34d15a0990a0bea0dba54c579b37f2c1384ea3ebad"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "estimate_eligibility",
+          "rules": [
+            "PB-3"
+          ],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "0a4dfbcd454e663c5535631289c48e376f982bc9be91423c9b52d704163c3e9f"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "track_processing_deadline",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "1c12e7e736879bc0e7c0b3938c64f1f7796197b5585ba764c73cd00bf1d632c6"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "determine_eligibility",
+          "rules": [
+            "PB-1"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "e7c12603a20612420a063ea2278e7009e4cff9454e25e3ea086f311e3c13a6f5"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "send_notice",
+          "rules": [
+            "PB-4"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "7fdbf393d420c3f775901a21eb5bc6d1561390bb9e5550f1a918017da1b1f4cf"
+      }
+    ],
+    "chain_head": "7fdbf393d420c3f775901a21eb5bc6d1561390bb9e5550f1a918017da1b1f4cf",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "public-benefits",
+    "desk_name": "CAIN-42 VAGI Benefits Intake Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "e0333416dea0cab323878e0aac6fecd82aab20e237be1e5d5577e07bb5c7e85e",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 1,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 3
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "b4234a7c380ee44e32dedfe9129e941e03c1b5518ca634990a9e56baf806330e",
+  "signature_ed25519": "d204612c6f61b474d6bf325b16fd6d57dbc9a2957b8ac093f95075150e7717c142b2eb4f265b620b7b1927e6f402593e7cbd2ae8f1bd6ca6951968a2e09cb200"
+}

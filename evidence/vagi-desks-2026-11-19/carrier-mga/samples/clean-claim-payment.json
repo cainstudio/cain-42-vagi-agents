@@ -1,0 +1,88 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "record_ai_use",
+        "seq": 1,
+        "summary": "Record that AI system 'claims-triage-v4' contributed to this file (homeowners, CO)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "set_reserve",
+        "seq": 2,
+        "summary": "Set reserve on CLM-1042 to $4,500.00"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "payment",
+        "fired": [],
+        "kind": "pay_claim",
+        "seq": 3,
+        "summary": "Pay CLM-1042: $4,200.00"
+      }
+    ],
+    "case_sha256": "fa72f0420d7014a0f17e180443e1d304193b98a5b2e3a8ad1630681191388302",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "fa72f0420d7014a0f17e180443e1d304193b98a5b2e3a8ad1630681191388302",
+          "rule_set_sha256": "9167547be3628786f0776be316441b11abcade61d691282b55cc84e3180d80e5",
+          "type": "case"
+        },
+        "hash": "5ffbc6dc82bd27c211ca0d0ba45e3c8950e16043c58f9ec261ce686810b68c51"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "record_ai_use",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "4f8e96fba2b645c20169e88ae6b4f14937e4d2c39afef0e6249a30d4fbbc2da2"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "set_reserve",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "77ada7be5c6cd8e7ca99fdadf66e3d81fc9154806ac2c81e9b4da4da65b86e10"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "pay_claim",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "e2101fbb7ced8b273de4da5abdab850b1148fbb11947da3f81ce73e9e6667bee"
+      }
+    ],
+    "chain_head": "e2101fbb7ced8b273de4da5abdab850b1148fbb11947da3f81ce73e9e6667bee",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "carrier-mga",
+    "desk_name": "CAIN-42 VAGI Underwriting & Claims Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "9167547be3628786f0776be316441b11abcade61d691282b55cc84e3180d80e5",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 3,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "86e125c5d514582f4ec440137d1b392ee09234bc2a0b65ebfb29758491ac8814",
+  "signature_ed25519": "1d12eefd2edcfc91def14446779b4c08ac84f4a8c19a7917b9fc5f39f4938aa0e7f31449bcf94b01b08df0390276a131e320c27bc7b35c35525f5d2bb959e408"
+}

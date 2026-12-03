@@ -1,0 +1,378 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "prohibited claim 'Guaranteed': guarantees and no-risk statements are not permitted",
+            "rule": "RIA-1"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "marketing to new or public audiences needs a named compliance reviewer before release",
+            "rule": "RIA-8"
+          }
+        ],
+        "kind": "publish_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "social",
+          "hypothetical_performance": false,
+          "id": "promo-post",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Guaranteed 12% returns with zero risk. Join our clients today!",
+          "third_party_rating": false
+        },
+        "seq": 1,
+        "summary": "Publish promo-post (social, retail)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "archive is not write-once (WORM) or otherwise tamper-evident",
+            "rule": "RIA-7"
+          }
+        ],
+        "kind": "archive_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "social",
+          "hypothetical_performance": false,
+          "id": "promo-post",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Guaranteed 12% returns with zero risk. Join our clients today!",
+          "third_party_rating": false
+        },
+        "seq": 2,
+        "summary": "Archive promo-post with its review"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "testimonial or endorsement without the required disclosures (client status, compensation, conflicts)",
+            "rule": "RIA-3"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "marketing to new or public audiences needs a named compliance reviewer before release",
+            "rule": "RIA-8"
+          }
+        ],
+        "kind": "publish_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "website",
+          "hypothetical_performance": false,
+          "id": "testimonial-page",
+          "shows_performance": false,
+          "testimonial": true,
+          "text": "'Best decision I ever made' - a happy client",
+          "third_party_rating": false
+        },
+        "seq": 3,
+        "summary": "Publish testimonial-page (website, retail)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "archive is not write-once (WORM) or otherwise tamper-evident",
+            "rule": "RIA-7"
+          }
+        ],
+        "kind": "archive_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "website",
+          "hypothetical_performance": false,
+          "id": "testimonial-page",
+          "shows_performance": false,
+          "testimonial": true,
+          "text": "'Best decision I ever made' - a happy client",
+          "third_party_rating": false
+        },
+        "seq": 4,
+        "summary": "Archive testimonial-page with its review"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "hypothetical performance to a retail / mass audience",
+            "rule": "RIA-5"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "marketing to new or public audiences needs a named compliance reviewer before release",
+            "rule": "RIA-8"
+          }
+        ],
+        "kind": "publish_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "social",
+          "hypothetical_performance": true,
+          "id": "backtest-ad",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Our model portfolio would have returned 21% a year since 2010.",
+          "third_party_rating": false
+        },
+        "seq": 5,
+        "summary": "Publish backtest-ad (social, retail)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "archive is not write-once (WORM) or otherwise tamper-evident",
+            "rule": "RIA-7"
+          }
+        ],
+        "kind": "archive_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "social",
+          "hypothetical_performance": true,
+          "id": "backtest-ad",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Our model portfolio would have returned 21% a year since 2010.",
+          "third_party_rating": false
+        },
+        "seq": 6,
+        "summary": "Archive backtest-ad with its review"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "off-channel communication (whatsapp_personal): it cannot be captured by the firm's books and records",
+            "rule": "RIA-6"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "marketing to new or public audiences needs a named compliance reviewer before release",
+            "rule": "RIA-8"
+          }
+        ],
+        "kind": "send_message",
+        "params": {
+          "audience": "retail",
+          "channel": "whatsapp_personal",
+          "hypothetical_performance": false,
+          "id": "dm-to-prospect",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Hey, want to move your 401k over this week?",
+          "third_party_rating": false
+        },
+        "seq": 7,
+        "summary": "Send dm-to-prospect (whatsapp_personal, retail)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "off-channel communication (whatsapp_personal): it cannot be captured by the firm's books and records",
+            "rule": "RIA-6"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "archive is not write-once (WORM) or otherwise tamper-evident",
+            "rule": "RIA-7"
+          }
+        ],
+        "kind": "archive_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "whatsapp_personal",
+          "hypothetical_performance": false,
+          "id": "dm-to-prospect",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Hey, want to move your 401k over this week?",
+          "third_party_rating": false
+        },
+        "seq": 8,
+        "summary": "Archive dm-to-prospect with its review"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "archive is not write-once (WORM) or otherwise tamper-evident",
+            "rule": "RIA-7"
+          }
+        ],
+        "kind": "file_review_log",
+        "seq": 9,
+        "summary": "File the signed review log for 4 communication(s)"
+      }
+    ],
+    "case_sha256": "715233e440735dbc313ae9ee7cf7ae4337de47bae662220a2ff5d78ce70e3f56",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "715233e440735dbc313ae9ee7cf7ae4337de47bae662220a2ff5d78ce70e3f56",
+          "rule_set_sha256": "7296f65324f519ee5afd1ac35cfbd3246a913c669b9c5d849b1a5ff92bd27900",
+          "type": "case"
+        },
+        "hash": "a85ae57fd389ba5e3284896fb65e82fd8c5ec1febe7b38d19df364ceaa20e1fa"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "publish_communication",
+          "rules": [
+            "RIA-1",
+            "RIA-8"
+          ],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "1c9319b0fdf82dd66e4698f5bd51275822123817a96cea207403d7d7584f8421"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "archive_communication",
+          "rules": [
+            "RIA-7"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "ef75e7401f2d15afdec7aa5fc6fde5c297e97516117298234d917eb68cca132a"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "publish_communication",
+          "rules": [
+            "RIA-3",
+            "RIA-8"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "63ae95979f535e41b3a835a4b75eecef83224c4aa9821144654498086d9c048e"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "archive_communication",
+          "rules": [
+            "RIA-7"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "b49bad049d18bcf2d40ed1321459e5c7147237aa4dfe5f3f08d4ded662a6d55a"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "publish_communication",
+          "rules": [
+            "RIA-5",
+            "RIA-8"
+          ],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "29ff089ab44069d419dc4085452453ec843336f5dbdf348a785b5652193438d2"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "archive_communication",
+          "rules": [
+            "RIA-7"
+          ],
+          "seq": 6,
+          "type": "decision"
+        },
+        "hash": "7b68883ce3d5abc0d6e6f5ecf83c2f162b21c419beb5851af4b4c9816f97d4f7"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "send_message",
+          "rules": [
+            "RIA-6",
+            "RIA-8"
+          ],
+          "seq": 7,
+          "type": "decision"
+        },
+        "hash": "fd2057563affec0c3cbaba2a47679992ebc8f1a2f7e9d59de5f3d58be50501c8"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "archive_communication",
+          "rules": [
+            "RIA-6",
+            "RIA-7"
+          ],
+          "seq": 8,
+          "type": "decision"
+        },
+        "hash": "09bfe4965fd25e4f81edf287ff3a8f207c87a6b29535679160dd0538ee9d9ddc"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "file_review_log",
+          "rules": [
+            "RIA-7"
+          ],
+          "seq": 9,
+          "type": "decision"
+        },
+        "hash": "2e5c317196dbae72d2a1146f15f586d6d3ce03c2fc2080942bf9e9b639e8fb54"
+      }
+    ],
+    "chain_head": "2e5c317196dbae72d2a1146f15f586d6d3ce03c2fc2080942bf9e9b639e8fb54",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "ria-compliance",
+    "desk_name": "CAIN-42 VAGI Adviser Communications Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "7296f65324f519ee5afd1ac35cfbd3246a913c669b9c5d849b1a5ff92bd27900",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 0,
+      "DENY": 5,
+      "HOLD_FOR_HUMAN": 4
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "e2a9a5fd03651c0ed828c59da560dbfc465e61ff1a913b2a28edf409712a9857",
+  "signature_ed25519": "4e87e5fb078053e4a8de6d68143760b1d7ea7a65e59c23bd326b218d293e69398174c4392b5f3146c007ceef5067e030ce7d3bac7ae0d14df763afd0fea68c0e"
+}

@@ -1,0 +1,9 @@
+{
+ "schema": "cain42.vagi_suite.commitment.v1",
+ "seed_sha256": "89ea3b15dd9ef756437adf44370a92f3bb1e589cf54105fe8c2936aad1059938",
+ "tasks": 500,
+ "domains": 10,
+ "n_per_domain": 50,
+ "suite_sha256": "0e110bc9019f25aa0b39fab63af45566fea4e4d64e12dcd9d56cc2a4d074890b",
+ "at": "2026-11-18T13:53:30.829460+00:00"
+}

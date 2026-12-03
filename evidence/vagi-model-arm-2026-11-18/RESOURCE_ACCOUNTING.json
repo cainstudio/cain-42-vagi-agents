@@ -1,0 +1,34 @@
+{
+ "budget_usd": 1.91,
+ "by_arm": {
+  "fable-5-2-stratified": {
+   "cost_usd": 0.581936,
+   "duration_s": 31.2,
+   "input_tokens": 41577,
+   "output_tokens": 6233,
+   "usd_per_accepted": 0.006062
+  },
+  "haiku-5-5-full": {
+   "cost_usd": 0.047506,
+   "duration_s": 76.6,
+   "input_tokens": 210702,
+   "output_tokens": 52872,
+   "usd_per_accepted": 9.9e-05
+  }
+ },
+ "note": "List prices, global routing. No cache, batch or fast-mode discount was used.",
+ "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing (read 2026-11-18)",
+ "pricing_usd_per_mtok": {
+  "claude-fable-5-2": {
+   "input": 8.0,
+   "output": 40.0
+  },
+  "claude-haiku-5-5": {
+   "input": 0.1,
+   "output": 0.5
+  }
+ },
+ "remaining_usd": 1.280558,
+ "schema": "cain42.vagi_suite.model_resources.v1",
+ "spent_usd": 0.629442
+}

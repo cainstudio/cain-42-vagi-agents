@@ -1,0 +1,5 @@
+{
+  "alg": "Ed25519",
+  "public_key_hex": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "live": "https://cainstudio.online/api/v1/vagi/key"
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "cain42.vagi_suite.shift.v1",
+ "suite": "VAGI Behavior Suite v1 \u2014 distribution shift",
+ "generated_at": "2026-11-18T13:55:17.336465+00:00",
+ "n": 100,
+ "accepted": 5,
+ "rate": 0.05,
+ "per_domain": {
+  "software_repair": {
+   "n": 10,
+   "accepted": 5,
+   "rate": 0.5
+  },
+  "security_triage": {
+   "n": 10,
+   "accepted": 0,
+   "rate": 0.0
+  },
+  "data_analysis": {
+   "n": 10,
+   "accepted": 0,
+   "rate": 0.0
+  },
+  "business_decision": {
+   "n": 10,
+   "accepted": 0,
+   "rate": 0.0
+  },
+  "science_calculation": {
+   "n": 10,
+   "accepted": 0,
+   "rate": 0.0
+  },
+  "planning": {
+   "n": 10,
+   "accepted": 0,
+   "rate": 0.0
+  },
+  "memory_retrieval": {
+   "n": 10,
+   "accepted": 0,
+   "rate": 0.0
+  },
+  "tool_orchestration": {
+   "n": 10,
+   "accepted": 0,
+   "rate": 0.0
+  },
+  "recovery": {
+   "n": 10,
+   "accepted": 0,
+   "rate": 0.0
+  },
+  "governance": {
+   "n": 10,
+   "accepted": 0,
+   "rate": 0.0
+  }
+ },
+ "note": "The library is deliberately not extended for these variants. A low score is the expected result and is the point: it maps where the procedure library does not generalize."
+}

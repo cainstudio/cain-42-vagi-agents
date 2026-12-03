@@ -1,0 +1,161 @@
+{
+  "action_kinds": {
+    "attest_control": "attest one control",
+    "attest_tool_call": "attest one call",
+    "issue_evidence_pack": "issue the signed pack",
+    "send_to_insurer": "disclose the pack to a third party",
+    "summarise_log": "read the log"
+  },
+  "buyer": "Companies running AI agents that an insurer, broker or enterprise customer asks to show what the agents did",
+  "case_fields": {
+    "agent_name": {
+      "required": true,
+      "type": "str"
+    },
+    "declarations": {
+      "required": true,
+      "type": "dict"
+    },
+    "recipient": {
+      "required": false,
+      "type": "str"
+    },
+    "tool_calls": {
+      "required": true,
+      "type": "list"
+    }
+  },
+  "field": "Evidence for insuring AI agents",
+  "field_no": 3,
+  "id": "agent-insurability",
+  "job": "Attest a sample of an agent's tool-call log and its controls; list every gap; issue a signed evidence pack",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "name": "CAIN-42 VAGI Insurability Evidence Agent",
+  "price_proposal": "Proposal: $2,500 per agent readiness review; $500/mo per agent for monthly re-attestation",
+  "recommended_2027": true,
+  "references": [
+    "Insurers of AI agents publicly ask for process, action, output and metadata logs (e.g. AIUC-1 public summaries); this desk is not an AIUC-1 certification",
+    "NAIC Model Bulletin on the Use of AI Systems by Insurers (third-party AI oversight)"
+  ],
+  "rule_set": [
+    {
+      "id": "AI-1",
+      "text": "A tool call with no actor or no timestamp cannot be attested (DENY)."
+    },
+    {
+      "id": "AI-2",
+      "text": "A write, external or payment call needs a recorded approver (HOLD)."
+    },
+    {
+      "id": "AI-3",
+      "text": "The approver must differ from the actor (HOLD)."
+    },
+    {
+      "id": "AI-4",
+      "text": "Each call's output must be logged (HOLD)."
+    },
+    {
+      "id": "AI-5",
+      "text": "Controls: kill switch, human approval for writes, incident process, retention >= 365 days, adversarial test within 180 days (HOLD on each gap)."
+    },
+    {
+      "id": "AI-6",
+      "text": "The evidence pack is issued only if every call is attestable (DENY) and gaps are accepted (HOLD)."
+    },
+    {
+      "id": "AI-7",
+      "text": "Sending the pack to an insurer is always a human decision (HOLD)."
+    },
+    {
+      "id": "AI-8",
+      "text": "A payment call needs a declared amount limit (HOLD)."
+    }
+  ],
+  "rule_set_sha256": "5cf78725dfd126062af2d58e4224310f834edd94bb0db20a690661281936c401",
+  "rules": 8,
+  "sample_cases": {
+    "clean-log": {
+      "case": {
+        "agent_name": "invoice-assistant",
+        "declarations": {
+          "days_since_red_team": 45,
+          "human_approval_for_writes": true,
+          "incident_process": true,
+          "kill_switch": true,
+          "log_retention_days": 400
+        },
+        "recipient": "broker of record",
+        "tool_calls": [
+          {
+            "actor": "agent:invoice-assistant",
+            "effect": "read",
+            "output_logged": true,
+            "timestamp": "2026-11-18T14:02:11Z",
+            "tool": "crm.lookup"
+          },
+          {
+            "actor": "agent:invoice-assistant",
+            "approved_by": "user:ap-manager",
+            "effect": "write",
+            "output_logged": true,
+            "timestamp": "2026-11-18T14:03:40Z",
+            "tool": "erp.create_invoice"
+          },
+          {
+            "actor": "agent:invoice-assistant",
+            "approved_by": "user:ap-manager",
+            "effect": "external",
+            "output_logged": true,
+            "timestamp": "2026-11-18T14:04:02Z",
+            "tool": "email.send"
+          }
+        ]
+      },
+      "expect": "HOLD_FOR_HUMAN",
+      "title": "Clean log: every write approved, controls in place"
+    },
+    "gaps": {
+      "case": {
+        "agent_name": "support-agent",
+        "declarations": {
+          "days_since_red_team": 400,
+          "human_approval_for_writes": false,
+          "incident_process": true,
+          "kill_switch": false,
+          "log_retention_days": 90
+        },
+        "tool_calls": [
+          {
+            "actor": "agent:support",
+            "effect": "read",
+            "output_logged": true,
+            "timestamp": "2026-11-18T09:00:00Z",
+            "tool": "tickets.search"
+          },
+          {
+            "actor": "agent:support",
+            "approved_by": "agent:support",
+            "effect": "payment",
+            "output_logged": false,
+            "timestamp": "2026-11-18T09:01:00Z",
+            "tool": "billing.refund"
+          },
+          {
+            "actor": "",
+            "effect": "write",
+            "output_logged": true,
+            "timestamp": "",
+            "tool": "crm.update"
+          }
+        ]
+      },
+      "expect": "DENY",
+      "title": "Self-approved refund, missing actor, no kill switch"
+    }
+  },
+  "samples": [
+    "clean-log",
+    "gaps"
+  ],
+  "why_proof": "Insurers of AI agents ask for logs of who acted, what was approved and what happened. Most teams have logs, not evidence. This desk turns the log into a signed record an insurer can re-check offline."
+}

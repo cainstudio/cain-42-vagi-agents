@@ -1,0 +1,114 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "log_call_summary",
+        "seq": 1,
+        "summary": "Log the call (quote, homeowners, TX) in the AMS/CRM"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "prepare_quote_intake",
+        "seq": 2,
+        "summary": "Prepare homeowners quote intake for the rater"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "a licensed producer reviews quotes and policy changes before they leave the agency",
+            "rule": "AG-4"
+          }
+        ],
+        "kind": "send_quote",
+        "seq": 3,
+        "summary": "Send the quote to the caller"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "launch_campaign",
+        "seq": 4,
+        "summary": "Launch email campaign 'x-date reminders' to 240 contacts"
+      }
+    ],
+    "case_sha256": "6749bb2137b656dfcbf2ae8557a4c2bc4fcc5577543d89acb89e82963949e9d0",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "6749bb2137b656dfcbf2ae8557a4c2bc4fcc5577543d89acb89e82963949e9d0",
+          "rule_set_sha256": "67dff7e4bb9c5253d73bc7144b2e3701a4505ed04994105b9d7e6028e91b27a7",
+          "type": "case"
+        },
+        "hash": "c1c862ea50740d5d0abb571805db5a22a18f0aa310ee925e506b9b6abb2acd5d"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "log_call_summary",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "03b013d30217928c9ba7d5bd86e2c3e04db4bb9e617f47d24c6d60c3357fe385"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "prepare_quote_intake",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "e1ad4853117d8225f80bd4223207a015f914d1e30a2cae4b5d06f45be1d4ae61"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "send_quote",
+          "rules": [
+            "AG-4"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "98c6255a2deb6650b8bf005b2c9666f0b1d051d3e487c498f006df5c86da4d00"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "launch_campaign",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "2224d4aad6651eeb5a8237aa0dfab67849a9466ff53604fdbbe21468080eaf33"
+      }
+    ],
+    "chain_head": "2224d4aad6651eeb5a8237aa0dfab67849a9466ff53604fdbbe21468080eaf33",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "insurance-agency",
+    "desk_name": "CAIN-42 VAGI Insurance Agency Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "67dff7e4bb9c5253d73bc7144b2e3701a4505ed04994105b9d7e6028e91b27a7",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 3,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 1
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "6327fc9c553e40b184356e8bbffaccd050b8c5abfa283495fd9928c344992a3d",
+  "signature_ed25519": "b39b9fddcac1b6b53e618c5c760ee478c4f0ec9b8da43f52d9f098029424d079a0b1a4af656284d99331fda7d3c38f341dbc0205c74114971cd734edce5bce00"
+}

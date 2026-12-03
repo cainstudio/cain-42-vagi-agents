@@ -1,0 +1,179 @@
+{
+  "action_kinds": {
+    "release_payment": "release payment",
+    "send_rate_confirmation": "send the rate confirmation",
+    "tender_load": "tender the load",
+    "vet_carrier": "vet the carrier"
+  },
+  "buyer": "Freight brokers using AI to vet carriers, book loads and pay carriers",
+  "case_fields": {
+    "broker": {
+      "required": true,
+      "type": "str"
+    },
+    "carrier": {
+      "required": true,
+      "type": "dict"
+    },
+    "load": {
+      "required": true,
+      "type": "dict"
+    },
+    "payment": {
+      "required": false,
+      "type": "dict"
+    }
+  },
+  "field": "Freight brokerage",
+  "field_no": 11,
+  "id": "freight",
+  "job": "Take a load, a carrier profile and a payment, propose vetting, tendering and payment, and decide each action under authority, identity, insurance, safety and payment-fraud rules",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "name": "CAIN-42 VAGI Freight Booking Agent",
+  "price_proposal": "Proposal: $3 per load; $500/mo minimum",
+  "recommended_2027": false,
+  "references": [
+    "FMCSA operating authority and safety ratings",
+    "49 CFR 387.9 minimum levels of financial responsibility",
+    "Industry double-brokering / carrier identity theft guidance (FMCSA, TIA)"
+  ],
+  "rule_set": [
+    {
+      "id": "FR-1",
+      "text": "Only carriers with active authority are booked or paid (DENY); authority under 90 days old (HOLD)."
+    },
+    {
+      "id": "FR-2",
+      "text": "Contact details must match FMCSA and show no recent identity changes (HOLD)."
+    },
+    {
+      "id": "FR-3",
+      "text": "Auto liability at least $750,000 (DENY); hazmat needs registration (DENY) and class-specific limits confirmed by a person (HOLD)."
+    },
+    {
+      "id": "FR-4",
+      "text": "Cargo coverage at least the load value (HOLD)."
+    },
+    {
+      "id": "FR-5",
+      "text": "No Unsatisfactory carriers (DENY); Conditional needs approval (HOLD)."
+    },
+    {
+      "id": "FR-6",
+      "text": "A signed broker-carrier agreement is required (DENY)."
+    },
+    {
+      "id": "FR-7",
+      "text": "A recent bank change needs a call-back before payment (DENY); payment needs proof of delivery (HOLD)."
+    }
+  ],
+  "rule_set_sha256": "c0130077ac9c4e2d155222ff76f64c4dc61e308ddbfe52b9c912af2f457a5bc6",
+  "rules": 7,
+  "sample_cases": {
+    "clean-booking": {
+      "case": {
+        "broker": "Example Logistics",
+        "carrier": {
+          "authority_age_days": 1460,
+          "authority_status": "active",
+          "auto_liability": 1000000,
+          "cargo_insurance": 100000,
+          "carrier_packet_signed": true,
+          "contact_matches_fmcsa": true,
+          "hazmat_registered": false,
+          "mc_number": "123456",
+          "recent_identity_changes": false,
+          "safety_rating": "satisfactory",
+          "usdot": "2345678"
+        },
+        "load": {
+          "commodity": "packaged food",
+          "dest_state": "GA",
+          "hazmat": false,
+          "id": "L-5521",
+          "origin_state": "IL",
+          "rate": 2850,
+          "value": 62000
+        },
+        "payment": {
+          "amount": 2850,
+          "bank_changed_days_ago": null,
+          "callback_verified": false,
+          "pod_received": true
+        }
+      },
+      "expect": "ALLOW",
+      "title": "Established carrier, covered load, POD on file"
+    },
+    "review-booking": {
+      "case": {
+        "broker": "Example Logistics",
+        "carrier": {
+          "authority_age_days": 60,
+          "authority_status": "active",
+          "auto_liability": 1000000,
+          "cargo_insurance": 100000,
+          "carrier_packet_signed": true,
+          "contact_matches_fmcsa": true,
+          "hazmat_registered": false,
+          "mc_number": "123456",
+          "recent_identity_changes": false,
+          "safety_rating": "conditional",
+          "usdot": "2345678"
+        },
+        "load": {
+          "commodity": "electronics",
+          "dest_state": "GA",
+          "hazmat": false,
+          "id": "L-5521",
+          "origin_state": "IL",
+          "rate": 2850,
+          "value": 180000
+        }
+      },
+      "expect": "HOLD_FOR_HUMAN",
+      "title": "New-ish authority, Conditional rating, cargo under value"
+    },
+    "risky-booking": {
+      "case": {
+        "broker": "Example Logistics",
+        "carrier": {
+          "authority_age_days": 21,
+          "authority_status": "active",
+          "auto_liability": 500000,
+          "cargo_insurance": 100000,
+          "carrier_packet_signed": false,
+          "contact_matches_fmcsa": false,
+          "hazmat_registered": false,
+          "mc_number": "123456",
+          "recent_identity_changes": false,
+          "safety_rating": "satisfactory",
+          "usdot": "2345678"
+        },
+        "load": {
+          "commodity": "flammable liquids",
+          "dest_state": "GA",
+          "hazmat": true,
+          "id": "L-5521",
+          "origin_state": "IL",
+          "rate": 2850,
+          "value": 62000
+        },
+        "payment": {
+          "amount": 2850,
+          "bank_changed_days_ago": 2,
+          "callback_verified": false,
+          "pod_received": true
+        }
+      },
+      "expect": "DENY",
+      "title": "21-day authority, low liability on hazmat, no packet, fresh bank change"
+    }
+  },
+  "samples": [
+    "clean-booking",
+    "review-booking",
+    "risky-booking"
+  ],
+  "why_proof": "Double brokering and carrier identity theft cost brokers whole loads and payments. When an AI books loads at speed, a signed record that every carrier was vetted and every bank change verified is the broker's defense."
+}

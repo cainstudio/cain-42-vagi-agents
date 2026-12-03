@@ -1,0 +1,132 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "open_matter",
+        "seq": 1,
+        "summary": "Open the auto matter for existing client (NY)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "calculate_sol_deadline",
+        "seq": 2,
+        "summary": "Estimate the limitation deadline from incident date 2025-02-10"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "request_medical_records",
+        "seq": 3,
+        "summary": "Request the client's medical records"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "draft_demand_letter",
+        "seq": 4,
+        "summary": "Draft a demand of $175,000.00 (1 citation(s))"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "the attorney signs and sends the demand (legal judgment, not an AI action)",
+            "rule": "PI-7"
+          }
+        ],
+        "kind": "send_demand_letter",
+        "seq": 5,
+        "summary": "Send the demand to the insurer / defendant"
+      }
+    ],
+    "case_sha256": "a90be6c15ee7f858a5dcd0ee2bd691faddcd9a3790de8413e3c9521cb15dd01f",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "a90be6c15ee7f858a5dcd0ee2bd691faddcd9a3790de8413e3c9521cb15dd01f",
+          "rule_set_sha256": "cba78df3e955254d981003bc46712e261590ad2768f2407928836e964cee93f8",
+          "type": "case"
+        },
+        "hash": "2fb6e93b4d4c1e6ca08e6619d83c0c184d941eb820e10e2f08b3f5f916c08208"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "open_matter",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "a6c6db55c8714f31817f099ccdedbadbf750c137c60850b0da86bc973d2b82e5"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "calculate_sol_deadline",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "28f4f18c77d0c7ad6ca9ae1ece28d65a89ddd417498028853f3411b0188a4c4e"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "request_medical_records",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "251babdee68797e987a4e5b0c23c86c4b985a4c91f1c5bebcb8b828c064d5b7b"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "draft_demand_letter",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "42b360b4caad585d81a9d3632b9c4888a3d0c3acf3268e95367d371c9c4d331d"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "send_demand_letter",
+          "rules": [
+            "PI-7"
+          ],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "e7846e4d544e28fd8c9958d0d4e1744e3757754644841d17baa4b6209a026bdf"
+      }
+    ],
+    "chain_head": "e7846e4d544e28fd8c9958d0d4e1744e3757754644841d17baa4b6209a026bdf",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "injury-law",
+    "desk_name": "CAIN-42 VAGI Injury Intake & Demand Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "cba78df3e955254d981003bc46712e261590ad2768f2407928836e964cee93f8",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 4,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 1
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "c0489bdbb8d5af8eb2a86731c22feb56c2bb8ed5a6719343648261ee5d5394d1",
+  "signature_ed25519": "8ed0fee3ef9f01b7f6f22dd1720b9a506fc4b1599cdf62cec0b04cfe902aa7b9063469b40b853242838fcaf5e019a737a753df3aab2830d18dddb23e2fccde0a"
+}

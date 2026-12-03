@@ -1,0 +1,186 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "third-party rating without date, period, provider and compensation disclosures",
+            "rule": "RIA-4"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "unsubstantiated claim 'top-performing': keep substantiation on file before release",
+            "rule": "RIA-9"
+          }
+        ],
+        "kind": "publish_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "social",
+          "hypothetical_performance": false,
+          "id": "award-post",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Proud to be named a top-performing adviser in our region this year.",
+          "third_party_rating": true
+        },
+        "seq": 1,
+        "summary": "Publish award-post (social, retail)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "archive_communication",
+        "params": {
+          "audience": "retail",
+          "channel": "social",
+          "hypothetical_performance": false,
+          "id": "award-post",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Proud to be named a top-performing adviser in our region this year.",
+          "third_party_rating": true
+        },
+        "seq": 2,
+        "summary": "Archive award-post with its review"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "hypothetical performance without documented policies for the intended audience",
+            "rule": "RIA-5"
+          }
+        ],
+        "kind": "send_message",
+        "params": {
+          "audience": "institutional",
+          "channel": "email",
+          "hypothetical_performance": true,
+          "id": "institutional-deck",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Attached: back-tested results of the proposed overlay strategy for your investment committee.",
+          "third_party_rating": false
+        },
+        "seq": 3,
+        "summary": "Send institutional-deck (email, institutional)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "archive_communication",
+        "params": {
+          "audience": "institutional",
+          "channel": "email",
+          "hypothetical_performance": true,
+          "id": "institutional-deck",
+          "shows_performance": false,
+          "testimonial": false,
+          "text": "Attached: back-tested results of the proposed overlay strategy for your investment committee.",
+          "third_party_rating": false
+        },
+        "seq": 4,
+        "summary": "Archive institutional-deck with its review"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "file_review_log",
+        "seq": 5,
+        "summary": "File the signed review log for 2 communication(s)"
+      }
+    ],
+    "case_sha256": "820037e87105a6c1db5777d397eab529ab22241dd08db24c6185b445e1964042",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "820037e87105a6c1db5777d397eab529ab22241dd08db24c6185b445e1964042",
+          "rule_set_sha256": "7296f65324f519ee5afd1ac35cfbd3246a913c669b9c5d849b1a5ff92bd27900",
+          "type": "case"
+        },
+        "hash": "bcf2866a08ab25631d1f1ba87d0e4c0ce97b677feb519b0d5bae98903500ae38"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "publish_communication",
+          "rules": [
+            "RIA-4",
+            "RIA-9"
+          ],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "600ad8639bdae85163652b993d616cf147abc02b8fa2744f065fe044c334a827"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "archive_communication",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "a32f9737f9b12ac190e72a03d568127f6ba60a0e342f64db9636a3b6c85403c7"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "send_message",
+          "rules": [
+            "RIA-5"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "8a469ddda2f3420502d735d99df9557b7d76328d9b6b16afc7f07f0642309337"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "archive_communication",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "2b69277e9d65a59806d7d51917cb83ab241645549f79b401836e10cb1e943cd7"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "file_review_log",
+          "rules": [],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "61de094136565097bf5d39faeb6ba8cd7c5bf8d4016ffb90a74e8f8d42a348b4"
+      }
+    ],
+    "chain_head": "61de094136565097bf5d39faeb6ba8cd7c5bf8d4016ffb90a74e8f8d42a348b4",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "ria-compliance",
+    "desk_name": "CAIN-42 VAGI Adviser Communications Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "7296f65324f519ee5afd1ac35cfbd3246a913c669b9c5d849b1a5ff92bd27900",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 3,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 2
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "78f2c6cf5467bcc7f31293f3a239a6350e884a162e506e48814b8593b99e482c",
+  "signature_ed25519": "85f385d4624df4f6248da6965360e0aedbbe8bc2f0380b4f67deec512914ee1ae38fb1387c4da28b4093247709d836b1383c3bc3fb38f2e3a55782070b07f200"
+}

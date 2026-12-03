@@ -1,0 +1,122 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "vet_carrier",
+        "seq": 1,
+        "summary": "Vet carrier MC 123456 / USDOT 2345678"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "authority only 60 days old: new authorities are a common fraud vector",
+            "rule": "FR-1"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "cargo coverage $100,000 is below the load value $180,000",
+            "rule": "FR-4"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "FMCSA safety rating is Conditional: a person approves",
+            "rule": "FR-5"
+          }
+        ],
+        "kind": "tender_load",
+        "seq": 2,
+        "summary": "Tender load L-5521 (electronics, value $180,000)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "authority only 60 days old: new authorities are a common fraud vector",
+            "rule": "FR-1"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "FMCSA safety rating is Conditional: a person approves",
+            "rule": "FR-5"
+          }
+        ],
+        "kind": "send_rate_confirmation",
+        "seq": 3,
+        "summary": "Send the rate confirmation ($2,850.00)"
+      }
+    ],
+    "case_sha256": "1c2fff96eb1b5b64e76e8e53f4c0cdb6e8d3871fc7057e097a149fab566b9b13",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "1c2fff96eb1b5b64e76e8e53f4c0cdb6e8d3871fc7057e097a149fab566b9b13",
+          "rule_set_sha256": "c0130077ac9c4e2d155222ff76f64c4dc61e308ddbfe52b9c912af2f457a5bc6",
+          "type": "case"
+        },
+        "hash": "4d4a1e9a483928d8e0b004a429df652244e9e19f78d99ac1cb0074fdbe95a945"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "vet_carrier",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "0794f2cc36530b7c8867f377c5869603f984fc993cfe3330013750f7a2c3c85d"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "tender_load",
+          "rules": [
+            "FR-1",
+            "FR-4",
+            "FR-5"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "75905507803b7d46ce572cabd8370228b3dc757a136dc9ef44144d5c400888b7"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "send_rate_confirmation",
+          "rules": [
+            "FR-1",
+            "FR-5"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "c153919f64e4276d9916f92329c1168d2e0707933c212f8a415ce94b3dd2b464"
+      }
+    ],
+    "chain_head": "c153919f64e4276d9916f92329c1168d2e0707933c212f8a415ce94b3dd2b464",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "freight",
+    "desk_name": "CAIN-42 VAGI Freight Booking Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "c0130077ac9c4e2d155222ff76f64c4dc61e308ddbfe52b9c912af2f457a5bc6",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 1,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 2
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "b8fcf3bde6477a644def1c7e73f0688d25a0cd5b2e7d558ae25ca934bcaff5d5",
+  "signature_ed25519": "5902ecef082bfc6efdf8897c22ba3da59ca7e429eea1f6468582d195ab1a970ca79b8e60b8f1fe58d3529ed4fce4e900374f09027f4e7f0eedd92cd3c754ad0b"
+}

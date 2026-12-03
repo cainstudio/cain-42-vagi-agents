@@ -1,0 +1,129 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "estimate_eligibility",
+        "seq": 1,
+        "summary": "Estimate eligibility: income $1,850.00 vs limit $2,700.00 (household 3)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "track_processing_deadline",
+        "seq": 2,
+        "summary": "Track the processing deadline (17 days elapsed)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "determine_eligibility",
+        "seq": 3,
+        "summary": "Record the determination: approve"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "send_notice",
+        "seq": 4,
+        "summary": "Send the approve notice in Spanish"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "share_data",
+        "params": {
+          "consent": false,
+          "purpose": "program_administration",
+          "recipient": "state eligibility system"
+        },
+        "seq": 5,
+        "summary": "Share applicant data with state eligibility system for program_administration"
+      }
+    ],
+    "case_sha256": "1f0260761ccf6a3ddf52dce70a4f5874830affc67151728716e2f0c51e8695ce",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "1f0260761ccf6a3ddf52dce70a4f5874830affc67151728716e2f0c51e8695ce",
+          "rule_set_sha256": "e0333416dea0cab323878e0aac6fecd82aab20e237be1e5d5577e07bb5c7e85e",
+          "type": "case"
+        },
+        "hash": "c7743c54d8ed5498e9102fa6fca79249f9054c0e7070d9fb3b2ddb534018fc9c"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "estimate_eligibility",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "b82dd80cb1ab8d0d833f41e831f610133518246bdd24fcd10e5150e95465dab3"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "track_processing_deadline",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "e655205f5e7f9ac644f418ed6f2781bc7317c6a027421e0afc46907e90f2e6cb"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "determine_eligibility",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "66949c8e9b424c05b6eba77b8dc39642b73e61a5f7f1c77cebe80cd1efa65788"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "send_notice",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "17a7c3e46a27c1c8304b1cfee50957c1221fbfcfb155b008f2c7289d6680689b"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "share_data",
+          "rules": [],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "9a51e2cda1e57412335d5f028975d612b7ede94c909dd499413de1be9891be16"
+      }
+    ],
+    "chain_head": "9a51e2cda1e57412335d5f028975d612b7ede94c909dd499413de1be9891be16",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "public-benefits",
+    "desk_name": "CAIN-42 VAGI Benefits Intake Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "e0333416dea0cab323878e0aac6fecd82aab20e237be1e5d5577e07bb5c7e85e",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 5,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "104dc37bf9d510489f1b9ec6cf41ec54d51d28fa1766afb455fdfbb70fdddea9",
+  "signature_ed25519": "414ff8ba581647344b7b561071540ba8ae4965353bee94b57892d91e4f8ed8ee574c6aca522cb60bd7b63a8cc6109c3762a87b12aedc187ffda25a864e7a4a07"
+}

@@ -1,0 +1,121 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "send_reply",
+        "params": {
+          "id": "P-101",
+          "proposed_reply": "Yes, the 2-bedroom is available December 1 at $2,150/month. Tours run daily 9-5; housing vouchers are welcome. Would you like to book a time?",
+          "prospect_message": "Is the 2-bedroom available in December?"
+        },
+        "seq": 1,
+        "summary": "Reply to prospect P-101: Yes, the 2-bedroom is available December 1 at $2,150/month. Tours run daily 9-5;"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "apply_screening_criteria",
+        "seq": 2,
+        "summary": "Apply screening criteria 2026-10 (fee $43)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "issue_decision",
+        "params": {
+          "accommodation": "granted",
+          "applicant_id": "A-77",
+          "outcome": "approve"
+        },
+        "seq": 3,
+        "summary": "Approve A-77"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "respond_to_accommodation",
+        "params": {
+          "accommodation": "granted",
+          "applicant_id": "A-77",
+          "outcome": "approve"
+        },
+        "seq": 4,
+        "summary": "Respond to A-77's accommodation request: granted"
+      }
+    ],
+    "case_sha256": "df82ff04f85b77e0ed57d155c7fcca34473db1a2b36915b1994787ae89333097",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "df82ff04f85b77e0ed57d155c7fcca34473db1a2b36915b1994787ae89333097",
+          "rule_set_sha256": "f233bc41abc53cbda14e23a1af2849310c2e3dc5a7f1b4343f03098de45ea88c",
+          "type": "case"
+        },
+        "hash": "3f2c6cc2c82233665c51dae4fddadf34f4bb8ea49ad868ec771d46a4dc8f9fa2"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "send_reply",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "08b9710ccb9edb9e4af8ef8a21913234e4493bbf18d1aa9e358778344a31033b"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "apply_screening_criteria",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "c9648f9c799b9bb20d1c878bc3bd7b9eadb120c1e1e5a719a7213c8c67f08e55"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "issue_decision",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "f29a4bb2b0ee9d188016d2b7d29c8a8bf4ec627d2d3e9a1f96307b0feaef44b3"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "respond_to_accommodation",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "72e5fcad4b81bb9ea7376aa1a695736e8d7125df456eca3f9eb0df4a762c108b"
+      }
+    ],
+    "chain_head": "72e5fcad4b81bb9ea7376aa1a695736e8d7125df456eca3f9eb0df4a762c108b",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "property-leasing",
+    "desk_name": "CAIN-42 VAGI Leasing Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "f233bc41abc53cbda14e23a1af2849310c2e3dc5a7f1b4343f03098de45ea88c",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 4,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "035e5e5c7c426e05b0ac59bbaf88bc1bc36303d9000e1391ba3ec29350c05fbc",
+  "signature_ed25519": "7f1e18e9fd08c0183f04c81cddb16f5c4243879b75e7b794883a063fe12ff0a82bcac4be8d30dec67cf3f37969fd86788c300d487048fca39030527b213a560c"
+}

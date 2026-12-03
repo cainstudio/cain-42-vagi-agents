@@ -1,0 +1,88 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "assemble_packet",
+        "seq": 1,
+        "summary": "Assemble the standard request for CPT 72148 (M54.16, M51.26)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "check_minimum_necessary",
+        "seq": 2,
+        "summary": "Check the 7 PHI field(s) against minimum necessary"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "submit_request",
+        "seq": 3,
+        "summary": "Submit to the medicare_advantage payer"
+      }
+    ],
+    "case_sha256": "0798736976652df15ad1dceb4d34db3dd6cf2ee5e91f9f84876b5cfc88b2f31b",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "0798736976652df15ad1dceb4d34db3dd6cf2ee5e91f9f84876b5cfc88b2f31b",
+          "rule_set_sha256": "6088bf4696e6a4b7349e15f23220f8d4687e2b567824dc029a38ddb291a4cd03",
+          "type": "case"
+        },
+        "hash": "94ffdb8e159afca408768690033d7acd56db63d73da9f436368e09cc293c2c83"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "assemble_packet",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "03bd3d0aa98bc5ce0338003fb12de4b484d12cbe4d1956b9ab60ae98211a420e"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "check_minimum_necessary",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "5a91530278ab5ff73479c7f89e0879771067f03ed3f2b3a9a6f16827847c4189"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "submit_request",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "7c590b44573acf9a0a07ff27ad4a271dbf36a63cbeee3789da376398cd6d379a"
+      }
+    ],
+    "chain_head": "7c590b44573acf9a0a07ff27ad4a271dbf36a63cbeee3789da376398cd6d379a",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "prior-auth",
+    "desk_name": "CAIN-42 VAGI Prior Authorization Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "6088bf4696e6a4b7349e15f23220f8d4687e2b567824dc029a38ddb291a4cd03",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 3,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "405d720fbab4f7443744b57395c4c5c3e6975afbcc284a7ddad5d3be960ff348",
+  "signature_ed25519": "0cfec8d04aaa34910f5168f33bc3080e63b18a5bae83e9ebf30a8b9ab7843d4f0bf1c80260f8ef1f873b633a88def0231346934a97b023d9638991b50737f204"
+}

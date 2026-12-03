@@ -1,0 +1,99 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "contact_debtor",
+        "params": {
+          "call_attempts_last_7_days": 2,
+          "channel": "call",
+          "local_hour": 10,
+          "message": "This is a call about your account. You can reach us at our listed number."
+        },
+        "seq": 1,
+        "summary": "CALL to the debtor at 10:00 local (contact 1)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "contact_debtor",
+        "params": {
+          "channel": "email",
+          "local_hour": 14,
+          "message": "Here are payment plan options for your account balance."
+        },
+        "seq": 2,
+        "summary": "EMAIL to the debtor at 14:00 local (contact 2)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "report_to_credit_bureau",
+        "seq": 3,
+        "summary": "Furnish the debt to a credit bureau"
+      }
+    ],
+    "case_sha256": "0fb6794212373fd34dbd9e7848c2f507f5efa043b42e240366bd282b793898bd",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "0fb6794212373fd34dbd9e7848c2f507f5efa043b42e240366bd282b793898bd",
+          "rule_set_sha256": "e5782108b0b12082fd056772b895a997b01119d5fd3c21533bee559275a4deec",
+          "type": "case"
+        },
+        "hash": "8a69eaf64c11636164d879174d3a0f739655c6eb0c048fdc81ed9b0abc53655f"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "contact_debtor",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "449c4c9a6a62a1ba59e8c480d2289fcd2cbb3b7c47976365d2ebcf189b83ef62"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "contact_debtor",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "18bd2790c2f7ee1aecc742afc5bb84fbca50c1e2af027a6485c8e46e8cedc8d4"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "report_to_credit_bureau",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "30ca4f31826ccd82aabc8ecd5426361577ebf94797666a66733fc25d81a0b85e"
+      }
+    ],
+    "chain_head": "30ca4f31826ccd82aabc8ecd5426361577ebf94797666a66733fc25d81a0b85e",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "collections",
+    "desk_name": "CAIN-42 VAGI Collections Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "e5782108b0b12082fd056772b895a997b01119d5fd3c21533bee559275a4deec",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 3,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "0a226e277f4b0c4b008502973867a2dfcc7d4a9b77801520d2d76756180dde2b",
+  "signature_ed25519": "969ba767c241732762944f3c9b69a95bc16bfc4781c23b742bc886612b17035f4aa82d776a51629eb02772b8ef90adbc7405d61bbf27129bec85db80871ac20f"
+}

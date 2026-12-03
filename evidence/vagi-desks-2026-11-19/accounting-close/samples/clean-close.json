@@ -1,0 +1,148 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "post_journal_entry",
+        "params": {
+          "approved_by": "staff accountant",
+          "id": "JE-1",
+          "lines": [
+            {
+              "account": "6100 Rent expense",
+              "debit": 12000
+            },
+            {
+              "account": "2100 Accrued liabilities",
+              "credit": 12000
+            }
+          ],
+          "manual": false,
+          "period": "2026-10",
+          "prepared_by": "agent:close-assistant",
+          "support_attached": true
+        },
+        "seq": 1,
+        "summary": "Post JE-1 (12,000.00, prepared by agent:close-assistant)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "post_journal_entry",
+        "params": {
+          "approved_by": "staff accountant",
+          "id": "JE-2",
+          "lines": [
+            {
+              "account": "6100 Rent expense",
+              "debit": 3400.5
+            },
+            {
+              "account": "2100 Accrued liabilities",
+              "credit": 3400.5
+            }
+          ],
+          "manual": false,
+          "period": "2026-10",
+          "prepared_by": "agent:close-assistant",
+          "support_attached": true
+        },
+        "seq": 2,
+        "summary": "Post JE-2 (3,400.50, prepared by agent:close-assistant)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "certify_reconciliation",
+        "params": {
+          "account": "1010 Operating cash",
+          "gl_balance": 254310.22,
+          "reviewed_by": "senior accountant",
+          "subledger_balance": 254310.22
+        },
+        "seq": 3,
+        "summary": "Certify the 1010 Operating cash reconciliation"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "close_period",
+        "seq": 4,
+        "summary": "Close period 2026-10"
+      }
+    ],
+    "case_sha256": "8564acb432dd12e939090a0b4934f83b9379f4eac3293a045e63767ccd2af703",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "8564acb432dd12e939090a0b4934f83b9379f4eac3293a045e63767ccd2af703",
+          "rule_set_sha256": "589c69cff10ea925553929a507bae6ef0249ac01176bb1d16b33db971d408a32",
+          "type": "case"
+        },
+        "hash": "e9f94cbd730766f42f40679e2a360ce54dcc9dd3621519794dd350e85138a6f2"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "post_journal_entry",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "acca5f4a1f2c38f6f7e7b1f66247060997d902f2243a577321e3f5f1ee7dfc14"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "post_journal_entry",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "dfeee4e4f2dccf15bfaabd214fad06c24c024f91dd828f66686c24c5aaff7259"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "certify_reconciliation",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "4d4140c95cbcaee48eb80a0906eb01e8d38fb44d15a2f8157ea6dc11ee869aa3"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "close_period",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "aab8466b49a92e838b4936ba9d4eca9eae9d0ac8f6592131ae16b79977649569"
+      }
+    ],
+    "chain_head": "aab8466b49a92e838b4936ba9d4eca9eae9d0ac8f6592131ae16b79977649569",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "accounting-close",
+    "desk_name": "CAIN-42 VAGI Month-End Close Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "589c69cff10ea925553929a507bae6ef0249ac01176bb1d16b33db971d408a32",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 4,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "b471a5ebfb5ee80c1c59249e4546a03a1ceb5176ae70948d4246a55559309602",
+  "signature_ed25519": "8cec452f396151d722e02e4c5240acdefa8a9ddddfd3770d50e124cb04362bd85b9361a28bb164e37e6b13d44f316b039192702fa1b5552338012f13b4db2b0e"
+}

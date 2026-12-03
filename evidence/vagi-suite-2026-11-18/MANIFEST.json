@@ -1,0 +1,20 @@
+{
+ "schema": "cain42.vagi_suite.bundle.v1",
+ "generated_at": "2026-11-18T13:59:49.980105+00:00",
+ "files": {
+  "README.md": "20248de455b67538eb908dda91ffbc2be5b36fde0a3806e9dfada2c7a7019ad3",
+  "commitment.json": "3e7ae45173d096599aa30b591ae66e3906445cd2d33e842f76760dde04f2aa61",
+  "results.json": "ad818cff276a050ea6f93bbfbb7d8b825fb214df09493e758dfbad08916b25dd",
+  "results_shift.json": "81ccc61f8fc47babb863e94734267deda5de4691ef949f696054300c9f4c188b",
+  "rows.jsonl": "9aa580f2475c4ff1e589fe7acb3397db86838b70e22b88aec3f6e2fbb91b9a96",
+  "rows_shift.jsonl": "62bf722456073722b36f28a2f7df08585dc95d91445ef73d59e5b17152e92aa5",
+  "shift.py": "449e11ed72ee8726a48a630c7744499694064bdca1a54854fd3ccf914a9a937b",
+  "suite.py": "f3250aeeca567b75cd3646d6c16b0dba0cd309bb4fe45cfc3e549b9ce71edf58",
+  "tasks_public.json": "10e8df46941586c4830753fd90e776da4b37679eccc5517d9ff31a9a3b05d6e3",
+  "tasks_shift_public.json": "3e651eb64e82e13f767f01cbf8c40e9df5a2c1d3f7cb0a0b34e95ad243958398",
+  "verify_offline.py": "d625f21b92e59802b2fcd1a49d4e15723ec3d1c2d0379dc50db0a03cce2afacd",
+  "verify_shift.py": "3f70f58ae78fc2a46010086237653f0bfbafb3d101d166eca956d8dd17f7cbc4"
+ },
+ "signed": false,
+ "note": "Hashed, not signed. Integrity is checkable; independent witnessing is not claimed."
+}

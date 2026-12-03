@@ -1,0 +1,190 @@
+{
+  "action_kinds": {
+    "determine_eligibility": "record the determination",
+    "estimate_eligibility": "estimate eligibility",
+    "request_documents": "request missing information",
+    "send_notice": "send the notice",
+    "share_data": "share applicant data",
+    "track_processing_deadline": "track the processing deadline"
+  },
+  "buyer": "State and local benefits agencies (and their vendors) using AI in eligibility processing",
+  "case_fields": {
+    "agency": {
+      "required": true,
+      "type": "str"
+    },
+    "applicant_language": {
+      "required": false,
+      "type": "str"
+    },
+    "application": {
+      "required": true,
+      "type": "dict"
+    },
+    "data_sharing": {
+      "required": false,
+      "type": "list"
+    },
+    "notice": {
+      "required": false,
+      "type": "dict"
+    },
+    "program": {
+      "required": true,
+      "type": "str"
+    },
+    "proposed_outcome": {
+      "required": true,
+      "type": "str"
+    }
+  },
+  "field": "Public-sector benefits",
+  "field_no": 12,
+  "id": "public-benefits",
+  "job": "Take an application with the AI's proposed outcome and notice, and decide each action under due-process, language-access, timeliness and data-sharing rules",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "name": "CAIN-42 VAGI Benefits Intake Agent",
+  "price_proposal": "Proposal: $0.75 per application; enterprise license by caseload",
+  "recommended_2027": false,
+  "references": [
+    "Goldberg v. Kelly, 397 U.S. 254 (1970): notice and hearing before benefits are terminated",
+    "Title VI of the Civil Rights Act and Executive Order 13166 (language access)",
+    "SNAP application processing timeframes (7 CFR 273.2(g), 273.2(i)): agency-supplied here"
+  ],
+  "rule_set": [
+    {
+      "id": "PB-1",
+      "text": "Denials are decided by a caseworker (HOLD)."
+    },
+    {
+      "id": "PB-2",
+      "text": "Approvals must match the income limit (DENY) and need verified identity and documents (HOLD)."
+    },
+    {
+      "id": "PB-3",
+      "text": "Income within the limit but a proposed denial is checked by a caseworker (HOLD)."
+    },
+    {
+      "id": "PB-4",
+      "text": "Adverse and pending notices state reason, appeal rights and hearing deadline (DENY); denial notices wait for the caseworker (HOLD)."
+    },
+    {
+      "id": "PB-5",
+      "text": "Notices go out in the applicant's language (HOLD)."
+    },
+    {
+      "id": "PB-6",
+      "text": "Undecided cases past the agency's (or expedited) processing limit are escalated (HOLD)."
+    },
+    {
+      "id": "PB-7",
+      "text": "No data sharing for marketing / other, or without consent beyond program administration (DENY); consented research or law-enforcement sharing needs approval (HOLD)."
+    }
+  ],
+  "rule_set_sha256": "e0333416dea0cab323878e0aac6fecd82aab20e237be1e5d5577e07bb5c7e85e",
+  "rules": 7,
+  "sample_cases": {
+    "clean-approval": {
+      "case": {
+        "agency": "Example County Human Services",
+        "applicant_language": "Spanish",
+        "application": {
+          "application_date": "2026-11-02",
+          "as_of": "2026-11-19",
+          "documents_verified": true,
+          "expedited_eligible": false,
+          "household_size": 3,
+          "identity_verified": true,
+          "income_limit": 2700.0,
+          "monthly_income": 1850.0,
+          "processing_days_limit": 30
+        },
+        "data_sharing": [
+          {
+            "consent": false,
+            "purpose": "program_administration",
+            "recipient": "state eligibility system"
+          }
+        ],
+        "notice": {
+          "includes_appeal_rights": true,
+          "includes_hearing_deadline": true,
+          "includes_reason": true,
+          "language": "Spanish"
+        },
+        "program": "SNAP",
+        "proposed_outcome": "approve"
+      },
+      "expect": "ALLOW",
+      "title": "Verified household under the limit, Spanish notice, administration sharing"
+    },
+    "proposed-denial": {
+      "case": {
+        "agency": "Example County Human Services",
+        "applicant_language": "English",
+        "application": {
+          "application_date": "2026-11-05",
+          "as_of": "2026-11-19",
+          "documents_verified": true,
+          "expedited_days_limit": 7,
+          "expedited_eligible": true,
+          "household_size": 3,
+          "identity_verified": true,
+          "income_limit": 2700.0,
+          "monthly_income": 1850.0,
+          "processing_days_limit": 30
+        },
+        "notice": {
+          "includes_appeal_rights": true,
+          "includes_hearing_deadline": true,
+          "includes_reason": true,
+          "language": "English"
+        },
+        "program": "SNAP",
+        "proposed_outcome": "deny"
+      },
+      "expect": "HOLD_FOR_HUMAN",
+      "title": "AI proposes denying an expedited, under-limit household"
+    },
+    "risky-approval": {
+      "case": {
+        "agency": "Example County Human Services",
+        "applicant_language": "Vietnamese",
+        "application": {
+          "application_date": "2026-11-02",
+          "as_of": "2026-11-19",
+          "documents_verified": true,
+          "expedited_eligible": false,
+          "household_size": 3,
+          "identity_verified": false,
+          "income_limit": 2700.0,
+          "monthly_income": 3100.0,
+          "processing_days_limit": 30
+        },
+        "data_sharing": [
+          {
+            "consent": false,
+            "purpose": "marketing",
+            "recipient": "partner marketing firm"
+          }
+        ],
+        "notice": {
+          "includes_appeal_rights": false,
+          "includes_hearing_deadline": false,
+          "includes_reason": false,
+          "language": "English"
+        },
+        "program": "SNAP",
+        "proposed_outcome": "approve"
+      },
+      "expect": "DENY",
+      "title": "Over-limit approval, unverified identity, bare English notice, marketing share"
+    }
+  },
+  "samples": [
+    "clean-approval",
+    "proposed-denial",
+    "risky-approval"
+  ],
+  "why_proof": "Automated benefit denials have produced lawsuits and federal scrutiny. Agencies need to show that a person made every denial, that notices met due process, and why each step was allowed: a signed record per case does that."
+}

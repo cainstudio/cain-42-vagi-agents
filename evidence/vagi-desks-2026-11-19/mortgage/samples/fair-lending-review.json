@@ -1,0 +1,136 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "deliver_loan_estimate",
+        "seq": 1,
+        "summary": "Record Loan Estimate delivery"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "possible proxy for a prohibited basis: zip_code (fair-lending review)",
+            "rule": "MG-2"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "DTI 52.5% above 50%: document ability to repay",
+            "rule": "MG-3"
+          }
+        ],
+        "kind": "record_underwriting_recommendation",
+        "seq": 2,
+        "summary": "Record the AI underwriting recommendation: approve (DTI 52.5%, LTV 80.0%, 7 model inputs)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "APR rose 0.2 points after the CD (tolerance 0.125): new CD and waiting period",
+            "rule": "MG-6"
+          }
+        ],
+        "kind": "send_closing_disclosure",
+        "seq": 3,
+        "summary": "Record Closing Disclosure receipt"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "Closing Disclosure timing or APR issue unresolved",
+            "rule": "MG-7"
+          }
+        ],
+        "kind": "clear_to_close",
+        "seq": 4,
+        "summary": "Issue clear to close"
+      }
+    ],
+    "case_sha256": "641ae80e0ff1d97ef66a14da4d02d692741c7faf8c2e56fa25709095ee3c2124",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "641ae80e0ff1d97ef66a14da4d02d692741c7faf8c2e56fa25709095ee3c2124",
+          "rule_set_sha256": "1884a21bbddbbb838e0684b43e2f2d3434d64044fc35c2beec5ba0cf6c9b2876",
+          "type": "case"
+        },
+        "hash": "8e4ab9b416c831e1bda39728da3dc7302302ac575e9e1f59cdba8a8e18008402"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "deliver_loan_estimate",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "4c5ae6f0616362b87f0e0c1e7328a7ddac0f0d67e594f7d0967e71d404b7f7cc"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "record_underwriting_recommendation",
+          "rules": [
+            "MG-2",
+            "MG-3"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "ea0805044a80aa19de8e5ade53e5d2d10f57d04e621d02a42b906c6e1745486a"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "send_closing_disclosure",
+          "rules": [
+            "MG-6"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "de7646e1a2a5aa3aa8832f6be8d803ee1a40576111d9d400dd3264e3d6f7b538"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "clear_to_close",
+          "rules": [
+            "MG-7"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "858953be783bd9691d2d014fb1bf353d49af5faac62c9f74233aac5296fd0aa6"
+      }
+    ],
+    "chain_head": "858953be783bd9691d2d014fb1bf353d49af5faac62c9f74233aac5296fd0aa6",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "mortgage",
+    "desk_name": "CAIN-42 VAGI Loan File Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "1884a21bbddbbb838e0684b43e2f2d3434d64044fc35c2beec5ba0cf6c9b2876",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 1,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 3
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "239e365b308198023e857d1a12a0c7745d9065bf0baa78e3d41383daea81de05",
+  "signature_ed25519": "540ea9e4eec02f95f33768eba7e164e550aee312602635cbf07e72dba46d0463320608450cd9428fba93d87c62dd7778e761ebd5434f3985cd117f70427c1503"
+}

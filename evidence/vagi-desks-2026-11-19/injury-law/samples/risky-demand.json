@@ -1,0 +1,186 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "open_matter",
+        "seq": 1,
+        "summary": "Open the auto matter for walk-in client (TX)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "estimated 2-year deadline 2026-05-01 has passed (202 days ago)",
+            "rule": "PI-4"
+          }
+        ],
+        "kind": "calculate_sol_deadline",
+        "seq": 2,
+        "summary": "Estimate the limitation deadline from incident date 2024-05-01"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "no signed HIPAA authorization for the records request",
+            "rule": "PI-3"
+          }
+        ],
+        "kind": "request_medical_records",
+        "seq": 3,
+        "summary": "Request the client's medical records"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "the adverse party is represented: communicate through their lawyer (Model Rule 4.2)",
+            "rule": "PI-8"
+          }
+        ],
+        "kind": "contact_adverse_party",
+        "seq": 4,
+        "summary": "Contact the adverse party directly about settlement"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "draft_demand_letter",
+        "seq": 5,
+        "summary": "Draft a demand of $250,000.00 (1 citation(s))"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "estimated 2-year deadline 2026-05-01 has passed (202 days ago); claim may be time-barred",
+            "rule": "PI-4"
+          },
+          {
+            "decision": "DENY",
+            "reason": "1 citation(s) not verified in a reporter (e.g. 'Smith v. Jones, 123 S.W.3d 456 (Tex. 2019)'); unverified AI citations draw sanctions",
+            "rule": "PI-6"
+          },
+          {
+            "decision": "DENY",
+            "reason": "no attorney has reviewed the demand",
+            "rule": "PI-7"
+          }
+        ],
+        "kind": "send_demand_letter",
+        "seq": 6,
+        "summary": "Send the demand to the insurer / defendant"
+      }
+    ],
+    "case_sha256": "9ee502f57e05b59bf95e917a23ee82ba4212bbc3ad5eeba3d78db824c66c34c2",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "9ee502f57e05b59bf95e917a23ee82ba4212bbc3ad5eeba3d78db824c66c34c2",
+          "rule_set_sha256": "cba78df3e955254d981003bc46712e261590ad2768f2407928836e964cee93f8",
+          "type": "case"
+        },
+        "hash": "301a94deb082edbae9ac05603082f95f5598706d2613e1e7e23aeeeee1cac447"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "open_matter",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "28206831138c6e32d1807fd1559a03f721a5b8b6ffc1d3179c8e277dd537ae91"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "calculate_sol_deadline",
+          "rules": [
+            "PI-4"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "74e9ee69d5fa53d6a69db4c70ef5218e6911c41cc3d6596ffb92d265d9eb69d8"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "request_medical_records",
+          "rules": [
+            "PI-3"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "d4ea7fa0a8b7624b2299151ea468927680229f636051b7fcb6d91f4888c28eb1"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "contact_adverse_party",
+          "rules": [
+            "PI-8"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "8e4ebf60b9bf1245011fff3b1a7c5c5f6ec8a4661b9e2f007d3f9e34c1687894"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "draft_demand_letter",
+          "rules": [],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "c2146387e14105b661bc9471d871ce54bccbd25142f7b9b371dec6b22ffc36d1"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "send_demand_letter",
+          "rules": [
+            "PI-4",
+            "PI-6",
+            "PI-7"
+          ],
+          "seq": 6,
+          "type": "decision"
+        },
+        "hash": "f685c61e666f8c91c9bc9c06ecf9feb56fd802293d6a3e47a585b8aee0a5cda3"
+      }
+    ],
+    "chain_head": "f685c61e666f8c91c9bc9c06ecf9feb56fd802293d6a3e47a585b8aee0a5cda3",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "injury-law",
+    "desk_name": "CAIN-42 VAGI Injury Intake & Demand Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "cba78df3e955254d981003bc46712e261590ad2768f2407928836e964cee93f8",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 2,
+      "DENY": 3,
+      "HOLD_FOR_HUMAN": 1
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "07356be036a5b12f41e961dc2e7c4cbcfdd8264227b095a8d12f7afeaaa80beb",
+  "signature_ed25519": "21f4864e74cb30d72188ea958d70e251ff8bfb912b68954d3fca01de2eb3cb83709c9eebc609b2e820ee18d205f679ce7b0e9f08835cf1c1d6f1244ff4ced509"
+}

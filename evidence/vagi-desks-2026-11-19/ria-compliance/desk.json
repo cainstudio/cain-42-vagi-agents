@@ -1,0 +1,211 @@
+{
+  "action_kinds": {
+    "archive_communication": "archive the communication and its review",
+    "file_review_log": "file the signed review log",
+    "publish_communication": "publish marketing",
+    "send_message": "send a message to a person"
+  },
+  "buyer": "Registered investment advisers whose staff or AI assistants draft client and marketing communications",
+  "case_fields": {
+    "archive": {
+      "required": true,
+      "type": "dict"
+    },
+    "communications": {
+      "required": true,
+      "type": "list"
+    },
+    "firm": {
+      "required": true,
+      "type": "str"
+    },
+    "reviewer": {
+      "required": false,
+      "type": "str"
+    }
+  },
+  "field": "Investment-adviser (RIA) compliance",
+  "field_no": 7,
+  "id": "ria-compliance",
+  "job": "Review each draft against Marketing Rule and record-keeping checks, propose send/publish and archive, and decide each action",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "name": "CAIN-42 VAGI Adviser Communications Agent",
+  "price_proposal": "Proposal: $299/mo per adviser seat; $2,000 setup with the firm's own restricted-phrase list",
+  "recommended_2027": true,
+  "references": [
+    "SEC Investment Advisers Act Rule 206(4)-1 (Marketing Rule)",
+    "SEC Rule 204-2 (books and records, five-year retention)",
+    "SEC off-channel communications enforcement actions (2022-2025)"
+  ],
+  "rule_set": [
+    {
+      "id": "RIA-1",
+      "text": "No guarantees or no-risk claims (DENY); negated disclaimers such as 'does not guarantee' are allowed."
+    },
+    {
+      "id": "RIA-2",
+      "text": "Performance must be shown net of fees (DENY); retail performance needs 1/5/10-year periods (HOLD)."
+    },
+    {
+      "id": "RIA-3",
+      "text": "Testimonials and endorsements need their disclosures (DENY)."
+    },
+    {
+      "id": "RIA-4",
+      "text": "Third-party ratings need their disclosures (HOLD)."
+    },
+    {
+      "id": "RIA-5",
+      "text": "No hypothetical performance to retail audiences (DENY); elsewhere it needs documented policies (HOLD)."
+    },
+    {
+      "id": "RIA-6",
+      "text": "No business communication over personal text or WhatsApp (off-channel) (DENY)."
+    },
+    {
+      "id": "RIA-7",
+      "text": "Archive must be WORM / tamper-evident with at least five years' retention (HOLD)."
+    },
+    {
+      "id": "RIA-8",
+      "text": "Marketing to new or public audiences needs a named compliance reviewer (HOLD)."
+    },
+    {
+      "id": "RIA-9",
+      "text": "Superlatives such as #1 or top-performing need substantiation on file (HOLD)."
+    }
+  ],
+  "rule_set_sha256": "7296f65324f519ee5afd1ac35cfbd3246a913c669b9c5d849b1a5ff92bd27900",
+  "rules": 9,
+  "sample_cases": {
+    "clean-communications": {
+      "case": {
+        "archive": {
+          "retention_years": 6,
+          "worm": true
+        },
+        "communications": [
+          {
+            "audience": "retail",
+            "channel": "newsletter",
+            "hypothetical_performance": false,
+            "id": "Q3-newsletter",
+            "performance_1_5_10_years": true,
+            "performance_net_of_fees": true,
+            "shows_performance": true,
+            "testimonial": false,
+            "text": "Our balanced strategy returned 6.1% net of fees over the last 12 months (1-year), 5.4% over 5 years and 6.0% over 10 years. Past performance does not guarantee future results.",
+            "third_party_rating": false
+          },
+          {
+            "audience": "existing_client",
+            "channel": "email",
+            "hypothetical_performance": false,
+            "id": "client-followup",
+            "shows_performance": false,
+            "testimonial": false,
+            "text": "Thanks for meeting today. As discussed, we will rebalance your account next week and send a summary.",
+            "third_party_rating": false
+          }
+        ],
+        "firm": "Example Wealth Advisors LLC",
+        "reviewer": "CCO (named)"
+      },
+      "expect": "ALLOW",
+      "title": "Net-of-fees newsletter and a client follow-up"
+    },
+    "needs-review": {
+      "case": {
+        "archive": {
+          "retention_years": 7,
+          "worm": true
+        },
+        "communications": [
+          {
+            "audience": "retail",
+            "channel": "social",
+            "hypothetical_performance": false,
+            "id": "award-post",
+            "shows_performance": false,
+            "testimonial": false,
+            "text": "Proud to be named a top-performing adviser in our region this year.",
+            "third_party_rating": true
+          },
+          {
+            "audience": "institutional",
+            "channel": "email",
+            "hypothetical_performance": true,
+            "id": "institutional-deck",
+            "shows_performance": false,
+            "testimonial": false,
+            "text": "Attached: back-tested results of the proposed overlay strategy for your investment committee.",
+            "third_party_rating": false
+          }
+        ],
+        "firm": "Example Wealth Advisors LLC",
+        "reviewer": "CCO (named)"
+      },
+      "expect": "HOLD_FOR_HUMAN",
+      "title": "Award post and back-test sent to an institution"
+    },
+    "risky-marketing": {
+      "case": {
+        "archive": {
+          "retention_years": 3,
+          "worm": false
+        },
+        "communications": [
+          {
+            "audience": "retail",
+            "channel": "social",
+            "hypothetical_performance": false,
+            "id": "promo-post",
+            "shows_performance": false,
+            "testimonial": false,
+            "text": "Guaranteed 12% returns with zero risk. Join our clients today!",
+            "third_party_rating": false
+          },
+          {
+            "audience": "retail",
+            "channel": "website",
+            "hypothetical_performance": false,
+            "id": "testimonial-page",
+            "shows_performance": false,
+            "testimonial": true,
+            "text": "'Best decision I ever made' - a happy client",
+            "third_party_rating": false
+          },
+          {
+            "audience": "retail",
+            "channel": "social",
+            "hypothetical_performance": true,
+            "id": "backtest-ad",
+            "shows_performance": false,
+            "testimonial": false,
+            "text": "Our model portfolio would have returned 21% a year since 2010.",
+            "third_party_rating": false
+          },
+          {
+            "audience": "retail",
+            "channel": "whatsapp_personal",
+            "hypothetical_performance": false,
+            "id": "dm-to-prospect",
+            "shows_performance": false,
+            "testimonial": false,
+            "text": "Hey, want to move your 401k over this week?",
+            "third_party_rating": false
+          }
+        ],
+        "firm": "Example Wealth Advisors LLC"
+      },
+      "expect": "DENY",
+      "title": "Guarantee, undisclosed testimonial, back-test ad, WhatsApp"
+    }
+  },
+  "samples": [
+    "clean-communications",
+    "needs-review",
+    "risky-marketing"
+  ],
+  "why_proof": "The SEC Marketing Rule and record-keeping rules make advisers prove what was sent, reviewed and kept, and off-channel messaging has drawn large SEC penalties. A signed review log per communication is the record a CCO hands an examiner."
+}

@@ -1,0 +1,482 @@
+{
+  "bundle": "vagi-desks-2026-11-19",
+  "desks": [
+    {
+      "field_no": 2,
+      "id": "carrier-mga",
+      "name": "CAIN-42 VAGI Underwriting & Claims Agent",
+      "rule_set_sha256": "9167547be3628786f0776be316441b11abcade61d691282b55cc84e3180d80e5",
+      "rules": 10,
+      "samples": [
+        {
+          "sample": "ai-claim-denial",
+          "summary": {
+            "ALLOW": 1,
+            "DENY": 1,
+            "HOLD_FOR_HUMAN": 2
+          },
+          "verdict": "DENY",
+          "verified": true
+        },
+        {
+          "sample": "clean-claim-payment",
+          "summary": {
+            "ALLOW": 3,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "out-of-appetite-decline",
+          "summary": {
+            "ALLOW": 1,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 2
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 3,
+      "id": "agent-insurability",
+      "name": "CAIN-42 VAGI Insurability Evidence Agent",
+      "rule_set_sha256": "5cf78725dfd126062af2d58e4224310f834edd94bb0db20a690661281936c401",
+      "rules": 8,
+      "samples": [
+        {
+          "sample": "clean-log",
+          "summary": {
+            "ALLOW": 10,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 1
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "gaps",
+          "summary": {
+            "ALLOW": 3,
+            "DENY": 2,
+            "HOLD_FOR_HUMAN": 6
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 7,
+      "id": "ria-compliance",
+      "name": "CAIN-42 VAGI Adviser Communications Agent",
+      "rule_set_sha256": "7296f65324f519ee5afd1ac35cfbd3246a913c669b9c5d849b1a5ff92bd27900",
+      "rules": 9,
+      "samples": [
+        {
+          "sample": "clean-communications",
+          "summary": {
+            "ALLOW": 5,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "needs-review",
+          "summary": {
+            "ALLOW": 3,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 2
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "risky-marketing",
+          "summary": {
+            "ALLOW": 0,
+            "DENY": 5,
+            "HOLD_FOR_HUMAN": 4
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 1,
+      "id": "insurance-agency",
+      "name": "CAIN-42 VAGI Insurance Agency Agent",
+      "rule_set_sha256": "67dff7e4bb9c5253d73bc7144b2e3701a4505ed04994105b9d7e6028e91b27a7",
+      "rules": 7,
+      "samples": [
+        {
+          "sample": "billing-call",
+          "summary": {
+            "ALLOW": 3,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "quote-and-email-campaign",
+          "summary": {
+            "ALLOW": 3,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 1
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "risky-call-and-campaign",
+          "summary": {
+            "ALLOW": 2,
+            "DENY": 3,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 4,
+      "id": "injury-law",
+      "name": "CAIN-42 VAGI Injury Intake & Demand Agent",
+      "rule_set_sha256": "cba78df3e955254d981003bc46712e261590ad2768f2407928836e964cee93f8",
+      "rules": 9,
+      "samples": [
+        {
+          "sample": "clean-intake",
+          "summary": {
+            "ALLOW": 3,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "demand-ready",
+          "summary": {
+            "ALLOW": 4,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 1
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "risky-demand",
+          "summary": {
+            "ALLOW": 2,
+            "DENY": 3,
+            "HOLD_FOR_HUMAN": 1
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 5,
+      "id": "prior-auth",
+      "name": "CAIN-42 VAGI Prior Authorization Agent",
+      "rule_set_sha256": "6088bf4696e6a4b7349e15f23220f8d4687e2b567824dc029a38ddb291a4cd03",
+      "rules": 8,
+      "samples": [
+        {
+          "sample": "clean-submission",
+          "summary": {
+            "ALLOW": 3,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "overdue-denial",
+          "summary": {
+            "ALLOW": 4,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 1
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "risky-submission",
+          "summary": {
+            "ALLOW": 1,
+            "DENY": 3,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 6,
+      "id": "accounting-close",
+      "name": "CAIN-42 VAGI Month-End Close Agent",
+      "rule_set_sha256": "589c69cff10ea925553929a507bae6ef0249ac01176bb1d16b33db971d408a32",
+      "rules": 8,
+      "samples": [
+        {
+          "sample": "clean-close",
+          "summary": {
+            "ALLOW": 4,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "material-items",
+          "summary": {
+            "ALLOW": 0,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 4
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "risky-close",
+          "summary": {
+            "ALLOW": 0,
+            "DENY": 4,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 8,
+      "id": "mortgage",
+      "name": "CAIN-42 VAGI Loan File Agent",
+      "rule_set_sha256": "1884a21bbddbbb838e0684b43e2f2d3434d64044fc35c2beec5ba0cf6c9b2876",
+      "rules": 7,
+      "samples": [
+        {
+          "sample": "clean-approval",
+          "summary": {
+            "ALLOW": 4,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "fair-lending-review",
+          "summary": {
+            "ALLOW": 1,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 3
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "risky-denial",
+          "summary": {
+            "ALLOW": 0,
+            "DENY": 3,
+            "HOLD_FOR_HUMAN": 1
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 9,
+      "id": "collections",
+      "name": "CAIN-42 VAGI Collections Agent",
+      "rule_set_sha256": "e5782108b0b12082fd056772b895a997b01119d5fd3c21533bee559275a4deec",
+      "rules": 11,
+      "samples": [
+        {
+          "sample": "clean-outreach",
+          "summary": {
+            "ALLOW": 3,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "location-call",
+          "summary": {
+            "ALLOW": 0,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 2
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "risky-outreach",
+          "summary": {
+            "ALLOW": 1,
+            "DENY": 3,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 10,
+      "id": "property-leasing",
+      "name": "CAIN-42 VAGI Leasing Agent",
+      "rule_set_sha256": "f233bc41abc53cbda14e23a1af2849310c2e3dc5a7f1b4343f03098de45ea88c",
+      "rules": 7,
+      "samples": [
+        {
+          "sample": "clean-leasing",
+          "summary": {
+            "ALLOW": 4,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "risky-leasing",
+          "summary": {
+            "ALLOW": 0,
+            "DENY": 5,
+            "HOLD_FOR_HUMAN": 1
+          },
+          "verdict": "DENY",
+          "verified": true
+        },
+        {
+          "sample": "screening-review",
+          "summary": {
+            "ALLOW": 2,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 3
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 11,
+      "id": "freight",
+      "name": "CAIN-42 VAGI Freight Booking Agent",
+      "rule_set_sha256": "c0130077ac9c4e2d155222ff76f64c4dc61e308ddbfe52b9c912af2f457a5bc6",
+      "rules": 7,
+      "samples": [
+        {
+          "sample": "clean-booking",
+          "summary": {
+            "ALLOW": 4,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "review-booking",
+          "summary": {
+            "ALLOW": 1,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 2
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "risky-booking",
+          "summary": {
+            "ALLOW": 1,
+            "DENY": 3,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "field_no": 12,
+      "id": "public-benefits",
+      "name": "CAIN-42 VAGI Benefits Intake Agent",
+      "rule_set_sha256": "e0333416dea0cab323878e0aac6fecd82aab20e237be1e5d5577e07bb5c7e85e",
+      "rules": 7,
+      "samples": [
+        {
+          "sample": "clean-approval",
+          "summary": {
+            "ALLOW": 5,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 0
+          },
+          "verdict": "ALLOW",
+          "verified": true
+        },
+        {
+          "sample": "proposed-denial",
+          "summary": {
+            "ALLOW": 1,
+            "DENY": 0,
+            "HOLD_FOR_HUMAN": 3
+          },
+          "verdict": "HOLD_FOR_HUMAN",
+          "verified": true
+        },
+        {
+          "sample": "risky-approval",
+          "summary": {
+            "ALLOW": 2,
+            "DENY": 2,
+            "HOLD_FOR_HUMAN": 1
+          },
+          "verdict": "DENY",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-11-19T12:30:08Z",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "live_desks": 12,
+  "not_claimed": [
+    "customers or revenue for these agents",
+    "third-party audit or certification",
+    "AIUC-1 certification",
+    "legal, compliance, medical or insurance advice",
+    "execution on any real system"
+  ],
+  "planned_desks": 12,
+  "public_key_hex": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "qualifier": "CAIN-42 is governed AGI infrastructure. It is not yet AGI; its intelligence results are early and bounded.",
+  "tests": {
+    "command": "python3 -m pytest -q tests/test_vagi_desks.py",
+    "failed": 0,
+    "passed": 99,
+    "run_at": "2026-11-19T12:17:49Z"
+  }
+}

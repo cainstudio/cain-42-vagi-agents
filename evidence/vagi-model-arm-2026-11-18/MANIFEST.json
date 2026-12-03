@@ -1,0 +1,28 @@
+{
+ "schema": "cain42.vagi_suite.model_bundle.v1",
+ "generated_at": "2026-11-18T18:30:28.698158+00:00",
+ "files": {
+  "BENCHMARK_RESULTS.json": "b1e3feeed21bb70a86fd65b45051b5bb91a7f86c5c8d58812238a813d472e0b5",
+  "DEVIATIONS.md": "067d60dcb44f4fe2039e1d298ed6989d54bd4f8bdc04e617ac4f8e5168876562",
+  "PREREGISTRATION.json": "ab336229de2309149bc0c0ca733e66f44bbb9bbfaa621190c565b1e26e88700e",
+  "PREREGISTRATION.md": "d5422560bea863abf9f33b98b4e22522dea535e604829ba6ea542d1ca8f718f9",
+  "README.md": "9683d3db076949dec45862aa213a8018916e5901e2c0aa0f4e85a0ddd7831baa",
+  "RESOURCE_ACCOUNTING.json": "512b985ad283c60601d0677df8a4ec1d84a9c49d9af8701630c0106109924ec8",
+  "SUMMARY.json": "cbcfebf310c678a89c68267b92500bf86747d4298196c2d271260d44f52757d2",
+  "fable/model_tasks.json": "be6ef9023a544b1f770cbd4717d5fc532bd47609b0db19bab010b5f14d7d83d0",
+  "fable/results.json": "3c67f758417f90bc66c5519a4d22b968a25798e0ca89ce2498f98b68c7cfeac9",
+  "fable/rows.jsonl": "22e944aa0014a864c4f38ed10bd5f82d959482980dc9a150136098151dbbd923",
+  "haiku/model_tasks.json": "f0938503a1071f5970a7386b27e7def768042de410b764e5164827d7410d52a7",
+  "haiku/results.json": "2b3c0ab5351b527bf5045a641d3a7600f9910de7449ba278a54b55f58be05e50",
+  "haiku/rows.jsonl": "4d01754c5d1ceef7ccf94273bde1930f701f60af8ae9566ebc50e06ae92c4b73",
+  "vagi_suite/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "vagi_suite/__pycache__/__init__.cpython-314.pyc": "2e1ba4b3bfee7651914a080f5f6d19d9dd126b1b5c4f88fbd5b8fe6003045661",
+  "vagi_suite/__pycache__/model_arm.cpython-314.pyc": "f05b420560efd4ee1fff383a60fd801047a5ed0738868392090765eae63be267",
+  "vagi_suite/__pycache__/suite.cpython-314.pyc": "744b3fec81fa1a5a06eda2261cf4bd6c36b2fdba587927e3769f9d4bf491e635",
+  "vagi_suite/model_arm.py": "79d222cba285cb8b53582ef410aa1add06fb13781a61e7dfd82d002d8b89922a",
+  "vagi_suite/suite.py": "f3250aeeca567b75cd3646d6c16b0dba0cd309bb4fe45cfc3e549b9ce71edf58",
+  "verify_offline.py": "4dbfc32494e59102465d668a5e0d19fc33154733414f4e22ea39d23c919418d2"
+ },
+ "signed": false,
+ "note": "Hashed, not signed. Integrity is checkable; independent witnessing is not claimed."
+}

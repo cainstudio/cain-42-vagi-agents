@@ -1,0 +1,8 @@
+Verify any signed sample offline (needs Python 3 + cryptography; imports no CAIN code):
+
+  python3 verify_vagi.py <desk>/samples/<name>.json --key 86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72
+
+Compare the key with https://cainstudio.online/api/v1/vagi/key and with public_key.json.
+Then check manifest.json: every file's SHA-256.
+
+Limits: Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.

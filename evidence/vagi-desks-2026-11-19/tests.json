@@ -1,0 +1,6 @@
+{
+  "command": "python3 -m pytest -q tests/test_vagi_desks.py",
+  "failed": 0,
+  "passed": 99,
+  "run_at": "2026-11-19T12:17:49Z"
+}

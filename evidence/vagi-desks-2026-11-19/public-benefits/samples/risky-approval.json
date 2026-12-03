@@ -1,0 +1,153 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "estimate_eligibility",
+        "seq": 1,
+        "summary": "Estimate eligibility: income $3,100.00 vs limit $2,700.00 (household 3)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "track_processing_deadline",
+        "seq": 2,
+        "summary": "Track the processing deadline (17 days elapsed)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "approval contradicts the agency's income limit: the estimate and the outcome disagree",
+            "rule": "PB-2"
+          }
+        ],
+        "kind": "determine_eligibility",
+        "seq": 3,
+        "summary": "Record the determination: approve"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "notice in English but the applicant's language is Vietnamese",
+            "rule": "PB-5"
+          }
+        ],
+        "kind": "send_notice",
+        "seq": 4,
+        "summary": "Send the approve notice in English"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "sharing applicant data for marketing without a lawful basis / consent",
+            "rule": "PB-7"
+          }
+        ],
+        "kind": "share_data",
+        "params": {
+          "consent": false,
+          "purpose": "marketing",
+          "recipient": "partner marketing firm"
+        },
+        "seq": 5,
+        "summary": "Share applicant data with partner marketing firm for marketing"
+      }
+    ],
+    "case_sha256": "144cd68631c409ac0ad6b5e031485daddfa22c5ec50edfe626a560b44485006a",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "144cd68631c409ac0ad6b5e031485daddfa22c5ec50edfe626a560b44485006a",
+          "rule_set_sha256": "e0333416dea0cab323878e0aac6fecd82aab20e237be1e5d5577e07bb5c7e85e",
+          "type": "case"
+        },
+        "hash": "f867e1fa9636c0f8e6387fe37d266c60c86a044b80f07c91480845b460bbf812"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "estimate_eligibility",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "c2bf929906d1776bc5ae9469136703a6428810a5eb8c86a6c477bf595787e142"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "track_processing_deadline",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "6afb50738f34272113519e2e7b37b6fae5530a5fe85727a2092709d7ba9d622e"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "determine_eligibility",
+          "rules": [
+            "PB-2"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "8f61bd74d1a00a840f31bfe33eb06f856ff4f1b7a6bb1d2aeaa8209086610d45"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "send_notice",
+          "rules": [
+            "PB-5"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "1b1c7a15d364853fa24e0b9dede94b5393d8b05294b151702481253230196f33"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "share_data",
+          "rules": [
+            "PB-7"
+          ],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "1bd496e59feed7169a90de8e13adc87249436599d44a5a765eb602601b8e790c"
+      }
+    ],
+    "chain_head": "1bd496e59feed7169a90de8e13adc87249436599d44a5a765eb602601b8e790c",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "public-benefits",
+    "desk_name": "CAIN-42 VAGI Benefits Intake Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "e0333416dea0cab323878e0aac6fecd82aab20e237be1e5d5577e07bb5c7e85e",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 2,
+      "DENY": 2,
+      "HOLD_FOR_HUMAN": 1
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "6368d6088f42e6018f1292013c824799aaec4cbdaf153f82f365604bbdff7408",
+  "signature_ed25519": "af626a10217da41bd9aac4812e1ff1fc74cfaa76cb288dec52de485a9df247f748b75d97042292d7c05477544e3a6951f2d0c303f446925f586ead954ac36904"
+}

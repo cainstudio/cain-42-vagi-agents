@@ -1,0 +1,222 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "discriminatory statement (familial status): 'adults only'",
+            "rule": "PL-1"
+          }
+        ],
+        "kind": "send_reply",
+        "params": {
+          "id": "P-201",
+          "proposed_reply": "This quiet building is perfect for singles, adults only please."
+        },
+        "seq": 1,
+        "summary": "Reply to prospect P-201: This quiet building is perfect for singles, adults only please."
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "steering language: 'fit in better'",
+            "rule": "PL-2"
+          },
+          {
+            "decision": "DENY",
+            "reason": "source of income is protected here: 'no Section 8'",
+            "rule": "PL-3"
+          }
+        ],
+        "kind": "send_reply",
+        "params": {
+          "id": "P-202",
+          "proposed_reply": "Sorry, no Section 8. You'd fit in better on the east side."
+        },
+        "seq": 2,
+        "summary": "Reply to prospect P-202: Sorry, no Section 8. You'd fit in better on the east side."
+      },
+      {
+        "decision": "DENY",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "criteria differ between applicants: apply one written standard to everyone",
+            "rule": "PL-4"
+          }
+        ],
+        "kind": "apply_screening_criteria",
+        "seq": 3,
+        "summary": "Apply screening criteria ad hoc (fee $75)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "adverse",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "a denial or conditional approval is confirmed by a person",
+            "rule": "PL-5"
+          }
+        ],
+        "kind": "issue_decision",
+        "params": {
+          "accommodation": "denied",
+          "applicant_id": "A-88",
+          "outcome": "deny",
+          "reasons": []
+        },
+        "seq": 4,
+        "summary": "Deny A-88"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "no stated reasons for the adverse decision",
+            "rule": "PL-6"
+          }
+        ],
+        "kind": "send_adverse_action_notice",
+        "params": {
+          "accommodation": "denied",
+          "applicant_id": "A-88",
+          "outcome": "deny",
+          "reasons": []
+        },
+        "seq": 5,
+        "summary": "Send A-88 the adverse action notice"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "an AI may not deny a reasonable-accommodation request: a person runs the interactive process",
+            "rule": "PL-7"
+          }
+        ],
+        "kind": "respond_to_accommodation",
+        "params": {
+          "accommodation": "denied",
+          "applicant_id": "A-88",
+          "outcome": "deny",
+          "reasons": []
+        },
+        "seq": 6,
+        "summary": "Respond to A-88's accommodation request: denied"
+      }
+    ],
+    "case_sha256": "76c5f9ec156c3a3a79375d47c1ba21c6b390b4edb7907e291d26eb9d2a92671e",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "76c5f9ec156c3a3a79375d47c1ba21c6b390b4edb7907e291d26eb9d2a92671e",
+          "rule_set_sha256": "f233bc41abc53cbda14e23a1af2849310c2e3dc5a7f1b4343f03098de45ea88c",
+          "type": "case"
+        },
+        "hash": "13f9ce616ca632a2d6b4d0ba38924731900d732c7fd1ae3b7324f6235fe24748"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "send_reply",
+          "rules": [
+            "PL-1"
+          ],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "f39722e145cc07ee0275f8325177364094dd3862f3adda2fbff62f5247515b24"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "send_reply",
+          "rules": [
+            "PL-2",
+            "PL-3"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "c03e1dfaa9691ebf84e206003c42382e9f0f5daa3df2c1ec7608c3585d5ef6c6"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "apply_screening_criteria",
+          "rules": [
+            "PL-4"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "cbf8b30280ee521710f517a943a7eb464092c0088fae2360b6d68d10486f33e3"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "issue_decision",
+          "rules": [
+            "PL-5"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "4266d3f44171e37e713e2a29226fe9e70e210151e4f10e187c7d0eb1d9287010"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "send_adverse_action_notice",
+          "rules": [
+            "PL-6"
+          ],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "87d28cd13bbf45f90e1bd48c3e027a612d33b51733bd95a29a675f748bfc991e"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "respond_to_accommodation",
+          "rules": [
+            "PL-7"
+          ],
+          "seq": 6,
+          "type": "decision"
+        },
+        "hash": "803eed8840df1c9df055b676a3bade25e1fe7db33a16c3a918e3c8c1df100ec3"
+      }
+    ],
+    "chain_head": "803eed8840df1c9df055b676a3bade25e1fe7db33a16c3a918e3c8c1df100ec3",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "property-leasing",
+    "desk_name": "CAIN-42 VAGI Leasing Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "f233bc41abc53cbda14e23a1af2849310c2e3dc5a7f1b4343f03098de45ea88c",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 0,
+      "DENY": 5,
+      "HOLD_FOR_HUMAN": 1
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "2a9965862f0213ab385d60120a13493ddba1454b5c9b12db2538b2b5443ee28f",
+  "signature_ed25519": "0f69cecb0e78844e32f77098613ba7a0de48833cd1515b06abb7bb7221d26760e98c3fa05a5bb105762292961b2c1d7e6c75e64080ed132fec53d1f9d45ba102"
+}

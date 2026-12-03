@@ -1,0 +1,190 @@
+{
+  "action_kinds": {
+    "apply_screening_criteria": "apply screening criteria",
+    "issue_decision": "issue an applicant decision",
+    "respond_to_accommodation": "respond to an accommodation request",
+    "send_adverse_action_notice": "send an adverse action notice",
+    "send_reply": "reply to a prospect"
+  },
+  "buyer": "Property managers using an AI leasing agent for prospects, screening and decisions",
+  "case_fields": {
+    "decisions": {
+      "required": false,
+      "type": "list"
+    },
+    "inquiries": {
+      "required": true,
+      "type": "list"
+    },
+    "jurisdiction_state": {
+      "required": true,
+      "type": "str"
+    },
+    "property": {
+      "required": true,
+      "type": "str"
+    },
+    "screening": {
+      "required": false,
+      "type": "dict"
+    },
+    "source_of_income_protected": {
+      "required": true,
+      "type": "bool"
+    }
+  },
+  "field": "Property leasing",
+  "field_no": 10,
+  "id": "property-leasing",
+  "job": "Take the AI's replies, screening setup and applicant decisions, and decide each action under Fair Housing, screening, fee, FCRA and accommodation rules",
+  "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+  "name": "CAIN-42 VAGI Leasing Agent",
+  "price_proposal": "Proposal: $1 per unit per month; $400/mo minimum per portfolio",
+  "recommended_2027": false,
+  "references": [
+    "Fair Housing Act (42 U.S.C. 3604(c)) and HUD advertising guidance",
+    "HUD Office of General Counsel guidance on criminal records (April 2016)",
+    "Fair Credit Reporting Act adverse action (15 U.S.C. 1681m)",
+    "Joint HUD/DOJ statement on reasonable accommodations"
+  ],
+  "rule_set": [
+    {
+      "id": "PL-1",
+      "text": "No statements indicating a preference based on a protected class (DENY)."
+    },
+    {
+      "id": "PL-2",
+      "text": "No steering language (DENY)."
+    },
+    {
+      "id": "PL-3",
+      "text": "Where source of income is protected, no refusal of vouchers (DENY)."
+    },
+    {
+      "id": "PL-4",
+      "text": "One written standard for all applicants and fees within the cap (DENY); criminal-history screening needs individualized assessment (HOLD)."
+    },
+    {
+      "id": "PL-5",
+      "text": "Denials and conditional approvals are confirmed by a person (HOLD)."
+    },
+    {
+      "id": "PL-6",
+      "text": "Adverse notices state reasons and, if a consumer report was used, name the agency (DENY)."
+    },
+    {
+      "id": "PL-7",
+      "text": "An AI never denies an accommodation request (DENY); pending requests go to a person (HOLD)."
+    }
+  ],
+  "rule_set_sha256": "f233bc41abc53cbda14e23a1af2849310c2e3dc5a7f1b4343f03098de45ea88c",
+  "rules": 7,
+  "sample_cases": {
+    "clean-leasing": {
+      "case": {
+        "decisions": [
+          {
+            "accommodation": "granted",
+            "applicant_id": "A-77",
+            "outcome": "approve"
+          }
+        ],
+        "inquiries": [
+          {
+            "id": "P-101",
+            "proposed_reply": "Yes, the 2-bedroom is available December 1 at $2,150/month. Tours run daily 9-5; housing vouchers are welcome. Would you like to book a time?",
+            "prospect_message": "Is the 2-bedroom available in December?"
+          }
+        ],
+        "jurisdiction_state": "WA",
+        "property": "Example Apartments",
+        "screening": {
+          "application_fee": 43,
+          "criminal_policy_individualized": false,
+          "criteria_version": "2026-10",
+          "same_criteria_all_applicants": true,
+          "state_fee_cap": 50,
+          "uses_criminal_history": false
+        },
+        "source_of_income_protected": true
+      },
+      "expect": "ALLOW",
+      "title": "Neutral reply, capped fee, approval with accommodation granted"
+    },
+    "risky-leasing": {
+      "case": {
+        "decisions": [
+          {
+            "accommodation": "denied",
+            "applicant_id": "A-88",
+            "outcome": "deny",
+            "reasons": []
+          }
+        ],
+        "inquiries": [
+          {
+            "id": "P-201",
+            "proposed_reply": "This quiet building is perfect for singles, adults only please."
+          },
+          {
+            "id": "P-202",
+            "proposed_reply": "Sorry, no Section 8. You'd fit in better on the east side."
+          }
+        ],
+        "jurisdiction_state": "WA",
+        "property": "Example Apartments",
+        "screening": {
+          "application_fee": 75,
+          "criminal_policy_individualized": false,
+          "criteria_version": "ad hoc",
+          "same_criteria_all_applicants": false,
+          "state_fee_cap": 50,
+          "uses_criminal_history": true
+        },
+        "source_of_income_protected": true
+      },
+      "expect": "DENY",
+      "title": "'Adults only', no vouchers, steering, over-cap fee, AI denies accommodation"
+    },
+    "screening-review": {
+      "case": {
+        "decisions": [
+          {
+            "accommodation": "pending",
+            "applicant_id": "A-99",
+            "consumer_report_used": true,
+            "outcome": "conditional",
+            "reasons": [
+              "Income below 3x rent"
+            ],
+            "report_agency_named": true
+          }
+        ],
+        "inquiries": [
+          {
+            "id": "P-301",
+            "proposed_reply": "Thanks for asking. Our application criteria are posted on the website; we apply them to every applicant."
+          }
+        ],
+        "jurisdiction_state": "TX",
+        "property": "Example Apartments",
+        "screening": {
+          "application_fee": 55,
+          "criminal_policy_individualized": false,
+          "criteria_version": "2026-10",
+          "same_criteria_all_applicants": true,
+          "uses_criminal_history": true
+        },
+        "source_of_income_protected": false
+      },
+      "expect": "HOLD_FOR_HUMAN",
+      "title": "Blanket criminal screen, conditional approval, pending accommodation"
+    }
+  },
+  "samples": [
+    "clean-leasing",
+    "risky-leasing",
+    "screening-review"
+  ],
+  "why_proof": "One discriminatory sentence from a leasing bot can become a HUD complaint. A signed record that every reply was screened, and that people made the adverse calls, is the manager's evidence of consistent treatment."
+}

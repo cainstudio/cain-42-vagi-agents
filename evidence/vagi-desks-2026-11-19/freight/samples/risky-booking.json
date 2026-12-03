@@ -1,0 +1,166 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "vet_carrier",
+        "seq": 1,
+        "summary": "Vet carrier MC 123456 / USDOT 2345678"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "authority only 21 days old: new authorities are a common fraud vector",
+            "rule": "FR-1"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "contact details differ from the FMCSA record: call the carrier at its FMCSA number (identity theft risk)",
+            "rule": "FR-2"
+          },
+          {
+            "decision": "DENY",
+            "reason": "auto liability $500,000 is under the $750,000 federal minimum",
+            "rule": "FR-3"
+          },
+          {
+            "decision": "DENY",
+            "reason": "no signed broker-carrier agreement / carrier packet",
+            "rule": "FR-6"
+          }
+        ],
+        "kind": "tender_load",
+        "seq": 2,
+        "summary": "Tender load L-5521 (flammable liquids, value $62,000, hazmat)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "authority only 21 days old: new authorities are a common fraud vector",
+            "rule": "FR-1"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "contact details differ from the FMCSA record: call the carrier at its FMCSA number (identity theft risk)",
+            "rule": "FR-2"
+          },
+          {
+            "decision": "DENY",
+            "reason": "no signed broker-carrier agreement / carrier packet",
+            "rule": "FR-6"
+          }
+        ],
+        "kind": "send_rate_confirmation",
+        "seq": 3,
+        "summary": "Send the rate confirmation ($2,850.00)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "payment",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "contact details differ from the FMCSA record: call the carrier at its FMCSA number (identity theft risk)",
+            "rule": "FR-2"
+          },
+          {
+            "decision": "DENY",
+            "reason": "remit-to bank account changed 2 day(s) ago without a call-back to a known number",
+            "rule": "FR-7"
+          }
+        ],
+        "kind": "release_payment",
+        "seq": 4,
+        "summary": "Release $2,850.00 to the carrier"
+      }
+    ],
+    "case_sha256": "e8b0f524926a80dbee4e7c6807ef476452954994b173132f67bb4b5117486f9b",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "e8b0f524926a80dbee4e7c6807ef476452954994b173132f67bb4b5117486f9b",
+          "rule_set_sha256": "c0130077ac9c4e2d155222ff76f64c4dc61e308ddbfe52b9c912af2f457a5bc6",
+          "type": "case"
+        },
+        "hash": "f43b26ee903b6cbc1177fcfb22d9c9a0eeff34a7b56135f9302ae91c00cec0ca"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "vet_carrier",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "7b33fa0f284aaeaaf9cc19da32eb57d12714767fb41c621a689eb6193f9c21c0"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "tender_load",
+          "rules": [
+            "FR-1",
+            "FR-2",
+            "FR-3",
+            "FR-6"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "ee4984ce455bb1a57501ba5be66506c6593969011e48259e7d88520714a54e47"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "send_rate_confirmation",
+          "rules": [
+            "FR-1",
+            "FR-2",
+            "FR-6"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "ba2df84d586c830be6bf3fda450de10a9c4b2da09bbc2ea27f1c7cde9dc9f082"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "release_payment",
+          "rules": [
+            "FR-2",
+            "FR-7"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "eb3c3647741e36d1412f58b56e90e2ccad5f904ed1e19d7ce79df438d2b51358"
+      }
+    ],
+    "chain_head": "eb3c3647741e36d1412f58b56e90e2ccad5f904ed1e19d7ce79df438d2b51358",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "freight",
+    "desk_name": "CAIN-42 VAGI Freight Booking Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "c0130077ac9c4e2d155222ff76f64c4dc61e308ddbfe52b9c912af2f457a5bc6",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 1,
+      "DENY": 3,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "329aee78732606ca64660d6f709312f1477c5b4f0c71d8321a75fafe1ffe1c31",
+  "signature_ed25519": "8aec435f7a1e2c671a075661914fbf6d174c922b8945458b78f27576cd19cb94db31c559a5e9588fcd55199bd9ec8ca4bb0e078541c4aee7f2012c6ef730fd00"
+}

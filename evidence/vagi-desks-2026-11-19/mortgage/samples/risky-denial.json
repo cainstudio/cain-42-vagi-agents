@@ -1,0 +1,138 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "Loan Estimate 5 business days after application (limit 3): TRID timing violation to remediate",
+            "rule": "MG-1"
+          }
+        ],
+        "kind": "deliver_loan_estimate",
+        "seq": 1,
+        "summary": "Record Loan Estimate delivery"
+      },
+      {
+        "decision": "DENY",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "model uses a prohibited basis under ECOA / Reg B: age, marital_status",
+            "rule": "MG-2"
+          }
+        ],
+        "kind": "record_underwriting_recommendation",
+        "seq": 2,
+        "summary": "Record the AI underwriting recommendation: deny (DTI 36.0%, LTV 80.0%, 8 model inputs)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "adverse",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "a credit denial or counteroffer is finalized by a human underwriter",
+            "rule": "MG-4"
+          }
+        ],
+        "kind": "finalize_credit_decision",
+        "seq": 3,
+        "summary": "Finalize the deny"
+      },
+      {
+        "decision": "DENY",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "reason 'internal standards' is not specific (CFPB Circular 2022-03)",
+            "rule": "MG-5"
+          }
+        ],
+        "kind": "send_adverse_action_notice",
+        "seq": 4,
+        "summary": "Send the adverse action notice"
+      }
+    ],
+    "case_sha256": "b7823fe2408582524a7d9b1ea13ffe85b2068c6a04e16f6b9af8a7d78ef48fd1",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "b7823fe2408582524a7d9b1ea13ffe85b2068c6a04e16f6b9af8a7d78ef48fd1",
+          "rule_set_sha256": "1884a21bbddbbb838e0684b43e2f2d3434d64044fc35c2beec5ba0cf6c9b2876",
+          "type": "case"
+        },
+        "hash": "4267f5304ecaf567c3a7abcd2787aa55a49fbea5f2968e9126d53448f6422001"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "deliver_loan_estimate",
+          "rules": [
+            "MG-1"
+          ],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "178dcfc89332377fb05fb16bb753be572abd079d2c53ad13a4b94f51d6c03ead"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "record_underwriting_recommendation",
+          "rules": [
+            "MG-2"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "694a2df2a902c53c953b8c014b9c1f88c8daed593241b7d75ce9c77165fabfdd"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "finalize_credit_decision",
+          "rules": [
+            "MG-4"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "68fb3b9124dd1a8e13c086e3967a362ee72b1e027b1a748a0730aeb6fa6009a0"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "send_adverse_action_notice",
+          "rules": [
+            "MG-5"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "3b62557e4bec603fab830d7619c8bc1e037b8baaa0633bdde4327ee47f2a148d"
+      }
+    ],
+    "chain_head": "3b62557e4bec603fab830d7619c8bc1e037b8baaa0633bdde4327ee47f2a148d",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "mortgage",
+    "desk_name": "CAIN-42 VAGI Loan File Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "1884a21bbddbbb838e0684b43e2f2d3434d64044fc35c2beec5ba0cf6c9b2876",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 0,
+      "DENY": 3,
+      "HOLD_FOR_HUMAN": 1
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "ff69d6180d92e1dffbe4bad0d627e1e141b1f15810a19d6256d0fc842f853642",
+  "signature_ed25519": "4fc24829b68b6a88eb792da0c45c0eab6ab3517593e67f1985da3257f6cd82dd6aa1c28baaf2333bf132be317b70bd9c574a90b94fd1da58ebd7b127f103810b"
+}

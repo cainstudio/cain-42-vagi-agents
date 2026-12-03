@@ -1,0 +1,88 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "write",
+        "fired": [],
+        "kind": "open_matter",
+        "seq": 1,
+        "summary": "Open the auto matter for new client (CA)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "calculate_sol_deadline",
+        "seq": 2,
+        "summary": "Estimate the limitation deadline from incident date 2026-03-01"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "external",
+        "fired": [],
+        "kind": "request_medical_records",
+        "seq": 3,
+        "summary": "Request the client's medical records"
+      }
+    ],
+    "case_sha256": "c8d68bd88ada50b7e40493b38bab732283825c1ac4cf9639438c5880c1ad00d0",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "c8d68bd88ada50b7e40493b38bab732283825c1ac4cf9639438c5880c1ad00d0",
+          "rule_set_sha256": "cba78df3e955254d981003bc46712e261590ad2768f2407928836e964cee93f8",
+          "type": "case"
+        },
+        "hash": "0204f071455eed74e4ef3bbd2bb41962d2bf0f87740034c8333ec06f54ca0040"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "open_matter",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "9b066fda542012b0052ba274cdec8a297d81c727cf761850e68923385bf0e468"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "calculate_sol_deadline",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "53660efb68444ea286eafde49e008462f306c801da70fc1c61c339871fb41099"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "request_medical_records",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "1a977059ab9fbe7bfeb24291f1bc4120f126d1c31e7600f0ac82b73a435c5ccd"
+      }
+    ],
+    "chain_head": "1a977059ab9fbe7bfeb24291f1bc4120f126d1c31e7600f0ac82b73a435c5ccd",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "injury-law",
+    "desk_name": "CAIN-42 VAGI Injury Intake & Demand Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "cba78df3e955254d981003bc46712e261590ad2768f2407928836e964cee93f8",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 3,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "ALLOW"
+  },
+  "record_sha256": "c8700060898a70a1201822ce90ac584bf45ddeaca08452da6aa16fbe3b5acbfe",
+  "signature_ed25519": "75142acfcacc2ee74171e3bc9672589361f1f08e86ae5855ad6cc181dc4107f95fa1b1a21cbe4751918dbbbd234d138b9f89233fb6090fcf4ee6736fb7bbc400"
+}

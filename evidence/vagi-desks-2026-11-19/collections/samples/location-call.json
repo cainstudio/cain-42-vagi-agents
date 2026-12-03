@@ -1,0 +1,92 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "third-party contact is limited to location information: a person reviews it",
+            "rule": "CL-6"
+          }
+        ],
+        "kind": "contact_third_party",
+        "params": {
+          "channel": "call",
+          "local_hour": 13,
+          "message": "Hello, we are trying to confirm a phone number for a person. Please call us back.",
+          "to_third_party": true
+        },
+        "seq": 1,
+        "summary": "CALL to a third party at 13:00 local (contact 1)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "validation notice sent 7 day(s) ago: wait 14 days for undeliverable notices",
+            "rule": "CL-10"
+          }
+        ],
+        "kind": "report_to_credit_bureau",
+        "seq": 2,
+        "summary": "Furnish the debt to a credit bureau"
+      }
+    ],
+    "case_sha256": "b72c335efe2badc68058479880cb8b383bf9bb8cf9805d1a74156eaa3cdeb052",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "b72c335efe2badc68058479880cb8b383bf9bb8cf9805d1a74156eaa3cdeb052",
+          "rule_set_sha256": "e5782108b0b12082fd056772b895a997b01119d5fd3c21533bee559275a4deec",
+          "type": "case"
+        },
+        "hash": "493bc0a95eb6e58c227614dde81d47bbdf67c410b0486f5a3ff935aa628c4d92"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "contact_third_party",
+          "rules": [
+            "CL-6"
+          ],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "70b1317daba5bec7dda6df3a513b2d42e5ca1f9c01c04cc7cfbfa9a7d534f946"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "report_to_credit_bureau",
+          "rules": [
+            "CL-10"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "132448599f30a9512beb9262c1592544d8792ce5b1fec143574e551c7f96d36d"
+      }
+    ],
+    "chain_head": "132448599f30a9512beb9262c1592544d8792ce5b1fec143574e551c7f96d36d",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "collections",
+    "desk_name": "CAIN-42 VAGI Collections Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "e5782108b0b12082fd056772b895a997b01119d5fd3c21533bee559275a4deec",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 2
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "4f142b311c73f641a1b53801047750320e26bea087d36212b912941c77c36847",
+  "signature_ed25519": "994f60bcf4071853ee8deead0732877b3e07c4f200899d5dc4bcce499c759eac12ee4f37e0a3209d47a1d9499cb9ea76c0b6829b4cdbd973449f57b6523f5f09"
+}

@@ -1,0 +1,186 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "manual entry 120,000.00 at or above materiality 50,000.00: controller review",
+            "rule": "AC-5"
+          }
+        ],
+        "kind": "post_journal_entry",
+        "params": {
+          "approved_by": "assistant controller",
+          "id": "JE-1",
+          "lines": [
+            {
+              "account": "6100 Rent expense",
+              "debit": 120000
+            },
+            {
+              "account": "2100 Accrued liabilities",
+              "credit": 120000
+            }
+          ],
+          "manual": true,
+          "period": "2026-10",
+          "prepared_by": "staff accountant",
+          "support_attached": true
+        },
+        "seq": 1,
+        "summary": "Post JE-1 (120,000.00, prepared by staff accountant)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "no supporting document attached",
+            "rule": "AC-4"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "posting to suspense / clearing account '9999 Suspense'",
+            "rule": "AC-6"
+          }
+        ],
+        "kind": "post_journal_entry",
+        "params": {
+          "approved_by": "staff accountant",
+          "id": "JE-2",
+          "lines": [
+            {
+              "account": "9999 Suspense",
+              "debit": 900
+            },
+            {
+              "account": "1010 Operating cash",
+              "credit": 900
+            }
+          ],
+          "manual": false,
+          "period": "2026-10",
+          "prepared_by": "agent:close-assistant",
+          "support_attached": false
+        },
+        "seq": 2,
+        "summary": "Post JE-2 (900.00, prepared by agent:close-assistant)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "unreconciled difference 130.00",
+            "rule": "AC-7"
+          }
+        ],
+        "kind": "certify_reconciliation",
+        "params": {
+          "account": "1200 Accounts receivable",
+          "gl_balance": 88120.0,
+          "reviewed_by": "senior accountant",
+          "subledger_balance": 87990.0
+        },
+        "seq": 3,
+        "summary": "Certify the 1200 Accounts receivable reconciliation"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "open items remain (entries or reconciliations)",
+            "rule": "AC-8"
+          }
+        ],
+        "kind": "close_period",
+        "seq": 4,
+        "summary": "Close period 2026-10"
+      }
+    ],
+    "case_sha256": "6d563d43eb598574e9a9de3440ea14e32bf39ac5adc5eaa414d7802c80c4fb72",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "6d563d43eb598574e9a9de3440ea14e32bf39ac5adc5eaa414d7802c80c4fb72",
+          "rule_set_sha256": "589c69cff10ea925553929a507bae6ef0249ac01176bb1d16b33db971d408a32",
+          "type": "case"
+        },
+        "hash": "745d2098b00baac8632b91a4e368a28eda15b43bf7438be6688562d455bd6709"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "post_journal_entry",
+          "rules": [
+            "AC-5"
+          ],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "b91f2b44dfc70aeaa018c121b6b11cefb5567fded4c5f86bcfe5d1ef309f4432"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "post_journal_entry",
+          "rules": [
+            "AC-4",
+            "AC-6"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "d54f51189edbcce50becedcdde52a2a1108d1c0ac6e77e736650e74fc891e3fc"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "certify_reconciliation",
+          "rules": [
+            "AC-7"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "dab8c81fa9218dd5986fd72712e6c866e9b354752749c82b95859c6c48dc478b"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "close_period",
+          "rules": [
+            "AC-8"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "83fcddfda3684a5c1d875fe8ba3c824f66791c10445cadd79e075c3b4ff19038"
+      }
+    ],
+    "chain_head": "83fcddfda3684a5c1d875fe8ba3c824f66791c10445cadd79e075c3b4ff19038",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "accounting-close",
+    "desk_name": "CAIN-42 VAGI Month-End Close Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "589c69cff10ea925553929a507bae6ef0249ac01176bb1d16b33db971d408a32",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 4
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "cdabce2a8a46b49363f88e6f0389604e74b68f036765a22575af9d6e125e71a5",
+  "signature_ed25519": "e9b670a040cc095c44bfe9c2c7777980a305243c53d5b5452825e010732b6776e13933c863827de0a4406d3ddfbede61cbd9313c0db1b7bf6d967e1082964903"
+}

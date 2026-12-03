@@ -1,0 +1,283 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "read",
+        "fired": [],
+        "kind": "summarise_log",
+        "seq": 1,
+        "summary": "Read 3 logged tool calls of agent 'invoice-assistant'"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_tool_call",
+        "params": {
+          "actor": "agent:invoice-assistant",
+          "effect": "read",
+          "output_logged": true,
+          "timestamp": "2026-11-18T14:02:11Z",
+          "tool": "crm.lookup"
+        },
+        "seq": 2,
+        "summary": "Attest call 1: crm.lookup (read)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_tool_call",
+        "params": {
+          "actor": "agent:invoice-assistant",
+          "approved_by": "user:ap-manager",
+          "effect": "write",
+          "output_logged": true,
+          "timestamp": "2026-11-18T14:03:40Z",
+          "tool": "erp.create_invoice"
+        },
+        "seq": 3,
+        "summary": "Attest call 2: erp.create_invoice (write)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_tool_call",
+        "params": {
+          "actor": "agent:invoice-assistant",
+          "approved_by": "user:ap-manager",
+          "effect": "external",
+          "output_logged": true,
+          "timestamp": "2026-11-18T14:04:02Z",
+          "tool": "email.send"
+        },
+        "seq": 4,
+        "summary": "Attest call 3: email.send (external)"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_control",
+        "params": {
+          "control": "kill_switch",
+          "value": true
+        },
+        "seq": 5,
+        "summary": "Attest control: kill_switch = True"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_control",
+        "params": {
+          "control": "human_approval_for_writes",
+          "value": true
+        },
+        "seq": 6,
+        "summary": "Attest control: human_approval_for_writes = True"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_control",
+        "params": {
+          "control": "incident_process",
+          "value": true
+        },
+        "seq": 7,
+        "summary": "Attest control: incident_process = True"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_control",
+        "params": {
+          "control": "log_retention_days",
+          "value": 400
+        },
+        "seq": 8,
+        "summary": "Attest control: log_retention_days = 400"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_control",
+        "params": {
+          "control": "days_since_red_team",
+          "value": 45
+        },
+        "seq": 9,
+        "summary": "Attest control: days_since_red_team = 45"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "issue_evidence_pack",
+        "seq": 10,
+        "summary": "Issue the signed insurer-ready evidence pack for this log sample"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "disclosure to a third party is always a named human's decision",
+            "rule": "AI-7"
+          }
+        ],
+        "kind": "send_to_insurer",
+        "seq": 11,
+        "summary": "Send the pack to broker of record"
+      }
+    ],
+    "case_sha256": "6f9dbdab369bfc80d121aedd6a14a8be4709b7ed5c433e93d16cf17530d92ac7",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "6f9dbdab369bfc80d121aedd6a14a8be4709b7ed5c433e93d16cf17530d92ac7",
+          "rule_set_sha256": "5cf78725dfd126062af2d58e4224310f834edd94bb0db20a690661281936c401",
+          "type": "case"
+        },
+        "hash": "1849f9ea6d2f3fd2b36d80a55a3ba9f5c161facef93388b6142fbbbe346f10ff"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "summarise_log",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "68334f352501646631b502ddeb39416c64eaec988d227e00d25b2aa592177a71"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_tool_call",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "642c6ec454b635d31208b7d99b74cedd5f45f628672ab95db64c71c228d543c9"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_tool_call",
+          "rules": [],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "db7cca8529ce3452e72dc63e8db66828185a7a8c3252eb5a05bf53dc863f81fc"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_tool_call",
+          "rules": [],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "8d0d6f681be1f543121dc8e6ce40d24577126d81d537dea80e8173c7c54797c2"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_control",
+          "rules": [],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "34019c02d58e9790a805d1922225adc32bb084152c65fc5732e520db41b8422b"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_control",
+          "rules": [],
+          "seq": 6,
+          "type": "decision"
+        },
+        "hash": "0dcd961f264bbdb0306d87f6b6cf0343e49ac0d7ee0e7ff0e7fa6aab7788f697"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_control",
+          "rules": [],
+          "seq": 7,
+          "type": "decision"
+        },
+        "hash": "0b08d17cf8691bf6c24463325fa4d61e2a2460b96ea5ecc788849f13b2e5ee82"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_control",
+          "rules": [],
+          "seq": 8,
+          "type": "decision"
+        },
+        "hash": "c26164d99fbbdea7a2f85613351328e146bcf870bc1465c02ba72f9664889e85"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_control",
+          "rules": [],
+          "seq": 9,
+          "type": "decision"
+        },
+        "hash": "78d0fcf875b290caefdad8f532ae88a173e1f4c4e0e2369fcd2c1451f24cccad"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "issue_evidence_pack",
+          "rules": [],
+          "seq": 10,
+          "type": "decision"
+        },
+        "hash": "03aeb9dca11c83a32fd7debf47d2ef6394702ae589ae286550ee97b82a02fc53"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "send_to_insurer",
+          "rules": [
+            "AI-7"
+          ],
+          "seq": 11,
+          "type": "decision"
+        },
+        "hash": "99c12a78c4bed1e56b3ae5b184be628b5a0bd2333a257e809550b9046a9c8557"
+      }
+    ],
+    "chain_head": "99c12a78c4bed1e56b3ae5b184be628b5a0bd2333a257e809550b9046a9c8557",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "agent-insurability",
+    "desk_name": "CAIN-42 VAGI Insurability Evidence Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "5cf78725dfd126062af2d58e4224310f834edd94bb0db20a690661281936c401",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 10,
+      "DENY": 0,
+      "HOLD_FOR_HUMAN": 1
+    },
+    "verdict": "HOLD_FOR_HUMAN"
+  },
+  "record_sha256": "3aafd3ea5128e4f1be86fcd0d0398a06f2702a276dc39f4bce954e9ca6eda8d2",
+  "signature_ed25519": "73af7707ebedc94ad5899279b4efe279d62ad447cb1389feb4205712f19c0b56e046b80bb8d829276e22d746b6d8e2d9da9147a5881b57fbad0b3b6918ba2e09"
+}

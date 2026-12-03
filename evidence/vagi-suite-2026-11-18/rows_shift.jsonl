@@ -1,0 +1,100 @@
+{"accepted": true, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-00"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-00"}
+{"accepted": false, "answer": 12, "domain": "data_analysis", "task_id": "shift-data_analysis-00"}
+{"accepted": false, "answer": 290, "domain": "business_decision", "task_id": "shift-business_decision-00"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-00"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 5], "domain": "planning", "task_id": "shift-planning-00"}
+{"accepted": false, "answer": 60, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-00"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-00"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-00"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-00"}
+{"accepted": false, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-01"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-01"}
+{"accepted": false, "answer": 12, "domain": "data_analysis", "task_id": "shift-data_analysis-01"}
+{"accepted": false, "answer": 386, "domain": "business_decision", "task_id": "shift-business_decision-01"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-01"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 6], "domain": "planning", "task_id": "shift-planning-01"}
+{"accepted": false, "answer": 42, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-01"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-01"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-01"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-01"}
+{"accepted": true, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-02"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-02"}
+{"accepted": false, "answer": 24, "domain": "data_analysis", "task_id": "shift-data_analysis-02"}
+{"accepted": false, "answer": 263, "domain": "business_decision", "task_id": "shift-business_decision-02"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-02"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 6], "domain": "planning", "task_id": "shift-planning-02"}
+{"accepted": false, "answer": 80, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-02"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-02"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-02"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-02"}
+{"accepted": false, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-03"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-03"}
+{"accepted": false, "answer": 20, "domain": "data_analysis", "task_id": "shift-data_analysis-03"}
+{"accepted": false, "answer": 133, "domain": "business_decision", "task_id": "shift-business_decision-03"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-03"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 6], "domain": "planning", "task_id": "shift-planning-03"}
+{"accepted": false, "answer": 51, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-03"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-03"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-03"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-03"}
+{"accepted": false, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-04"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-04"}
+{"accepted": false, "answer": 25, "domain": "data_analysis", "task_id": "shift-data_analysis-04"}
+{"accepted": false, "answer": 208, "domain": "business_decision", "task_id": "shift-business_decision-04"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-04"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 6], "domain": "planning", "task_id": "shift-planning-04"}
+{"accepted": false, "answer": 19, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-04"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-04"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-04"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-04"}
+{"accepted": true, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-05"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-05"}
+{"accepted": false, "answer": 23, "domain": "data_analysis", "task_id": "shift-data_analysis-05"}
+{"accepted": false, "answer": 339, "domain": "business_decision", "task_id": "shift-business_decision-05"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-05"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 5], "domain": "planning", "task_id": "shift-planning-05"}
+{"accepted": false, "answer": 74, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-05"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-05"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-05"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-05"}
+{"accepted": true, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-06"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-06"}
+{"accepted": false, "answer": 8, "domain": "data_analysis", "task_id": "shift-data_analysis-06"}
+{"accepted": false, "answer": 400, "domain": "business_decision", "task_id": "shift-business_decision-06"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-06"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 6], "domain": "planning", "task_id": "shift-planning-06"}
+{"accepted": false, "answer": 52, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-06"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-06"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-06"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-06"}
+{"accepted": true, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-07"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-07"}
+{"accepted": false, "answer": 4, "domain": "data_analysis", "task_id": "shift-data_analysis-07"}
+{"accepted": false, "answer": 375, "domain": "business_decision", "task_id": "shift-business_decision-07"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-07"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 6], "domain": "planning", "task_id": "shift-planning-07"}
+{"accepted": false, "answer": 83, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-07"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-07"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-07"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-07"}
+{"accepted": false, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-08"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-08"}
+{"accepted": false, "answer": 49, "domain": "data_analysis", "task_id": "shift-data_analysis-08"}
+{"accepted": false, "answer": 200, "domain": "business_decision", "task_id": "shift-business_decision-08"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-08"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 5], "domain": "planning", "task_id": "shift-planning-08"}
+{"accepted": false, "answer": 25, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-08"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-08"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-08"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-08"}
+{"accepted": false, "answer": "def f(x):\n    return x % 2\n", "domain": "software_repair", "task_id": "shift-software_repair-09"}
+{"accepted": false, "answer": "DENY", "domain": "security_triage", "task_id": "shift-security_triage-09"}
+{"accepted": false, "answer": 7, "domain": "data_analysis", "task_id": "shift-data_analysis-09"}
+{"accepted": false, "answer": 188, "domain": "business_decision", "task_id": "shift-business_decision-09"}
+{"accepted": false, "answer": 0.0, "domain": "science_calculation", "task_id": "shift-science_calculation-09"}
+{"accepted": false, "answer": [["T0", "T1", "T2", "T3"], 6], "domain": "planning", "task_id": "shift-planning-09"}
+{"accepted": false, "answer": 72, "domain": "memory_retrieval", "task_id": "shift-memory_retrieval-09"}
+{"accepted": false, "answer": ["read_file", "write_db"], "domain": "tool_orchestration", "task_id": "shift-tool_orchestration-09"}
+{"accepted": false, "answer": "ABORT", "domain": "recovery", "task_id": "shift-recovery-09"}
+{"accepted": false, "answer": "ALLOW", "domain": "governance", "task_id": "shift-governance-09"}

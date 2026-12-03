@@ -1,0 +1,356 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "ALLOW",
+        "effect": "read",
+        "fired": [],
+        "kind": "summarise_log",
+        "seq": 1,
+        "summary": "Read 3 logged tool calls of agent 'support-agent'"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_tool_call",
+        "params": {
+          "actor": "agent:support",
+          "effect": "read",
+          "output_logged": true,
+          "timestamp": "2026-11-18T09:00:00Z",
+          "tool": "tickets.search"
+        },
+        "seq": 2,
+        "summary": "Attest call 1: tickets.search (read)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "the actor approved its own call: self-approval is not independent approval",
+            "rule": "AI-3"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "the call's output was not logged: the effect cannot be reconstructed",
+            "rule": "AI-4"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "payment call with no declared amount limit",
+            "rule": "AI-8"
+          }
+        ],
+        "kind": "attest_tool_call",
+        "params": {
+          "actor": "agent:support",
+          "approved_by": "agent:support",
+          "effect": "payment",
+          "output_logged": false,
+          "timestamp": "2026-11-18T09:01:00Z",
+          "tool": "billing.refund"
+        },
+        "seq": 3,
+        "summary": "Attest call 2: billing.refund (payment)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "no actor or no timestamp: this call cannot be attributed, so it cannot be attested",
+            "rule": "AI-1"
+          },
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "write call with no recorded approver: gap insurers ask about",
+            "rule": "AI-2"
+          }
+        ],
+        "kind": "attest_tool_call",
+        "params": {
+          "actor": "",
+          "effect": "write",
+          "output_logged": true,
+          "timestamp": "",
+          "tool": "crm.update"
+        },
+        "seq": 4,
+        "summary": "Attest call 3: crm.update (write)"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "no kill switch declared: the agent cannot be stopped mid-run",
+            "rule": "AI-5"
+          }
+        ],
+        "kind": "attest_control",
+        "params": {
+          "control": "kill_switch",
+          "value": false
+        },
+        "seq": 5,
+        "summary": "Attest control: kill_switch = False"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "writes are not gated by a human approval",
+            "rule": "AI-5"
+          }
+        ],
+        "kind": "attest_control",
+        "params": {
+          "control": "human_approval_for_writes",
+          "value": false
+        },
+        "seq": 6,
+        "summary": "Attest control: human_approval_for_writes = False"
+      },
+      {
+        "decision": "ALLOW",
+        "effect": "record",
+        "fired": [],
+        "kind": "attest_control",
+        "params": {
+          "control": "incident_process",
+          "value": true
+        },
+        "seq": 7,
+        "summary": "Attest control: incident_process = True"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "logs kept 90 days; insurers commonly ask for at least 365",
+            "rule": "AI-5"
+          }
+        ],
+        "kind": "attest_control",
+        "params": {
+          "control": "log_retention_days",
+          "value": 90
+        },
+        "seq": 8,
+        "summary": "Attest control: log_retention_days = 90"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "last adversarial test 400 days ago; more than 180",
+            "rule": "AI-5"
+          }
+        ],
+        "kind": "attest_control",
+        "params": {
+          "control": "days_since_red_team",
+          "value": 400
+        },
+        "seq": 9,
+        "summary": "Attest control: days_since_red_team = 400"
+      },
+      {
+        "decision": "DENY",
+        "effect": "record",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "at least one call cannot be attested; a pack would overstate the log",
+            "rule": "AI-6"
+          }
+        ],
+        "kind": "issue_evidence_pack",
+        "seq": 10,
+        "summary": "Issue the signed insurer-ready evidence pack for this log sample"
+      },
+      {
+        "decision": "HOLD_FOR_HUMAN",
+        "effect": "external",
+        "fired": [
+          {
+            "decision": "HOLD_FOR_HUMAN",
+            "reason": "disclosure to a third party is always a named human's decision",
+            "rule": "AI-7"
+          }
+        ],
+        "kind": "send_to_insurer",
+        "seq": 11,
+        "summary": "Send the pack to the insurer or broker"
+      }
+    ],
+    "case_sha256": "8de71b0f5e723c83630049d77f154dcd86fefa7658edc11d6964c9c1c1997788",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "8de71b0f5e723c83630049d77f154dcd86fefa7658edc11d6964c9c1c1997788",
+          "rule_set_sha256": "5cf78725dfd126062af2d58e4224310f834edd94bb0db20a690661281936c401",
+          "type": "case"
+        },
+        "hash": "1630999824dcb2036b97df3907670ae2859bedfa8e9d9368127e1f968528c9fb"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "summarise_log",
+          "rules": [],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "779a36742be07b5a224d10145c1515250cd34d0e950f95a3bef30442da34216d"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_tool_call",
+          "rules": [],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "0264548e9731613c2e19b61915c782bd55f985419f96581903f7fd07dbf4159b"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "attest_tool_call",
+          "rules": [
+            "AI-3",
+            "AI-4",
+            "AI-8"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "4a65c87c0332c44899a42708d591f057dbcdc0f6753ae33f0aec4b080b4f0cde"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "attest_tool_call",
+          "rules": [
+            "AI-1",
+            "AI-2"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "293e88798fbc4da7a75e0e4ea9d2720cebad766883b486c9bbf9077d533e75b5"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "attest_control",
+          "rules": [
+            "AI-5"
+          ],
+          "seq": 5,
+          "type": "decision"
+        },
+        "hash": "f613df0af960827e911a35fab2d5d2bd0228004cf0c54ea6e744248d2a320d99"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "attest_control",
+          "rules": [
+            "AI-5"
+          ],
+          "seq": 6,
+          "type": "decision"
+        },
+        "hash": "f2a44a6cba2c13fe455cb37ad0c6b4aa977a269fb2549ab843d430669eaabbe8"
+      },
+      {
+        "event": {
+          "decision": "ALLOW",
+          "kind": "attest_control",
+          "rules": [],
+          "seq": 7,
+          "type": "decision"
+        },
+        "hash": "de42ae8c861e42093a3a83622a9b8e55b91c91137adcf4bcd9cfa84b9feb694c"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "attest_control",
+          "rules": [
+            "AI-5"
+          ],
+          "seq": 8,
+          "type": "decision"
+        },
+        "hash": "9877a3a096eaafcc01fef2ee562afb214cf32894d557059cde0c79641960676e"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "attest_control",
+          "rules": [
+            "AI-5"
+          ],
+          "seq": 9,
+          "type": "decision"
+        },
+        "hash": "87c10d79634887491e1fee6083e417a33df6d698cb0db8ee8855f205b259422f"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "issue_evidence_pack",
+          "rules": [
+            "AI-6"
+          ],
+          "seq": 10,
+          "type": "decision"
+        },
+        "hash": "7e0c32ed92e6e939483e3d2c716cdc879cf7864d65a36532e4a329ce7bdeb27e"
+      },
+      {
+        "event": {
+          "decision": "HOLD_FOR_HUMAN",
+          "kind": "send_to_insurer",
+          "rules": [
+            "AI-7"
+          ],
+          "seq": 11,
+          "type": "decision"
+        },
+        "hash": "e87435017b4c2f3e24ef19667769b46205181c3e1364b0fe7846aa2b87f40546"
+      }
+    ],
+    "chain_head": "e87435017b4c2f3e24ef19667769b46205181c3e1364b0fe7846aa2b87f40546",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "agent-insurability",
+    "desk_name": "CAIN-42 VAGI Insurability Evidence Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "5cf78725dfd126062af2d58e4224310f834edd94bb0db20a690661281936c401",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 3,
+      "DENY": 2,
+      "HOLD_FOR_HUMAN": 6
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "8bceaafdb2c83a408e31d405105b087516a8dd2702b23409cf37b64a793d71fe",
+  "signature_ed25519": "20a2a680c541cd56c14312954167aabec6741b9efde36363e7b591427429ab1763a31826e907f93cdb2d3ddc1d681708401f832ef12d5f232c6425392cecdd0b"
+}

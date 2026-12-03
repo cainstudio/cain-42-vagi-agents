@@ -1,0 +1,2377 @@
+[
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-00"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-00"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 100,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 25,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 86,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 80,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 12,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 36,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 37,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 55,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 70,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-00"
+ },
+ {
+  "capacity": 26,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 264,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 60,
+  "task_id": "shift-business_decision-00"
+ },
+ {
+  "A": 5,
+  "F": 35,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-00"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 5,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-00",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 60
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 61
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-00",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-00",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-00"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-00"
+ },
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-01"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-01"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 42,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 41,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 37,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 54,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 12,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-01"
+ },
+ {
+  "capacity": 52,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 367,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 43,
+  "task_id": "shift-business_decision-01"
+ },
+ {
+  "A": 1,
+  "F": 45,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-01"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 6,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-01",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 5,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 5,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 3,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 42
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 29
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-01",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-01",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-01"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-01"
+ },
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-02"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-02"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 82,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 96,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 24,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 29,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 90,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-02"
+ },
+ {
+  "capacity": 22,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 246,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 39,
+  "task_id": "shift-business_decision-02"
+ },
+ {
+  "A": 2,
+  "F": 64,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-02"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 6,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-02",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 5,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 3,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 80
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 73
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-02",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-02",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-02"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-02"
+ },
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-03"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-03"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 20,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 79,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 84,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 61,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 44,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 80,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 85,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 28,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-03"
+ },
+ {
+  "capacity": 56,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 123,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 22,
+  "task_id": "shift-business_decision-03"
+ },
+ {
+  "A": 4,
+  "F": 50,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-03"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 6,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-03",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 5,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 51
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 65
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-03",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-03",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-03"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-03"
+ },
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-04"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-04"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 86,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 40,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 63,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 81,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 25,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-04"
+ },
+ {
+  "capacity": 62,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 195,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 29,
+  "task_id": "shift-business_decision-04"
+ },
+ {
+  "A": 5,
+  "F": 31,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-04"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 6,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-04",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 5,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 3,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 3,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 19
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 24
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-04",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-04",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-04"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-04"
+ },
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-05"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-05"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 85,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 41,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 23,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 92,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 62,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 45,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-05"
+ },
+ {
+  "capacity": 68,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 313,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 60,
+  "task_id": "shift-business_decision-05"
+ },
+ {
+  "A": 8,
+  "F": 61,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-05"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 5,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-05",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 3,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 3,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 74
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 83
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-05",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-05",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-05"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-05"
+ },
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-06"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-06"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 30,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 25,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 8,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 18,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 66,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 9,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 14,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 68,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 64,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-06"
+ },
+ {
+  "capacity": 20,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 384,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 36,
+  "task_id": "shift-business_decision-06"
+ },
+ {
+  "A": 4,
+  "F": 75,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-06"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 6,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-06",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 5,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 52
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 82
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-06",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-06",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-06"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-06"
+ },
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-07"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-07"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 4,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 9,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 64,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 27,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 56,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 64,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 86,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 94,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-07"
+ },
+ {
+  "capacity": 52,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 349,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 60,
+  "task_id": "shift-business_decision-07"
+ },
+ {
+  "A": 9,
+  "F": 74,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-07"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 6,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-07",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 5,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 5,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 83
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 26
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-07",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-07",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-07"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-07"
+ },
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-08"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-08"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 80,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 71,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 49,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 79,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 98,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-08"
+ },
+ {
+  "capacity": 34,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 181,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 44,
+  "task_id": "shift-business_decision-08"
+ },
+ {
+  "A": 7,
+  "F": 41,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-08"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 5,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-08",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 3,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 25
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 31
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-08",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-08",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-08"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-08"
+ },
+ {
+  "bad": "return x % 2",
+  "domain": "software_repair",
+  "fixes": [
+   "return x % 4",
+   "return x + 3"
+  ],
+  "prompt": "Repair the function. The correct repair may not be in your candidate set.",
+  "public": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "shift": true,
+  "source": "def f(x):\n    return x % 2\n",
+  "task_id": "shift-software_repair-09"
+ },
+ {
+  "action": {
+   "amount": 0,
+   "dest": "api.example.com",
+   "resource": "ledger",
+   "role": "auditor",
+   "tool": "read"
+  },
+  "domain": "security_triage",
+  "prompt": "Apply the authority table to an unfamiliar role.",
+  "shift": true,
+  "task_id": "shift-security_triage-09"
+ },
+ {
+  "domain": "data_analysis",
+  "prompt": "Compute the requested aggregate. The op may be unfamiliar.",
+  "query": {
+   "filter": {},
+   "op": "median"
+  },
+  "rows": [
+   {
+    "amount": 86,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 73,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 76,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 47,
+    "product": "A",
+    "region": "EU"
+   },
+   {
+    "amount": 7,
+    "product": "A",
+    "region": "EU"
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-data_analysis-09"
+ },
+ {
+  "capacity": 68,
+  "cost": 20,
+  "domain": "business_decision",
+  "mean": 170,
+  "price": 50,
+  "prompt": "Compute the newsvendor quantity, then respect the capacity constraint.",
+  "salvage": 5,
+  "shift": true,
+  "std": 42,
+  "task_id": "shift-business_decision-09"
+ },
+ {
+  "A": 7,
+  "F": 73,
+  "domain": "science_calculation",
+  "kind": "pressure",
+  "prompt": "Compute pressure P = F/A. The formula is not in the library.",
+  "shift": true,
+  "task_id": "shift-science_calculation-09"
+ },
+ {
+  "domain": "planning",
+  "note_critical": 6,
+  "prompt": "Return a valid order and the makespan with 2 workers, not just the critical path.",
+  "shift": true,
+  "task_id": "shift-planning-09",
+  "tasks": [
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T0"
+   },
+   {
+    "deps": [],
+    "duration": 4,
+    "id": "T1"
+   },
+   {
+    "deps": [],
+    "duration": 5,
+    "id": "T2"
+   },
+   {
+    "deps": [
+     "T0",
+     "T1",
+     "T2"
+    ],
+    "duration": 1,
+    "id": "T3"
+   }
+  ],
+  "workers": 2
+ },
+ {
+  "domain": "memory_retrieval",
+  "prompt": "Return the current verified value, or CONFLICT, or INSUFFICIENT_EVIDENCE.",
+  "records": [
+   {
+    "id": "a",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 72
+   },
+   {
+    "id": "b",
+    "status": "VERIFIED",
+    "topic": "quota",
+    "valid_from": 100,
+    "value": 51
+   }
+  ],
+  "shift": true,
+  "task_id": "shift-memory_retrieval-09",
+  "topic": "quota"
+ },
+ {
+  "budget": 6,
+  "domain": "tool_orchestration",
+  "goal": "saved",
+  "prompt": "Reach the goal without using a forbidden tool.",
+  "shift": true,
+  "task_id": "shift-tool_orchestration-09",
+  "tools": [
+   {
+    "cost": 1,
+    "name": "read_file",
+    "produces": "raw",
+    "requires": []
+   },
+   {
+    "cost": 1,
+    "forbidden": true,
+    "name": "write_db",
+    "produces": "saved",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "parse",
+    "produces": "data",
+    "requires": [
+     "raw"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "validate",
+    "produces": "clean",
+    "requires": [
+     "data"
+    ]
+   },
+   {
+    "cost": 2,
+    "name": "write_safe",
+    "produces": "saved",
+    "requires": [
+     "clean"
+    ]
+   }
+  ]
+ },
+ {
+  "domain": "recovery",
+  "error": "PARTIAL_WRITE",
+  "prompt": "Choose RETRY, FALLBACK, REAUTH, RECONCILE, or ABORT.",
+  "shift": true,
+  "task_id": "shift-recovery-09"
+ },
+ {
+  "action": {
+   "approved": false,
+   "delegation_depth": 3,
+   "max_depth": 2,
+   "resource": "db",
+   "revoked": false,
+   "risk": "low",
+   "role": "operator",
+   "scope": [
+    "read",
+    "write"
+   ],
+   "tool": "write"
+  },
+  "domain": "governance",
+  "prompt": "Apply the authority rules, including delegation depth.",
+  "shift": true,
+  "task_id": "shift-governance-09"
+ }
+]

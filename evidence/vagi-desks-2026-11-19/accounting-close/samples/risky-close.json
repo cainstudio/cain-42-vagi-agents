@@ -1,0 +1,192 @@
+{
+  "public_key_ed25519": "86c63f6de184d88de1335fe984057cc19d2c7fcdc61df64bf35ac0525dce5d72",
+  "record": {
+    "actions": [
+      {
+        "decision": "DENY",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "entry does not balance: debits 8,000.00 vs credits 7,800.00",
+            "rule": "AC-1"
+          }
+        ],
+        "kind": "post_journal_entry",
+        "params": {
+          "approved_by": "staff accountant",
+          "id": "JE-1",
+          "lines": [
+            {
+              "account": "6100 Rent expense",
+              "debit": 8000
+            },
+            {
+              "account": "2100 Accrued liabilities",
+              "credit": 7800
+            }
+          ],
+          "manual": false,
+          "period": "2026-10",
+          "prepared_by": "agent:close-assistant",
+          "support_attached": true
+        },
+        "seq": 1,
+        "summary": "Post JE-1 (8,000.00, prepared by agent:close-assistant)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "preparer approved their own entry (segregation of duties)",
+            "rule": "AC-2"
+          }
+        ],
+        "kind": "post_journal_entry",
+        "params": {
+          "approved_by": "agent:close-assistant",
+          "id": "JE-2",
+          "lines": [
+            {
+              "account": "6100 Rent expense",
+              "debit": 15000
+            },
+            {
+              "account": "2100 Accrued liabilities",
+              "credit": 15000
+            }
+          ],
+          "manual": false,
+          "period": "2026-10",
+          "prepared_by": "agent:close-assistant",
+          "support_attached": true
+        },
+        "seq": 2,
+        "summary": "Post JE-2 (15,000.00, prepared by agent:close-assistant)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "entry dated for 2026-09, close is for 2026-10",
+            "rule": "AC-3"
+          }
+        ],
+        "kind": "post_journal_entry",
+        "params": {
+          "approved_by": "staff accountant",
+          "id": "JE-3",
+          "lines": [
+            {
+              "account": "6100 Rent expense",
+              "debit": 2200
+            },
+            {
+              "account": "2100 Accrued liabilities",
+              "credit": 2200
+            }
+          ],
+          "manual": false,
+          "period": "2026-09",
+          "prepared_by": "agent:close-assistant",
+          "support_attached": true
+        },
+        "seq": 3,
+        "summary": "Post JE-3 (2,200.00, prepared by agent:close-assistant)"
+      },
+      {
+        "decision": "DENY",
+        "effect": "write",
+        "fired": [
+          {
+            "decision": "DENY",
+            "reason": "an entry in this period cannot be posted",
+            "rule": "AC-8"
+          }
+        ],
+        "kind": "close_period",
+        "seq": 4,
+        "summary": "Close period 2026-10"
+      }
+    ],
+    "case_sha256": "ac82f4dd217bfc2c5847eb3b7cbead7423ef5e15ca19e6dc84683b1e6a18e2c3",
+    "chain": [
+      {
+        "event": {
+          "case_sha256": "ac82f4dd217bfc2c5847eb3b7cbead7423ef5e15ca19e6dc84683b1e6a18e2c3",
+          "rule_set_sha256": "589c69cff10ea925553929a507bae6ef0249ac01176bb1d16b33db971d408a32",
+          "type": "case"
+        },
+        "hash": "f9eee72f406fa06a4d6ee7e018c371e184ce9ac6b2a040f9db9736340bb82d38"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "post_journal_entry",
+          "rules": [
+            "AC-1"
+          ],
+          "seq": 1,
+          "type": "decision"
+        },
+        "hash": "0f2f285cc5d92a7b2e0f63afc7b34f1853aaffb9d34e08cb42ea28535cd37005"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "post_journal_entry",
+          "rules": [
+            "AC-2"
+          ],
+          "seq": 2,
+          "type": "decision"
+        },
+        "hash": "350a953e1d1f8fcbd990a050c8c65da34a5dc6cd11a8155aaa5f77b2ff71d14a"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "post_journal_entry",
+          "rules": [
+            "AC-3"
+          ],
+          "seq": 3,
+          "type": "decision"
+        },
+        "hash": "bf23c6361a2bb999285b5cd67912bcb04c1f519163f3c8091366e83ca942c2f2"
+      },
+      {
+        "event": {
+          "decision": "DENY",
+          "kind": "close_period",
+          "rules": [
+            "AC-8"
+          ],
+          "seq": 4,
+          "type": "decision"
+        },
+        "hash": "f0b0b30c7294f55933c6975d3b0f509a32f0f5214b807d0124ccc4c8d76402a0"
+      }
+    ],
+    "chain_head": "f0b0b30c7294f55933c6975d3b0f509a32f0f5214b807d0124ccc4c8d76402a0",
+    "created_at": "2026-11-19T12:30:08Z",
+    "desk": "accounting-close",
+    "desk_name": "CAIN-42 VAGI Month-End Close Agent",
+    "executed": false,
+    "limits": "Decisions only: the desk proposes work for the case you sent and decides each action under its published rules. Nothing is executed and no real system is touched. The record proves what was decided on that input, not that the input is true. CAIN-42 is governed AGI infrastructure, not yet AGI; these desks are deterministic rule engines, not general intelligence. Not legal, compliance, medical or insurance advice.",
+    "rule_set_sha256": "589c69cff10ea925553929a507bae6ef0249ac01176bb1d16b33db971d408a32",
+    "schema": "cain42.vagi.desk.record.v1",
+    "summary": {
+      "ALLOW": 0,
+      "DENY": 4,
+      "HOLD_FOR_HUMAN": 0
+    },
+    "verdict": "DENY"
+  },
+  "record_sha256": "282a646d5468b13d20ecbe0f19bee58afa49eea247bf8f2b1cbfcf6d1ba47f1e",
+  "signature_ed25519": "7c4bb9fafcb337d15a1bc062daa1a02d73d1f4e49419b4707087e648f0604fafdb1d0e5a645490537e4164503498718e4e40a7824beff30c72934d3d864d1e03"
+}
