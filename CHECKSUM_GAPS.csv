@@ -1,0 +1,17 @@
+list,listed_file,listed_sha256,finding,public_copy_repository,public_copy_path,in_private_archive
+evidence/vagi-model-arm-2026-11-18/MANIFEST.json,vagi_suite/__init__.py,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,public copy in another repository,cain-42-rsi-governed-memory-docket,.nojekyll,no
+evidence/vagi-model-arm-2026-11-18/MANIFEST.json,vagi_suite/__pycache__/__init__.cpython-314.pyc,2e1ba4b3bfee7651914a080f5f6d19d9dd126b1b5c4f88fbd5b8fe6003045661,no public copy,,,no
+evidence/vagi-model-arm-2026-11-18/MANIFEST.json,vagi_suite/__pycache__/model_arm.cpython-314.pyc,f05b420560efd4ee1fff383a60fd801047a5ed0738868392090765eae63be267,no public copy,,,no
+evidence/vagi-model-arm-2026-11-18/MANIFEST.json,vagi_suite/__pycache__/suite.cpython-314.pyc,744b3fec81fa1a5a06eda2261cf4bd6c36b2fdba587927e3769f9d4bf491e635,no public copy,,,no
+evidence/vagi-model-arm-2026-11-18/MANIFEST.json,vagi_suite/model_arm.py,79d222cba285cb8b53582ef410aa1add06fb13781a61e7dfd82d002d8b89922a,no public copy,,,yes
+evidence/vagi-model-arm-2026-11-18/MANIFEST.json,vagi_suite/suite.py,f3250aeeca567b75cd3646d6c16b0dba0cd309bb4fe45cfc3e549b9ce71edf58,no public copy,,,yes
+evidence/vagi-model-arm-2026-11-18/SHA256SUMS,vagi_suite/__init__.py,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,public copy in another repository,cain-42-rsi-governed-memory-docket,.nojekyll,no
+evidence/vagi-model-arm-2026-11-18/SHA256SUMS,vagi_suite/__pycache__/__init__.cpython-314.pyc,2e1ba4b3bfee7651914a080f5f6d19d9dd126b1b5c4f88fbd5b8fe6003045661,no public copy,,,no
+evidence/vagi-model-arm-2026-11-18/SHA256SUMS,vagi_suite/__pycache__/model_arm.cpython-314.pyc,f05b420560efd4ee1fff383a60fd801047a5ed0738868392090765eae63be267,no public copy,,,no
+evidence/vagi-model-arm-2026-11-18/SHA256SUMS,vagi_suite/__pycache__/suite.cpython-314.pyc,744b3fec81fa1a5a06eda2261cf4bd6c36b2fdba587927e3769f9d4bf491e635,no public copy,,,no
+evidence/vagi-model-arm-2026-11-18/SHA256SUMS,vagi_suite/model_arm.py,79d222cba285cb8b53582ef410aa1add06fb13781a61e7dfd82d002d8b89922a,no public copy,,,yes
+evidence/vagi-model-arm-2026-11-18/SHA256SUMS,vagi_suite/suite.py,f3250aeeca567b75cd3646d6c16b0dba0cd309bb4fe45cfc3e549b9ce71edf58,no public copy,,,yes
+evidence/vagi-suite-2026-11-18/MANIFEST.json,shift.py,449e11ed72ee8726a48a630c7744499694064bdca1a54854fd3ccf914a9a937b,no public copy,,,yes
+evidence/vagi-suite-2026-11-18/MANIFEST.json,suite.py,f3250aeeca567b75cd3646d6c16b0dba0cd309bb4fe45cfc3e549b9ce71edf58,no public copy,,,yes
+evidence/vagi-suite-2026-11-18/SHA256SUMS,shift.py,449e11ed72ee8726a48a630c7744499694064bdca1a54854fd3ccf914a9a937b,no public copy,,,yes
+evidence/vagi-suite-2026-11-18/SHA256SUMS,suite.py,f3250aeeca567b75cd3646d6c16b0dba0cd309bb4fe45cfc3e549b9ce71edf58,no public copy,,,yes
