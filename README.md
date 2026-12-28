@@ -1,6 +1,6 @@
 # CAIN-42 VAGI Agents — 12 governed industry desks with signed decisions
 
-**CAIN-42 is an AGI–RSI superorganism on a Byzantine trust fabric. It doesn't read prompts; it gates actions.**
+**CAIN-42 is an experimental research platform for governed recursive self-improvement (RSI). RSI beyond first-order gains is not shown.**
 Main repo: [CAIN-42-Superorganism](https://github.com/cainstudio/CAIN-42-Superorganism) · **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL**
 
 Twelve governed decision desks (underwriting and claims, prior authorization, mortgage, freight, collections, RIA compliance, public benefits, property leasing, accounting close and more). Each publishes its rule set's SHA-256 and returns **ALLOW / DENY / HOLD_FOR_HUMAN** with an Ed25519-signed, hash-chained record.
